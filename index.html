@@ -21,17 +21,17 @@
 @font-face{font-family:Garamond;src:url(/assets/cormorant-garamond-latin-500-normal.woff2);font-weight:500;font-display:swap}
 :root{--ink:#122f34;--ink2:#0a232e;--soft:#425355;--gold:#ecca90;--clay:#88442f;--paper:#f7f4ec;--sand:#e8e6de;--gap:clamp(20px,4.35vw,90px);--max:1500px;--serif:Garamond,Georgia,serif;font:17px/1.6 DM,Arial,sans-serif;color:var(--ink)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,figure,ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:4px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a,button,input{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #d9903c;outline-offset:3px}
 [hidden]{display:none!important}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance;font-variant-numeric:lining-nums}
 h2{font-size:clamp(2.3rem,4.4vw,4.1rem)}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gap)}
 .dark{background:var(--ink2);color:var(--paper)}
@@ -39,7 +39,7 @@ h2{font-size:clamp(2.3rem,4.4vw,4.1rem)}
 .btn.gold{background:var(--gold);color:var(--ink2)}.btn.gold:hover{background:#ffe0ad}
 .btn.deep{background:#103b40;color:#fffdf3}.btn.deep:hover{background:#19585b}
 .btn.line{border:1px solid #12353b55}.btn.line:hover{background:#e8e6de}
-.dark .btn.line{border-color:#fff5}.dark .btn.line:hover{background:#ffffff14}
+:is(.dark,#carte) .btn.line{border-color:#fff5}:is(.dark,#carte) .btn.line:hover{background:#ffffff14}
 svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* En-tête */
@@ -77,13 +77,13 @@ header .btn{min-height:42px;padding:0 17px;font-size:15px}
 #lieux{padding-block:clamp(64px,8vw,120px) clamp(70px,9vw,130px)}
 #lieux .intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 60px;margin-bottom:30px}
 #lieux .intro p{max-width:27em;color:var(--soft)}
-.tabs{display:flex;gap:6px;background:var(--sand);padding:5px;border-radius:13px;margin-bottom:26px;overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;gap:6px;background:var(--sand);padding:5px;border-radius:13px;margin-bottom:22px;scroll-margin-top:16px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 15px;border-radius:9px;font-size:15px;font-weight:500;color:#40524f;white-space:nowrap}
 .tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabs button:hover{color:var(--clay)}
 .tabs button[aria-selected=true]{background:#fffefa;color:var(--ink);font-weight:600;box-shadow:0 1px 5px #102e322a}
-.place{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);gap:clamp(24px,3.6vw,62px);align-items:center}
+.place{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:clamp(24px,3.6vw,62px);align-items:center}
 .duo{--cut:50%;position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#d6d3c9;isolation:isolate}
 .duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .duo.wipe img+img{clip-path:inset(0 0 0 var(--cut))}
@@ -112,7 +112,7 @@ header .btn{min-height:42px;padding:0 17px;font-size:15px}
 #visite h2{max-width:13em;margin-bottom:clamp(28px,4vw,54px)}
 .ways a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:8px 40px;align-items:center;padding:23px 0;border-top:1px solid #ffffff2b;text-decoration:none}
 .ways li:last-child a{border-bottom:1px solid #ffffff2b}
-.ways strong{font:600 clamp(1.6rem,2.4vw,2.25rem)/1.05 var(--serif);letter-spacing:-.025em;transition:color .2s}
+.ways strong{font:600 clamp(1.6rem,2.4vw,2.25rem)/1.05 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.025em;transition:color .2s}
 .ways span{color:#cbd9d5;line-height:1.5}
 .ways a:hover strong{color:var(--gold)}
 .ways svg{color:var(--gold);width:26px;height:26px;transition:transform .2s}.ways a:hover svg{transform:translateX(5px)}
@@ -174,7 +174,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 @media(max-width:530px){
  :root{font-size:16px}
  header .wrap{height:62px;gap:14px}
- html{scroll-padding-top:70px}
+ html{scroll-padding-top:62px}
  .brand{font-size:26px;gap:8px}.brand img{width:38px}.brand small{font-size:8px;letter-spacing:2.3px;margin-top:4px}
  header .btn{min-height:44px;padding:0 13px;font-size:14px}
  #carte .cta .btn{flex:1 1 100%}
@@ -269,7 +269,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 <section id="visite" class="dark"><div class="field" role="img" aria-label="Paysage de synthèse utilisé dans les visites"></div><div class="wrap">
  <h2>Entrez dans la maquette</h2>
  <ul class="ways">
-  <li><a href="/carte#petit-canal/passe/3d"><strong>Marcher dans les lieux</strong><span>Le mode « À pied » vous place à hauteur d’œil, de la cour de la prison à la galerie de Zévallos.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></li>
+  <li><a href="/carte#petit-canal/passe/3d"><strong>Marcher dans les lieux</strong><span>Le mode « À pied » vous place à hauteur d’œil, de la cour de la prison à la galerie de Zévallos.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></li>
   <li><a href="/carte#zevallos/passe/3d/vie"><strong>Croiser des scènes de travail</strong><span>Une livraison de canne à Zévallos, la coupe au moulin Murat, une manœuvre de train à Beauport. Les gestes sont interprétés.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></li>
   <li><a href="/carte#fort-delgres/passe/3d"><strong>Suivre le siège de 1802</strong><span>Quatre étapes avec Louis Delgrès et ses compagnons, des batteries du fort jusqu’au Matouba.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></li>
   <li><a href="/carte#fort-delgres/actuel/3d/memorial"><strong>Tourner autour des œuvres</strong><span>Le visage de Delgrès par Roger Arékian et le poing levé de Dimitri Fagbohoun, numérisés au fort.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></li>
@@ -282,14 +282,14 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
  <dl>
   <div><dt>Le relevé</dt><dd>La prison de Petit-Canal, le moulin Murat et la maison de Zévallos ont été numérisés sur place par Lucas Sousseing pour REV. Les deux sculptures du fort Delgrès aussi.</dd></div>
   <div><dt>La maquette documentaire</dt><dd>Beauport, Roussel-Trianon et l’enceinte du fort sont modélisés à partir de plans d’archives, de notices et de photographies.</dd></div>
-  <div><dt>La restitution</dt><dd>Les toitures disparues, les menuiseries, les cultures et les personnages sont des hypothèses. Dans la carte, « Histoire et sources » détaille pour chaque lieu les documents consultés et les incertitudes.</dd></div>
+  <div><dt>La restitution</dt><dd>Les toitures disparues, les menuiseries, les cultures et les personnages sont des hypothèses. Dans la carte, « Histoire et sources » détaille pour chaque lieu les documents consultés et les incertitudes.</dd></div>
  </dl></div>
  <figure><img src="/assets/terrain-seuil.webp" width="1536" height="2048" loading="lazy" alt="Passage voûté du fort Delgrès, avec deux ombres portées dans l’herbe"><figcaption>Fort Delgrès, Basse-Terre, décembre 2025. Photo Lucas Sousseing.</figcaption></figure>
 </div></section>
 
 <section id="projet" class="dark"><div class="wrap">
  <div class="why"><h2>Une course pour sauvegarder un patrimoine menacé</h2>
- <div><p>L’archipel est exposé aux cyclones, aux séismes et aux effets du changement climatique. Roches gravées, moulins, habitations : ces lieux se dégradent, souvent dispersés et difficiles d’accès.</p><p>Les numériser, c’est garder une archive complète de chaque site à un instant précis, et permettre à chacun de le visiter à distance.</p></div></div>
+ <div><p>L’archipel est exposé aux cyclones, aux séismes et aux effets du changement climatique. Roches gravées, moulins, habitations : ces lieux se dégradent, souvent dispersés et difficiles d’accès.</p><p>Les numériser, c’est garder une archive complète de chaque site à un instant précis, et permettre à chacun de le visiter à distance.</p></div></div>
  <figure><div class="video"><iframe src="https://player.vimeo.com/video/1005990886?dnt=1&title=0&byline=0&portrait=0&playsinline=1" title="Timeless Guadeloupe, le film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>Le film de présentation, 58 secondes.</figcaption></figure>
 </div></section>
 
@@ -314,12 +314,12 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
  <h2>Deux Guadeloupéens derrière la carte</h2>
  <div class="people">
   <div><h3>Lucas Sousseing</h3><b>Directeur de la photographie, production virtuelle et XR</b><p>Il travaille avec Les Tontons Truqueurs, pionniers de la production virtuelle en France. Timeless Guadeloupe a remporté le New Narratives Lab du Filmgate Interactive Festival de Miami en 2023.</p></div>
-  <div><h3>Jérôme « GGpikS » Nadessin</h3><b>Artiste, ingénieur, gestion de projet</b><p>Exposé à la Pool Art Fair, il s’engage pour l’environnement à travers ses images et a collaboré avec Hope Production, présidée par Yann Arthus-Bertrand.</p></div>
+  <div><h3>Jérôme « GGpikS » Nadessin</h3><b>Artiste, ingénieur, gestion de projet</b><p>Exposé à la Pool Art Fair, il s’engage pour l’environnement à travers ses images et a collaboré avec Hope Production, présidée par Yann Arthus-Bertrand.</p></div>
  </div>
  <h2 class="small">Ils soutiennent le projet</h2>
  <div class="people">
-  <div><h3>Iconem</h3><p>Spécialiste de la numérisation 3D du patrimoine, avec l’UNESCO et le Louvre, Iconem exprime « un profond intérêt » pour Timeless Guadeloupe.</p></div>
-  <div><h3>Les Tontons Truqueurs</h3><p>Le studio, qui a travaillé sur « Un si grand soleil » et « Chauvet, voyage aux origines », est prestataire pour la retopologie et les décors 3D.</p></div>
+  <div><h3>Iconem</h3><p>Spécialiste de la numérisation 3D du patrimoine, avec l’UNESCO et le Louvre, Iconem exprime « un profond intérêt » pour Timeless Guadeloupe.</p></div>
+  <div><h3>Les Tontons Truqueurs</h3><p>Le studio, qui a travaillé sur « Un si grand soleil » et « Chauvet, voyage aux origines », participera au projet pour la retopologie et les décors 3D.</p></div>
  </div>
 </div></section>
 
@@ -358,7 +358,7 @@ function route(){
  if(i<0)return false
  if(parts[2]==='3d'){location.replace('/carte'+location.hash);return true}
  choose(i,parts[1]==='passe'?18:46)
- document.getElementById('lieux').scrollIntoView();return true
+ document.querySelector('.tabs').scrollIntoView();return true
 }
 if(!route())choose(0,46)
 addEventListener('hashchange',route)
