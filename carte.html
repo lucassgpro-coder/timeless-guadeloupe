@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2833">
+<title>Timeless Guadeloupe — Atlas du patrimoine en 3D</title>
+<meta name="description" content="Explorez l’archipel guadeloupéen à travers six lieux en 3D, des relevés photogrammétriques et leurs restitutions historiques.">
+<link rel="icon" type="image/svg+xml" href="./assets/sceau.svg">
+<link rel="preload" as="image" href="assets/iles.webp"><link rel="preload" as="image" href="assets/p0-detail.webp">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="guide.css">
+<script>/* Le logo ramène à la page du projet. */addEventListener('click',e=>{if(e.target.closest?.('.brand'))e.stopPropagation()},true)</script>
+<script type="module" src="atlas.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="/" aria-label="Timeless Guadeloupe, retour au site" title="Retour au site"><img src="assets/sceau.svg" alt=""><span>Timeless<small>Guadeloupe</small></span></a>
+ <nav aria-label="Navigation principale">
+  <button id="maplink" class="active"><i data-icon="map"></i>Carte</button>
+  <button id="places"><i data-icon="list"></i>Lieux <span class="count">6</span></button>
+ </nav>
+ <button id="about" aria-label="Le projet"><i data-icon="info"></i><span>Le projet</span></button>
+</header>
+<main id="atlas">
+ <section id="chart" aria-label="Carte interactive de la Guadeloupe">
+  <div id="grid"></div>
+  <div id="mapbox">
+   <div id="plane">
+    <img id="islands" alt="Relief de l’archipel guadeloupéen" src="assets/iles.webp" draggable="false">
+    <span class="island basse">Basse-Terre</span><span class="island grande">Grande-Terre</span>
+    <span class="island marie">Marie-Galante</span><span class="island saints">Les Saintes</span>
+    <span class="island desirade">La Désirade</span><span class="sea sea1">Mer des Caraïbes</span><span class="sea sea2">Océan Atlantique</span>
+    <div id="pins"></div>
+   </div>
+  </div>
+  <svg class="compass" viewBox="0 0 84 108" aria-hidden="true">
+   <text x="42" y="12" text-anchor="middle" fill="currentColor" style="font:15px Georgia">N</text>
+   <g transform="translate(42 61)" fill="none" stroke="currentColor" stroke-width=".75">
+    <circle r="30"/><circle r="26" stroke-dasharray="1 3.08"/>
+    <path d="M-19-19 0-5 19-19 5 0 19 19 0 5-19 19-5 0Z" opacity=".8"/>
+    <path d="m0-41 6 35 33 6-33 6-6 34-6-34-33-6 33-6Z" fill="#12323a"/>
+    <path d="M0 0V-41L-6-6ZM0 0H39L6-6ZM0 0V40L6 6ZM0 0H-39L-6 6Z" fill="currentColor"/><circle r="3" fill="#12323a"/>
+   </g>
+  </svg>
+  <div class="mapcontrols controls">
+   <button id="more" title="Agrandir la carte" aria-label="Agrandir la carte"><i data-icon="plus"></i></button>
+   <button id="less" title="Réduire la carte" aria-label="Réduire la carte"><i data-icon="minus"></i></button>
+   <button id="orient" title="Recentrer la carte" aria-label="Recentrer la carte"><i data-icon="aim"></i></button>
+  </div>
+  <div class="credits"><span id="scale">10 km</span><span>Relief © IGN · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></span></div>
+ </section>
+ <article id="card">
+  <div class="shot">
+   <img id="photo" alt="">
+   <div class="index"><button aria-label="Lieu précédent" id="prev"><i data-icon="left"></i></button><span id="ordinal"></span><button aria-label="Lieu suivant" id="next"><i data-icon="right"></i></button></div>
+   <button class="compare" title="Comparer les deux époques"><i data-icon="compare"></i>Comparer</button>
+  </div>
+  <div id="copy">
+   <div id="locality" class="overline"></div>
+   <h1 id="name" aria-live="polite"></h1>
+   <p id="description"></p>
+   <div class="eras" role="group" aria-label="Choisir une époque"></div>
+   <button id="go" aria-label="Visiter en 3D"><i data-icon="cube"></i>Visiter en 3D</button>
+   <button class="read"><i data-icon="book"></i>Histoire et sources</button>
+  </div>
+ </article>
+</main>
+<section id="tour" hidden aria-label="Visite en trois dimensions">
+ <div id="canvas"></div><img id="fallback" hidden alt="">
+ <div class="tourTitle"><span class="overline" id="tourlocation"></span><h2 id="tourname"></h2><p id="type" aria-live="polite"></p></div>
+ <button id="back" aria-label="Retour à la carte"><i data-icon="map"></i>Retour à la carte</button>
+ <div id="layers" aria-label="Repères sur la maquette" role="group"></div>
+ <div id="guideTools">
+  <button id="listen" aria-label="Écouter l’audioguide" title="Écouter l’audioguide"></button>
+  <button id="labels" aria-pressed="true" aria-label="Afficher les légendes" title="Afficher ou masquer les légendes"></button>
+  <button id="floor" hidden aria-expanded="false" aria-controls="planbox"></button>
+ </div>
+ <aside id="planbox" hidden aria-label="Plan interactif"></aside>
+ <aside id="story" hidden aria-label="Légende et récit"></aside>
+ <div id="voiceNotice" role="status" hidden></div>
+ <div id="load" role="status"><span>Chargement du modèle</span><progress max="100"></progress></div>
+ <div class="tourTools controls">
+   <button id="near" title="Zoom avant" aria-label="Zoom avant"><i data-icon="plus"></i></button>
+   <button id="far" title="Zoom arrière" aria-label="Zoom arrière"><i data-icon="minus"></i></button>
+   <button id="home" title="Vue d’ensemble" aria-label="Vue d’ensemble"><i data-icon="aim"></i></button>
+   <button id="figures" title="Masquer les personnages" aria-label="Personnages" aria-pressed="true"><i data-icon="figures"></i></button>
+   <button id="auto" title="Rotation automatique" aria-label="Rotation automatique" aria-pressed="false"><i data-icon="rotate"></i></button>
+ </div>
+ <div id="divider" hidden>
+  <div id="line"><button role="slider" aria-label="Séparation entre les deux époques" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="handle"><i data-icon="grip"></i></button></div>
+  <div id="leftLabel">Aujourd’hui</div><div id="rightLabel"></div>
+ </div>
+ <div id="modes">
+  <button id="stroll"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M5 13l1-4 6-2 4 5 4 1M12 8l-2 6 5 3 2 5M10 14 8 19 5 22"/></svg>À pied</button>
+  <button id="battle">Le siège de 1802</button>
+ </div>
+ <aside id="narrator" hidden aria-live="polite">
+  <button id="end" aria-label="Quitter le parcours"><i data-icon="close"></i></button>
+  <div id="narrate"></div><h3 id="subject"></h3><p id="comment"></p>
+  <button id="speakStep" type="button"></button><div id="stageNav"><button id="prevstep" aria-label="Étape précédente">←</button><button id="nextstep">Suite →</button></div>
+ </aside>
+ <div id="pad" hidden aria-label="Déplacement à pied">
+  <button data-key="z" aria-label="Avancer">↑</button><button data-key="q" aria-label="Aller à gauche">←</button><button data-key="s" aria-label="Reculer">↓</button><button data-key="d" aria-label="Aller à droite">→</button>
+ </div>
+ <div id="feature"><button id="special" hidden aria-pressed="false"></button></div>
+ <div class="tourBar">
+  <div class="eras" role="group" aria-label="Époque de la visite"></div>
+  <button id="angle" aria-expanded="false" aria-controls="views"><i data-icon="camera"></i><span>Points de vue</span></button>
+  <div id="views" hidden></div>
+  <button class="compare" aria-pressed="false"><i data-icon="compare"></i>Comparer</button>
+ </div>
+ <p id="help"></p>
+ <button id="retry" hidden>Réessayer la 3D</button>
+</section>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <button id="close" title="Fermer" aria-label="Fermer"><i data-icon="close"></i></button>
+ <div id="content"></div>
+</dialog>
+</body></html>
