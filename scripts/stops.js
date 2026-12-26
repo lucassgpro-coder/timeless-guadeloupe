@@ -140,7 +140,7 @@ stops.z.push(stop('La grande cheminée',[-19,8.85,-149.5],[-.2,9.1,-125.6],5,[5,
 'Le fût de brique s’élève sur un socle carré. Le relevé REV est mis à l’échelle sur 17 m. La maison se trouve à environ 150 m.',
 'La sucrerie est en activité. La cheminée reprend le scan actuel. Les halles et la voie ferrée sont placées à titre indicatif.',
 'Commencez par le bas de la cheminée. Sur deux faces du socle, le relevé laisse voir des ouvertures. Suivez les rangs de briques. Passé la corniche, le carré laisse place à un long conduit circulaire. Cette cheminée évacuait les fumées de la sucrerie. À Zévallos, on conserve aussi une balance et la plateforme qui permettait de retourner la locomotive. Revenez à la vue du domaine. Environ cent cinquante mètres séparent la cheminée de la maison du directeur. Cette distance est estimée sur une photographie aérienne actuelle.'))
-stops.b.push(stop('La manœuvre du train',[10.27,1.6,10.7],[17.6,2.3,6.4],0,[3,2,4],
+stops.b.push(stop('La manœuvre du train',[10.0,1.7,11.0],[17.6,2.3,6.4],0,[3,2,4],
 'Le train de visite rappelle le réseau qui reliait les champs à l’usine.',
 'La locomotive reprend les Brookville à trois essieux conservées sur le site. Le fanion et la course du train sont illustratifs.',
 'Regardez la locomotive jaune. Deux machines de ce type sont conservées à Beauport, avec leur moteur Caterpillar. Elles circulaient sur une voie d’un mètre vingt. Derrière elle, les paquets s’empilent entre les montants des wagons. Avant les chargeuses mécaniques du début des années soixante, il fallait les monter à la main.'))

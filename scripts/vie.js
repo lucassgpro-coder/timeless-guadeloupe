@@ -17,8 +17,8 @@ function fagot(graine,n=11){
  }
  for(let i=0;i<n;i++){let q;for(let e=0;e<50;e++){const a=r()*2*PI,d=Math.sqrt(r())*.062;q=[Math.cos(a)*d,Math.sin(a)*d];if(pl.every(o=>Math.hypot(o[0]-q[0],o[1]-q[1])>.029))break}pl.push(q)
   const L=.93+r()*.14,x0=-L/2+(r()-.5)*.05,ton=r()
-  const vert=[.36-.08*ton,.33-.05*ton,.10+.05*ton],pal=[.44,.38,.22],pts=[],col=[]
-  for(let k=0;k<=5;k++){const u=k/5;pts.push([x0+u*L,q[0]*(.78+.22*Math.abs(2*u-1)),q[1]*(.78+.22*Math.abs(2*u-1))]);col.push(k%5===0?[.55,.50,.34]:k%2?vert:pal)}
+  const vert=[.34-.10*ton,.31-.04*ton,.045+.03*ton],pal=[.40,.32,.12],pts=[],col=[]
+  for(let k=0;k<=5;k++){const u=k/5;pts.push([x0+u*L,q[0]*(.78+.22*Math.abs(2*u-1)),q[1]*(.78+.22*Math.abs(2*u-1))]);col.push(k%5===0?[.52,.44,.22]:k%2?vert:pal)}
   tube(pts,.0145,col,5)}
  for(const x of [-.02,.015])tube(Array.from({length:11},(_,i)=>{const a=i*2*PI/10;return[x+.015*Math.sin(a),.066*Math.cos(a),.066*Math.sin(a)]}),.007,Array(11).fill([.13,.19,.04]),4)
  const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(c),3));g.setIndex(ix);g.computeVertexNormals();return g
@@ -38,14 +38,14 @@ export function vie(scene,modele){
     const g=G[nom]??=new T.Object3D(),d=g.children[0]??(()=>{const q=new T.Object3D();q.position.x=-REPOS[nom];g.add(q);return q})();d.add(o)
    }
    for(const n in G){const [x,y,z,cap,parent]=places[n];G[n].position.set(x,y,z);G[n].rotation.y=cap;G[n].userData.parent=parent;base.add(G[n])}
-   base.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}})
+   base.traverse(o=>{if(o.isMesh){const c=/Cuir|Ceinture/.test(o.material.name)?0x2b1f17:/Ruban/.test(o.material.name)?0x33281f:0;if(c){o.material.color.set(c);o.material.roughness=.85}o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}})
    const noms=new Set;base.traverse(o=>noms.add(o.name));const geste=glb.animations[0];geste.tracks=geste.tracks.filter(t=>noms.has(t.name.slice(0,t.name.lastIndexOf('.'))))
    const m=new T.AnimationMixer(base);m.clipAction(geste).play();lecteurs.push([m,decal]);return [base,G]
   }
   // gabarits : retirés de la scène avant le classement des acteurs
   const gab={};for(const o of [...a.scene.children])if(/^(touffe|herbe|paillis|paquet)\d|^Loco|^Wagon/.test(o.name)){gab[o.name]=o;a.scene.remove(o)}
   for(const o of [...b.scene.children])if(/^(touffe|herbe|paillis|paquet)\d|^Loco|^Wagon/.test(o.name))b.scene.remove(o)
-  const [A]=acteurs(a,{Coupeur:[-12.7,.06,29.4,-PI/2-.35],Attacheuse:[-8.6,.06,31.6,1.9],Attacheuse_2:[-7.4,.06,26.6,.5],Chargeur:[-12.2,.05,17.95,PI],Aiguilleur:[10.8,.03,9.72,-.95],Conducteur:[0,0,0,PI/2]},0)
+  const [A]=acteurs(a,{Coupeur:[-12.7,.06,29.4,-PI/2-.35],Attacheuse:[-8.6,.06,31.6,1.9],Attacheuse_2:[-7.4,.06,26.6,.5],Chargeur:[-12.2,.05,17.95,PI],Aiguilleur:[8.3,.03,8.7,.6],Conducteur:[0,0,0,PI/2]},0)
   const [B]=acteurs(b,{Coupeur:[-12.5,.06,34.8,-PI/2+.2],Attacheuse:[-8.9,.06,37.0,2.6],Chargeur:[-17.4,.05,17.95,PI]},2.7)
   groupe.add(A,B)
   const paq=[fagot(11),fagot(29)]
