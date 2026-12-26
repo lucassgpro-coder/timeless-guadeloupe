@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeless Guadeloupe — Immortalisons le passé, le présent et le futur</title>
+<meta name="description" content="Timeless Guadeloupe : conservation du patrimoine guadeloupéen par la numérisation 3D et création d'expériences immersives (VR, AR, production virtuelle).">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--bg2:#111114;--ink:#ece7dd;--muted:#9b958a;--gold:#c9a15a;--line:rgba(236,231,221,.1);--serif:'Fraunces',serif;--sans:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0b0b0d}
+.wrap{max-width:1200px;margin:0 auto;padding:0 6vw}
+.kicker{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;display:flex;align-items:center;gap:.9rem}
+.kicker::before{content:"";width:2.2rem;height:1px;background:var(--gold);display:inline-block}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:1.5rem}
+.lead{color:var(--muted);max-width:62ch;font-size:1.02rem}
+section{padding:7.5rem 0}
+@media(max-width:700px){section{padding:5rem 0}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.on{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 4vw;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(11,11,13,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{font-family:var(--serif);font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+.brand em{color:var(--gold);font-style:normal}
+.navlinks{display:flex;gap:2.2rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.navlinks a{transition:color .3s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks .cta{color:var(--gold)}
+@media(max-width:820px){.navlinks a:not(.m){display:none}.navlinks{gap:1rem;font-size:.66rem}.brand{font-size:.85rem}}
+.hero{position:relative;height:100svh;min-height:600px;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.8);transform:scale(1.06);animation:heroZoom 12s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.55) 0%,rgba(11,11,13,.15) 40%,rgba(11,11,13,.92) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;padding:0 6vw 9vh}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,8.5vw,7rem);line-height:1.02;letter-spacing:-.02em}
+.hero h1 .g{color:var(--gold);font-style:italic}
+.hero p{margin-top:1.6rem;max-width:46ch;color:rgba(236,231,221,.85);font-size:clamp(.95rem,1.4vw,1.1rem)}
+.hero-tag{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem}
+.hero-cta{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.9rem;border:1px solid var(--gold);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;transition:.35s}
+.btn.solid{background:var(--gold);color:#0b0b0d}
+.btn.solid:hover{background:transparent;color:var(--gold)}
+.btn.ghost{color:var(--ink);border-color:rgba(236,231,221,.35)}
+.btn.ghost:hover{border-color:var(--ink)}
+.manifesto{text-align:center;padding:8.5rem 0}
+.manifesto p{font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,3vw,2.3rem);line-height:1.45;max-width:26em;margin:0 auto}
+.manifesto p em{color:var(--gold);font-style:italic}
+.video{position:relative;margin-top:3rem;aspect-ratio:16/9;border:1px solid var(--line);background:#000;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:5rem;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:3rem}}
+.split-img{position:relative;overflow:hidden;background:#15151a}
+.split-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;filter:saturate(.9);transition:transform 1.2s ease}
+.split-img:hover img{transform:scale(1.04)}
+.split-img figcaption{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.4rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(236,231,221,.85);background:linear-gradient(transparent,rgba(11,11,13,.85))}
+.body-copy p+p{margin-top:1.2rem}
+.body-copy p{color:var(--muted)}
+.body-copy strong{color:var(--ink);font-weight:500}
+.process{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:3.5rem;border:1px solid var(--line)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--bg2);padding:2.4rem 1.8rem}
+.step .num{font-family:var(--serif);font-size:2.4rem;color:var(--gold);font-style:italic;line-height:1}
+.step h3{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;margin:1.3rem 0 .7rem;font-weight:500}
+.step p{font-size:.88rem;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3.5rem}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.card{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;display:block;background:#15151a}
+.card img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.92);transition:transform 1s ease,filter 1s ease}
+.card:hover img{transform:scale(1.06);filter:saturate(1) brightness(1)}
+.card .label{position:absolute;inset:auto 0 0 0;padding:2.6rem 1.3rem 1.1rem;background:linear-gradient(transparent,rgba(11,11,13,.9))}
+.card .label h3{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.card .label span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.card .view{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,231,221,.8);margin-top:.45rem}
+.card .badge{position:absolute;top:.9rem;right:.9rem;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;padding:.3rem .6rem;border-radius:2rem;background:rgba(11,11,13,.7);border:1px solid var(--line)}
+.app{background:radial-gradient(1200px 600px at 75% 20%,rgba(201,161,90,.08),transparent 60%),var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.app .split{grid-template-columns:.9fr 1.1fr}
+@media(max-width:900px){.app .split{grid-template-columns:1fr}}
+.phone{position:relative;width:min(320px,80vw);margin:0 auto;border-radius:2.6rem;border:1px solid rgba(236,231,221,.22);padding:.7rem;background:#0e0e11;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.phone .screen{border-radius:2rem;overflow:hidden;aspect-ratio:9/19;position:relative;background:#0b0b0d}
+.phone .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.try{margin-top:1.2rem;text-align:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.feat{display:grid;margin-top:2.8rem;border-top:1px solid var(--line)}
+.feat li{list-style:none;display:flex;gap:1.4rem;padding:1.35rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.feat li .n{font-family:var(--serif);font-style:italic;color:var(--gold);min-width:2rem}
+.feat li b{font-weight:500;display:block;margin-bottom:.2rem}
+.feat li p{font-size:.9rem;color:var(--muted)}
+.parcours-list{margin-top:3rem;border-top:1px solid var(--line)}
+.p-item{display:grid;grid-template-columns:3.5rem 1fr auto;gap:2rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--line)}
+.p-item .idx{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold)}
+.p-item h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.15rem,2.2vw,1.6rem);margin-bottom:.3rem}
+.p-item p{font-size:.9rem;color:var(--muted);max-width:60ch}
+.p-item .tags{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);padding:.32rem .7rem;border-radius:2rem;white-space:nowrap}
+.tag.g{border-color:rgba(201,161,90,.5);color:var(--gold)}
+@media(max-width:760px){.p-item{grid-template-columns:2.4rem 1fr;gap:1rem}.p-item .tags{grid-column:2;justify-content:flex-start;margin-top:.6rem}}
+.strip{position:relative;height:56vh;min-height:360px;overflow:hidden;background:#111}
+.strip img{width:100%;height:120%;object-fit:cover;filter:saturate(.9) brightness(.6)}
+.strip .quote{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8vw;background:rgba(11,11,13,.3)}
+.strip .quote p{font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,3vw,2.2rem);max-width:24em;line-height:1.4}
+.strip .quote em{color:var(--gold)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:3.5rem}
+@media(max-width:760px){.team{grid-template-columns:1fr}}
+.member{display:grid;grid-template-columns:38% 1fr;background:var(--bg2);border:1px solid var(--line)}
+@media(max-width:560px){.member{grid-template-columns:1fr}}
+.mono{display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:3rem;color:var(--gold);background:radial-gradient(circle at 50% 35%,#1d1a12,#101013);min-height:180px}
+.member .info{padding:1.8rem 1.6rem}
+.member h3{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.member .role{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:.4rem 0 .9rem}
+.member p{font-size:.86rem;color:var(--muted)}
+.partners{border-top:1px solid var(--line);background:var(--bg2)}
+.partner-row{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:3rem}
+@media(max-width:760px){.partner-row{grid-template-columns:1fr}}
+.partner{border:1px solid var(--line);padding:2.2rem}
+.partner h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin-bottom:.2rem}
+.partner .role{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.partner p{font-size:.88rem;color:var(--muted);margin-top:1rem}
+.contact{text-align:center;padding:9rem 0 7rem}
+.contact h2{font-size:clamp(2.2rem,5.5vw,4.2rem)}
+.contact .mail{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.6vw,1.8rem);color:var(--gold);display:inline-block;margin-top:1.4rem;border-bottom:1px solid rgba(201,161,90,.4);padding-bottom:.2rem}
+.contact .tel{display:block;margin-top:1rem;color:var(--muted);font-size:.9rem;letter-spacing:.08em}
+footer{border-top:1px solid var(--line);padding:2rem 4vw;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#top">Timeless <em>Guadeloupe</em></a>
+  <div class="navlinks">
+    <a href="#film">Film</a>
+    <a href="#mission">Mission</a>
+    <a href="#sites">Sites</a>
+    <a href="#app" class="m">Application</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#equipe">Équipe</a>
+    <a href="#contact" class="cta m">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="https://i.vimeocdn.com/video/1728601618-49c53093fe129f9d40400badc7c598c9f0d3b266666aabb7e789f8ee4db20972-d_1280" alt="Habitation Zevallos, Le Moule — scan 3D">
+  <div class="hero-content">
+    <p class="hero-tag">Conservation du patrimoine · Guadeloupe</p>
+    <h1>Immortalisons<br>le passé, le présent<br><span class="g">et le futur.</span></h1>
+    <p>Timeless Guadeloupe numérise les sites patrimoniaux menacés de l'archipel et les fait revivre à travers des expériences immersives qui transcendent le temps et l'espace.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#mission">Découvrir le projet</a>
+      <a class="btn ghost" href="/app.html">Essayer l'application</a>
+    </div>
+  </div>
+</header>
+
+<section class="manifesto reveal">
+  <div class="wrap">
+    <p>« Timeless Guadeloupe » évoque une fusion entre <em>le passé et le présent</em> — une traversée historique de la Guadeloupe où chaque site menacé devient une mémoire vivante, accessible à tous.</p>
+  </div>
+</section>
+
+<section id="film" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">Le film</p>
+    <h2 class="reveal">Timeless Guadeloupe en images</h2>
+    <div class="video reveal">
+      <iframe src="https://player.vimeo.com/video/1005990886?dnt=1&title=0&byline=0&portrait=0&playsinline=1" title="Timeless Guadeloupe — Film de présentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="mission" style="padding-top:2rem">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">La mission</p>
+      <h2>Une course pour sauvegarder le patrimoine menacé</h2>
+      <div class="body-copy">
+        <p>Situé en zone tropicale et sismique, l'archipel guadeloupéen est exposé en permanence aux cyclones, aux séismes et aux effets du changement climatique. Roches gravées précolombiennes, moulins, habitations coloniales : ces témoins de notre histoire se dégradent, souvent dispersés et difficiles d'accès.</p>
+        <p><strong>La numérisation 3D est notre réponse.</strong> Capturer chaque site à un instant précis, bien au-delà de la photographie, c'est constituer une archive complète du patrimoine — et le rendre accessible à distance, pour les générations présentes et futures.</p>
+        <p>Au-delà de la conservation, le patrimoine devient matière à création : expériences immersives, éducation, tourisme culturel et production audiovisuelle.</p>
+      </div>
+    </div>
+    <figure class="split-img reveal">
+      <img src="/img/prison.jpg" alt="Ancienne prison de Petit-Canal enlacée par le figuier maudit">
+      <figcaption>Ancienne prison de Petit-Canal — © Lucas Sousseing</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <p class="kicker reveal">Le process</p>
+    <h2 class="reveal">Du terrain au jumeau numérique</h2>
+    <p class="lead reveal">Quatre étapes indépendantes et évolutives, adaptées aux besoins du territoire à mesure que le projet se développe.</p>
+    <div class="steps">
+      <div class="step reveal"><span class="num">01</span><h3>Numérisation</h3><p>Scan et photogrammétrie des sites patrimoniaux, y compris les lieux fragiles ou difficiles d'accès.</p></div>
+      <div class="step reveal"><span class="num">02</span><h3>Exploitation & traitement</h3><p>Nettoyage, retopologie et optimisation des données pour un archivage numérique pérenne.</p></div>
+      <div class="step reveal"><span class="num">03</span><h3>Reconstitution 3D</h3><p>Restitution des monuments tels qu'ils étaient à leur époque, avec rigueur et précision historique.</p></div>
+      <div class="step reveal"><span class="num">04</span><h3>Réalité virtuelle & augmentée</h3><p>Diffusion sur tous supports : application, casques VR, espaces immersifs, web.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sites">
+  <div class="wrap">
+    <p class="kicker reveal">Premiers travaux</p>
+    <h2 class="reveal">Des sites déjà numérisés</h2>
+    <p class="lead reveal">Un premier travail de scan de lieux emblématiques a déjà été mené à travers l'archipel.</p>
+    <div class="grid3">
+      <a class="card reveal" href="https://vimeo.com/867748187" target="_blank" rel="noopener"><img src="https://i.vimeocdn.com/video/1728601618-49c53093fe129f9d40400badc7c598c9f0d3b266666aabb7e789f8ee4db20972-d_640" alt="Habitation Zevallos" loading="lazy"><span class="badge">Vidéo 3D</span><div class="label"><span>Le Moule</span><h3>Habitation Zevallos</h3><p class="view">Voir la vidéo du scan ↗</p></div></a>
+      <a class="card reveal" href="https://sketchfab.com/3d-models/grotte-anse-bertrand-3ffdef03d710459493650036342b4edb" target="_blank" rel="noopener"><img src="https://media.sketchfab.com/models/3ffdef03d710459493650036342b4edb/thumbnails/d2749166e8d74bbaac125ce2e04768d5/a76b98e7646747f58f8cd894e517845a.jpeg" alt="Grotte d'Anse-Bertrand" loading="lazy"><span class="badge">3D · AR</span><div class="label"><span>Anse-Bertrand</span><h3>Grottes difficiles d'accès</h3><p class="view">Explorer en 3D / AR ↗</p></div></a>
+      <a class="card reveal" href="https://sketchfab.com/3d-models/moulin-murat-65d037983f0544ca94cd1ea0bbedbd45" target="_blank" rel="noopener"><img src="https://media.sketchfab.com/models/65d037983f0544ca94cd1ea0bbedbd45/thumbnails/261a48121c0f403c84eda2d5deb6bf29/f051c97f5fae4267835e85bd88c53502.jpeg" alt="Moulin de l'habitation Murat" loading="lazy"><span class="badge">3D · AR</span><div class="label"><span>Marie-Galante</span><h3>Moulin de l'habitation Murat</h3><p class="view">Explorer en 3D / AR ↗</p></div></a>
+      <a class="card reveal" href="https://lumalabs.ai/capture/4ead44fa-0b0e-4a4a-8f57-e107162992c0" target="_blank" rel="noopener"><img src="/img/marche.jpg" alt="Marché de Pointe-à-Pitre" loading="lazy"><span class="badge">Scan · ordinateur</span><div class="label"><span>Pointe-à-Pitre</span><h3>Marché central</h3><p class="view">Voir le scan ↗</p></div></a>
+      <a class="card reveal" href="https://lumalabs.ai/capture/2e361d9c-e704-4dad-bc29-7e100d80def5" target="_blank" rel="noopener"><img src="/img/parc.jpg" alt="Parc archéologique des Roches Gravées" loading="lazy"><span class="badge">Scan · ordinateur</span><div class="label"><span>Trois-Rivières</span><h3>Parc des Roches Gravées</h3><p class="view">Voir le scan ↗</p></div></a>
+      <a class="card reveal" href="https://lumalabs.ai/capture/c61ca541-9c1a-4a9e-a003-41a86bfe8526" target="_blank" rel="noopener"><img src="/img/prison.jpg" alt="Prison de Petit-Canal" loading="lazy"><span class="badge">Scan · ordinateur</span><div class="label"><span>Petit-Canal</span><h3>Prison de Petit-Canal</h3><p class="view">Voir le scan ↗</p></div></a>
+    </div>
+    <p class="lead reveal" style="margin-top:2rem;font-size:.82rem">Les scans marqués « ordinateur » sont hébergés sur Luma et s'affichent de façon optimale sur ordinateur. Les modèles Sketchfab s'ouvrent sur tous les appareils, avec réalité augmentée sur mobile.</p>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="phone"><div class="screen"><iframe src="/app.html" title="Démo interactive de l'application Timeless Guadeloupe" loading="lazy"></iframe></div></div>
+      <p class="try">↑ Démo réelle — joue directement ici</p>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Axe phare</p>
+      <h2>Une chasse aux trésors du passé, en réalité augmentée</h2>
+      <p class="lead">Téléphone en main, rendez-vous sur les sites historiques de l'archipel et ouvrez les <strong style="color:var(--ink)">portes du temps</strong> : les lieux réapparaissent tels qu'ils étaient.</p>
+      <ul class="feat">
+        <li><span class="n">i.</span><div><b>Voyagez dans le temps, sur place</b><p>Revivez l'ambiance du Fort Delgrès en mai 1802 ou comprenez le fonctionnement des moulins du XVII<sup>e</sup> siècle, reconstitués en 3D là où vous vous trouvez.</p></div></li>
+        <li><span class="n">ii.</span><div><b>Collectionnez les trésors</b><p>En famille, suivez des parcours — comme la route des moulins du Nord Grande-Terre — et récupérez un « trésor » sur chaque site. Saurez-vous tous les rassembler ?</p></div></li>
+        <li><span class="n">iii.</span><div><b>Vos monuments en réalité augmentée</b><p>Les scans 3D réels — grotte d'Anse-Bertrand, moulin Murat, habitation Zevallos — s'explorent du bout des doigts et se projettent chez vous en AR.</p></div></li>
+      </ul>
+      <div style="margin-top:2rem"><a class="btn solid" href="/app.html">Ouvrir la démo en plein écran</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <p class="kicker reveal">Création de contenus originaux</p>
+    <h2 class="reveal">Six parcours immersifs à travers les âges</h2>
+    <p class="lead reveal">Des parcours thématiques en VR, AR et espaces immersifs, alliant rigueur historique, accessibilité et émotion.</p>
+    <div class="parcours-list reveal">
+      <div class="p-item"><span class="idx">i</span><div><h3>Période précolombienne — Aux racines des Caraïbes</h3><p>Village kalinago recréé en 3D, gravures rupestres animées de Trois-Rivières, forêt tropicale projetée à 360°.</p></div><div class="tags"><span class="tag g">VR</span><span class="tag g">AR</span><span class="tag">Expo immersive</span></div></div>
+      <div class="p-item"><span class="idx">ii</span><div><h3>Période coloniale — Entre ombres et lumières</h3><p>Plantation du XVIII<sup>e</sup> siècle reconstituée, restauration virtuelle d'habitations et de moulins, témoignages en hologrammes.</p></div><div class="tags"><span class="tag g">VR</span><span class="tag g">AR</span><span class="tag">Expo immersive</span></div></div>
+      <div class="p-item"><span class="idx">iii</span><div><h3>Héritage de la mixité culturelle — Une identité en mouvement</h3><p>Marché immersif des cultures, carnaval animé, musiques et savoir-faire issus des traditions africaines, européennes, indiennes et caraïbes.</p></div><div class="tags"><span class="tag g">VR</span><span class="tag">Expo immersive</span></div></div>
+      <div class="p-item"><span class="idx">iv</span><div><h3>Catastrophes naturelles et résilience</h3><p>Simulation de cyclone et d'éruption, modèle interactif de la Soufrière, mémoire des reconstructions.</p></div><div class="tags"><span class="tag g">VR</span><span class="tag g">AR</span><span class="tag">Éducation</span></div></div>
+      <div class="p-item"><span class="idx">v</span><div><h3>Économie de la mer — La vie au fil de l'eau</h3><p>Exploration sous-marine des récifs coralliens et d'épaves historiques, aquarium virtuel et pêche traditionnelle.</p></div><div class="tags"><span class="tag g">VR</span><span class="tag">Expo immersive</span></div></div>
+      <div class="p-item"><span class="idx">vi</span><div><h3>Guadeloupe contemporaine — Enjeux et perspectives</h3><p>Vision d'une Guadeloupe durable, comparaison passé/présent des villes, scénarios prospectifs interactifs.</p></div><div class="tags"><span class="tag g">VR</span><span class="tag g">AR</span><span class="tag">Prospective</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <img src="https://i.vimeocdn.com/video/1922646322-72ecfb745182fee7d049e332e48f9a893a3f6fbea22f6c0c214cc97bc4338f2f-d_1280" alt="Extrait du film Timeless Guadeloupe" data-parallax loading="lazy">
+  <div class="quote reveal"><p>Des décors virtuels prêts pour la production : <em>cinéma, photographie, mode, spectacle vivant et jeux vidéo.</em></p></div>
+</div>
+
+<section id="equipe">
+  <div class="wrap">
+    <p class="kicker reveal">Qui sommes-nous ?</p>
+    <h2 class="reveal">Deux Guadeloupéens, une même vision</h2>
+    <div class="team">
+      <div class="member reveal"><div class="mono">LS</div><div class="info"><h3>Lucas Sousseing</h3><p class="role">Directeur de la photographie · Spécialiste XR & production virtuelle</p><p>Pionnier de la production virtuelle avec Les Tontons Truqueurs, Lucas met ses compétences XR au service de son île. Son projet Timeless Guadeloupe a remporté le New Narratives Lab au Filmgate Interactive Festival de Miami en 2023.</p></div></div>
+      <div class="member reveal"><div class="mono">JN</div><div class="info"><h3>Jérôme « GGpikS » Nadessin</h3><p class="role">Artiste · Ingénieur & gestion de projet</p><p>Artiste engagé pour l'environnement, exposé à la Pool Art Fair et diffusé sur TF1 et France 3, Jérôme a collaboré avec Hope Production (Yann Arthus-Bertrand). Il allie rigueur d'ingénieur et sensibilité artistique.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="wrap">
+    <p class="kicker reveal">Ils nous soutiennent</p>
+    <h2 class="reveal">Des partenaires de référence</h2>
+    <div class="partner-row">
+      <div class="partner reveal"><h3>Iconem</h3><p class="role">Numérisation 3D du patrimoine mondial</p><p>Partenaire de l'UNESCO, du Louvre et des Musées de Venise, Iconem exprime « un profond intérêt » pour Timeless Guadeloupe et pourrait intervenir sur les volets techniques et les outils immersifs.</p></div>
+      <div class="partner reveal"><h3>Les Tontons Truqueurs</h3><p class="role">Production virtuelle · Prestataire exclusif 3D</p><p>Pionnier français de la production virtuelle (1 400 épisodes d'« Un Si Grand Soleil », documentaire « Chauvet, voyage aux origines »), LTT assurera la retopologie et la création des décors 3D.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <p class="kicker" style="justify-content:center">Rejoignez l'aventure</p>
+    <h2>Immortalisons<br>le passé <em style="color:var(--gold);font-style:italic">ensemble.</em></h2>
+    <a class="mail" href="mailto:lucassg.pro@gmail.com">lucassg.pro@gmail.com</a>
+    <span class="tel">+33 6 16 90 55 47</span>
+  </div>
+</section>
+
+<footer><span>Timeless Guadeloupe © 2026</span><span>Lucas Sousseing · Jérôme Nadessin</span></footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const par=document.querySelector('[data-parallax]');
+if(par){addEventListener('scroll',()=>{const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){par.style.transform=`translateY(${r.top*0.12}px)`}},{passive:true})}
+</script>
+</body>
+</html>
