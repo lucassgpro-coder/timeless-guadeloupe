@@ -420,7 +420,7 @@ addEventListener('hashchange',route)
 function fondIGN(el,o){
  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(pointer: coarse)').matches
  const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:19,maxNativeZoom:18,...q})
- const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:8})
+ const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:8}).setView([16.18,-61.4],9)
  carte.createPane('passe').style.zIndex=250
  tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg').addTo(carte)
  const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:14})
