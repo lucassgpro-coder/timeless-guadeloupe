@@ -1,6 +1,6 @@
-const CACHE='timeless-v5';
+const CACHE='timeless-v6';
 const CORE=['/app.html','/manifest.webmanifest','/icons/icon-180.png','/icons/icon-192.png','/icons/icon-512.png','/img/prison.jpg','/img/marche.jpg','/img/parc.jpg'];
-const HOSTS=['i.vimeocdn.com','media.sketchfab.com','fonts.googleapis.com','fonts.gstatic.com','cdnjs.cloudflare.com','basemaps.cartocdn.com'];
+const HOSTS=['i.vimeocdn.com','media.sketchfab.com','fonts.googleapis.com','fonts.gstatic.com','cdnjs.cloudflare.com','data.geopf.fr'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

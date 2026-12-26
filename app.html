@@ -50,7 +50,10 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 #s-map h1{font-family:var(--serif);font-weight:400;font-size:1.5rem}
 #s-map .sub{font-size:.68rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:.2rem}
 #map{flex:1;margin:.6rem .8rem .8rem;border-radius:1.2rem;overflow:hidden;border:1px solid var(--line);background:#0e1418;position:relative;z-index:1}
-.leaflet-container{background:#0e1418;font-family:var(--sans)}
+.leaflet-control-layers{background:rgba(11,11,13,.78)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:.8rem!important;font-size:.7rem;padding:.4rem .7rem!important}
+.leaflet-control-layers label{display:block;padding:.15rem 0;cursor:pointer}
+.leaflet-control-layers input{accent-color:#c9a15a}
+.leaflet-container{background:#0b3a5a;font-family:var(--sans)}
 .leaflet-control-attribution{font-size:8px!important;background:rgba(11,11,13,.65)!important;color:#888!important}
 .leaflet-control-attribution a{color:#aaa!important}
 .mk{position:absolute;left:0;top:0;transform:translate(-50%,-8px);display:flex;flex-direction:column;align-items:center;cursor:pointer}
@@ -217,7 +220,6 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
             <path d="M78 706 a16 16 0 1 1 22 14 a11 11 0 1 1 -14 -10 a6 6 0 1 1 8 5" stroke-width="3"/>
             <g transform="translate(310,700)" stroke-width="3"><circle r="4" cx="-8" cy="-16" fill="#4a3218"/><circle r="4" cx="8" cy="-16" fill="#4a3218"/><path d="M-8 -16 Q0 -8 8 -16 M0 -10 L0 12 M0 -2 L-16 -12 M0 -2 L16 -12 M0 12 L-12 24 M0 12 L12 24 M-12 24 L-20 20 M12 24 L20 20"/></g>
           </g>
-          <text x="200" y="800" text-anchor="middle" font-family="Fraunces,serif" font-size="17" fill="#4a3218" font-style="italic">La prison de Petit-Canal, vers 1830</text>
         </svg>
       </div>
       <span class="eralabel l">✍️ Vers 1830</span>
@@ -341,10 +343,10 @@ function open3D(key){
 
 const PLACES={
   grotte:[16.4865,-61.4985,"Grotte d'Anse-Bertrand"],
-  prison:[16.3797,-61.4866,'Prison de Petit-Canal'],
-  zevallos:[16.3060,-61.3520,'Habitation Zevallos'],
-  roches:[15.9725,-61.6447,'Roches Gravées'],
-  moulin:[15.8842,-61.2985,'Moulin Murat']
+  prison:[16.3801,-61.4922,'Prison de Petit-Canal'],
+  zevallos:[16.3054,-61.3022,'Habitation Zevallos'],
+  roches:[15.9700,-61.6415,'Roches Gravées'],
+  moulin:[15.8793,-61.2997,'Moulin Murat']
 };
 let map=null;
 function initMap(){
@@ -352,11 +354,14 @@ function initMap(){
   const el=document.getElementById('map');
   if(!window.L){el.innerHTML='<p style="padding:2rem;color:#9b958a;font-size:.8rem;text-align:center">Carte indisponible (connexion requise).</p>';return;}
   map=L.map(el,{zoomControl:false,attributionControl:true});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+  const ign=(layer,fmt)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+layer+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT='+fmt+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:18,attribution:'© IGN – Géoplateforme'});
+  const sat=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg').addTo(map);
+  L.control.layers({'Satellite':sat,'Plan':ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png')},null,{collapsed:false}).addTo(map);
   Object.entries(PLACES).forEach(([k,p])=>{
     L.marker([p[0],p[1]],{icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="mk" id="mk-${k}"><span class="dot"></span><span class="lbl">${p[2]}</span></div>`})}).addTo(map).on('click',()=>openSite(k));
   });
-  map.fitBounds([[15.85,-61.82],[16.52,-61.2]],{padding:[12,12]});
+  map.setMaxBounds([[15.2,-62.6],[17.1,-60.3]]);
+  map.fitBounds([[15.83,-61.82],[16.52,-61.0]],{padding:[6,6]});
   refreshStats();
 }
 
