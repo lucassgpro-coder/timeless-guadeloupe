@@ -91,8 +91,8 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .caption b{font-family:var(--serif);font-weight:400;display:block;font-size:1.05rem;margin-bottom:.2rem}
 .caption a{color:var(--gold);border-bottom:1px solid rgba(201,161,90,.5)}
 .viewer3d{position:relative;flex:1;background:#000}
-.viewer3d .vframe{position:absolute;left:0;right:0;width:100%;border:0;top:calc(3.8rem + env(safe-area-inset-top,0px));bottom:7.5rem;height:auto}
-.viewer3d .vframe.video{top:50%;bottom:auto;transform:translateY(-55%);aspect-ratio:16/9}
+.viewer3d .vframe{position:absolute;left:0;right:0;width:100%;border:0;top:calc(3.8rem + env(safe-area-inset-top,0px));height:calc(100% - 11.3rem - env(safe-area-inset-top,0px))}
+.viewer3d .vframe.video{top:50%;height:auto;transform:translateY(-55%);aspect-ratio:16/9}
 .hud{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:.6rem;padding:calc(4.4rem + env(safe-area-inset-top,0px)) 1rem 0;pointer-events:none}
 .hud .box{background:rgba(11,11,13,.7);border:1px solid var(--line);border-radius:.9rem;padding:.5rem .9rem;text-align:center;min-width:4.6rem}
 .hud b{font-family:var(--serif);font-size:1.05rem;color:var(--gold);display:block;line-height:1.1}
