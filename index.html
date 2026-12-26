@@ -7,10 +7,12 @@
 <meta name="description" content="Une carte interactive de la Guadeloupe pour voir six monuments en 3D, aujourd’hui et à leur époque. Un projet de Lucas Sousseing et Jérôme Nadessin.">
 <meta property="og:title" content="Timeless Guadeloupe · Les monuments comme ils étaient">
 <meta property="og:description" content="Six lieux de l’archipel en 3D, aujourd’hui et à leur époque.">
-<meta property="og:image" content="https://timeless-guadeloupe.lucassg-pro.workers.dev/assets/p1-detail.webp">
+<meta property="og:image" content="https://timeless-guadeloupe.lucassg-pro.workers.dev/films/beauport-1.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="/assets/sceau.svg">
-<link rel="preload" as="image" href="/assets/iles.webp">
+<link rel="preconnect" href="https://data.geopf.fr">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="preload" as="font" type="font/woff2" href="/assets/cormorant-garamond-latin-600-normal.woff2" crossorigin>
 <style>
 @font-face{font-family:DM;src:url(/assets/dm-sans-latin-400-normal.woff2);font-weight:400;font-display:swap}
@@ -53,25 +55,55 @@ header nav a{text-decoration:none;color:#d5e0dc;white-space:nowrap}header nav a:
 header .btn{min-height:42px;padding:0 17px;font-size:15px}
 
 /* Carte d'ouverture */
-#carte{background:radial-gradient(ellipse at 66% 44%,#17505c 0%,#0b3643 46%,#071f2c 100%);color:var(--paper);position:relative;overflow:hidden}
-#carte:before{content:'';position:absolute;inset:0;background:url(/assets/grain.png);mix-blend-mode:soft-light;opacity:.18;pointer-events:none}
-#carte .wrap{position:relative;display:grid;grid-template-columns:minmax(330px,.72fr) 1fr;align-items:center;gap:clamp(10px,2vw,40px);min-height:min(880px,calc(100svh - 73px));padding-block:36px}
-#carte h1{font-size:clamp(2.9rem,5.1vw,5.3rem);line-height:.96;letter-spacing:-.04em}
-#carte .lead{font-size:clamp(1.05rem,1.25vw,1.2rem);line-height:1.55;color:#d5e2de;max-width:33em;margin:26px 0 32px}
+#carte{position:relative;background:#0b3a5a;color:var(--paper);height:min(900px,calc(100svh - 73px));min-height:600px;overflow:hidden;isolation:isolate}
+#fond{position:absolute;inset:0;z-index:0}
+#fond:after{content:'';position:absolute;inset:0;z-index:500;pointer-events:none;background:linear-gradient(90deg,#061d29f2 0%,#061d29cc 24%,#061d2966 40%,transparent 56%)}
+#carte .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center;pointer-events:none}
+#carte .wrap>div{width:min(41vw,570px);pointer-events:auto}
+#carte h1{font-size:clamp(2.9rem,4.7vw,5rem);line-height:.96;letter-spacing:-.04em}
+#carte .lead{font-size:clamp(1.05rem,1.25vw,1.2rem);line-height:1.55;color:#dfeae6;max-width:31em;margin:24px 0 30px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.isles{position:relative;aspect-ratio:1.1625;width:100%;max-width:calc((100svh - 130px)*1.1625);margin-inline:auto}
-.isles>img{width:100%;height:100%}
-.pin{position:absolute;width:0;height:0}
-.pin a{position:absolute;top:-22px;left:-7px;height:44px;display:flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap}
-.pin.l a{left:auto;right:-7px;flex-direction:row-reverse}
-.pin i{width:14px;height:14px;border-radius:50%;background:#fbe2a9;border:2px solid #122b31;box-shadow:0 0 0 3px #ffedc782,0 0 0 4px #071e2755;flex:none;transition:transform .2s}
-.pin span{display:flex;align-items:center;gap:7px;background:#082632ed;border:1px solid #fff3;border-radius:20px;height:36px;padding:0 13px 0 8px;font-size:15px;font-weight:500;transition:background .2s,color .2s}
-.pin svg{width:23px;height:23px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pin a:hover span,.pin a:focus-visible span{background:var(--gold);color:var(--ink2)}
-.pin a:hover svg,.pin a:focus-visible svg{stroke:var(--ink2)}
-.pin a:hover i{transform:scale(1.25)}
-.mapnote{position:absolute;right:var(--gap);bottom:12px;font-size:12px;color:#b9cbc9}
+#fiche .retour{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--gold);font-weight:500;margin-bottom:14px}
+#fiche h2{font-size:clamp(2.5rem,4vw,4rem)}
+#fiche p{color:#dfeae6;margin:16px 0 0;max-width:31em}
+#fiche .cta{margin-top:26px}
+#fiche .cle{font-size:14px;line-height:1.5;color:#bfd0cc;border-top:1px solid #fff3;padding-top:14px;margin-top:26px}
+.zoom{position:absolute;right:var(--gap);bottom:52px;z-index:3;display:grid;background:#082632ef;border:1px solid #fff3;border-radius:11px;overflow:hidden}
+.zoom button{width:46px;height:46px;display:grid;place-items:center}.zoom button+button{border-top:1px solid #fff2}.zoom button:hover{background:#ffffff1c}
+.mapnote{position:absolute;right:var(--gap);bottom:14px;z-index:3;font-size:12px;color:#e6efec;text-shadow:0 1px 3px #000a}
 .mapnote a{text-decoration:none}
+.leaflet-container{background:#0b3a5a;font:inherit}
+.leaflet-pane.leaflet-passe-pane{filter:sepia(.32) contrast(1.12) brightness(1.06)}
+.repere a{position:absolute;top:-22px;left:-7px;height:44px;display:flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap;color:#f7f4ec}
+.repere.l a{left:auto;right:-7px;flex-direction:row-reverse}
+.repere i{width:14px;height:14px;border-radius:50%;background:#fbe2a9;border:2px solid #122b31;box-shadow:0 0 0 3px #ffedc79c,0 0 0 4px #071e2766;flex:none}
+.repere span{display:flex;align-items:center;gap:7px;background:#082632f0;border:1px solid #fff4;border-radius:20px;height:36px;padding:0 13px 0 8px;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.repere svg{width:23px;height:23px;fill:none;stroke:#ecca90;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.repere a:hover span,.repere a:focus-visible span,.repere.actif span{background:#ecca90;color:#0a232e}
+.repere a:hover svg,.repere a:focus-visible svg,.repere.actif svg{stroke:#0a232e}
+.lisiere{position:absolute;inset:0;z-index:650;pointer-events:none}
+.lisiere:before{content:'';position:absolute;inset-block:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 9px #0008}
+.lisiere button{position:absolute;left:var(--x);top:54%;width:52px;height:52px;margin:-26px;border-radius:50%;border:2px solid #fff;background:#0a232e;color:#fff;display:grid;place-items:center;pointer-events:auto;cursor:ew-resize;touch-action:none;padding:0}
+.lisiere button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lisiere em{position:absolute;bottom:58px;left:var(--x);font:500 14px/1 DM,sans-serif;background:#082632ef;color:#fff;padding:9px 14px;border-radius:20px;transform:translateX(calc(-100% - 14px));white-space:nowrap}
+.lisiere em+em{background:#ecca90;color:#0a232e;transform:translateX(14px)}
+
+/* La vie du lieu, en film */
+#vie{padding-block:clamp(64px,8vw,120px)}
+#vie .intro{display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(30px,6vw,110px);align-items:end;margin-bottom:34px}
+#vie .intro p{color:#d3dfdb;max-width:34em}
+.film{position:relative;border-radius:18px;overflow:hidden;background:#04151d;aspect-ratio:16/9}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .pause{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:#082632e0;color:#fff;display:grid;place-items:center}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(20px,3vw,48px);margin-top:10px}
+.scenes button{text-align:left;padding:20px 0;border-top:3px solid #ffffff2b;align-self:start;color:#cbd9d5;line-height:1.5}
+.scenes button[aria-pressed=true]{border-color:var(--gold)}
+.scenes strong{display:block;font:600 1.6rem/1.1 var(--serif);letter-spacing:-.02em;color:var(--paper);margin-bottom:5px}
+.scenes button:hover strong,.scenes button[aria-pressed=true] strong{color:var(--gold)}
+#vie details{border-top:1px solid #ffffff2b;margin-top:22px;color:#d3dfdb}
+#vie summary{padding:18px 0;font-weight:600;cursor:pointer;color:var(--paper)}
+#vie details div{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(30px,6vw,110px);padding-bottom:10px;font-size:16px}
+#vie details li{padding:0 0 10px}
 
 /* Comparateur */
 #lieux{padding-block:clamp(64px,8vw,120px) clamp(70px,9vw,130px)}
@@ -162,10 +194,12 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
  .place .text{max-width:640px}
 }
 @media(max-width:850px){
- #carte .wrap{grid-template-columns:1fr;min-height:0;padding-block:34px 44px;gap:26px}
- .isles{max-width:600px}
- .pin span{height:31px;font-size:13px;padding:0 10px 0 6px;gap:5px}.pin svg{width:18px;height:18px}.pin a{gap:6px}
- .pin i{width:12px;height:12px}
+ #carte{height:auto;min-height:0;background:var(--ink2);display:flex;flex-direction:column}
+ #carte .wrap{order:1;height:auto;padding-block:30px 24px}#carte .wrap>div{width:100%}
+ #fond{order:2;position:relative;inset:auto;height:min(560px,68svh)}#fond:after{display:none}
+ .mapnote{right:12px;bottom:9px;font-size:11px}.zoom{right:12px;bottom:36px}
+ .repere span{height:31px;font-size:13px;padding:0 10px 0 6px;gap:5px}.repere svg{width:18px;height:18px}.repere a{gap:6px}.repere i{width:12px;height:12px}
+ #vie .intro,#vie details div,.scenes{grid-template-columns:1fr}
  #methode .wrap,#projet .why,.also,.people{grid-template-columns:1fr}
  #methode figure{max-width:460px}
  .paths{columns:1}
@@ -178,7 +212,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
  .brand{font-size:26px;gap:8px}.brand img{width:38px}.brand small{font-size:8px;letter-spacing:2.3px;margin-top:4px}
  header .btn{min-height:44px;padding:0 13px;font-size:14px}
  #carte .cta .btn{flex:1 1 100%}
- .isles{width:calc(100% + 24px);margin-inline:-12px}
+ .film{margin-inline:calc(var(--gap)*-1);border-radius:0}
  .duo{aspect-ratio:5/4;border-radius:14px}
  .duo em{font-size:13px;padding:8px 11px;top:10px;left:10px}.duo em+em{right:10px}
  .tabs{margin-inline:calc(var(--gap)*-1);border-radius:0;padding-inline:var(--gap)}
@@ -191,26 +225,46 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 <body>
 <header><div class="wrap">
  <a class="brand" href="/" aria-label="Timeless Guadeloupe, accueil"><img src="/assets/sceau.svg" alt=""><span>Timeless<small>Guadeloupe</small></span></a>
- <nav aria-label="Navigation principale"><a href="#lieux">Les lieux</a><a href="#visite">La visite</a><a href="#methode">La méthode</a><a href="#projet">Le projet</a><a href="#contact">Contact</a></nav>
- <a class="btn gold" href="/carte">Ouvrir la carte</a>
+ <nav aria-label="Navigation principale"><a href="#vie">Beauport</a><a href="#lieux">Les lieux</a><a href="#visite">La visite</a><a href="#methode">La méthode</a><a href="#projet">Le projet</a><a href="#contact">Contact</a></nav>
+ <a class="btn gold" href="/carte">Ouvrir la 3D</a>
 </div></header>
 <main>
 
-<section id="carte"><div class="wrap">
- <div>
+<section id="carte" aria-label="Carte interactive"><div id="fond"></div><div class="wrap">
+ <div id="accueil">
   <h1>Voyez les monuments de Guadeloupe comme ils étaient.</h1>
-  <p class="lead">Six lieux de l’archipel en 3D, aujourd’hui et à leur époque. Choisissez un point sur la carte, comparez, puis entrez dans la maquette.</p>
-  <div class="cta"><a class="btn gold" href="/carte">Explorer la carte en 3D</a><a class="btn line" href="#lieux">Comparer les époques</a></div>
+  <p class="lead">Choisissez un lieu sur la carte. Vous descendez jusqu’à lui, puis la photo aérienne des années 1950 vient recouvrir la vue d’aujourd’hui.</p>
+  <div class="cta"><a class="btn gold" href="/carte">Explorer en 3D</a><a class="btn line" href="#vie">Voir Beauport au travail</a></div>
  </div>
- <div class="isles"><img src="/assets/iles.webp" width="2325" height="2000" alt="Carte en relief de l’archipel guadeloupéen">
-  <div class="pin r" style="top:23.67%;left:39.97%"><a href="#petit-canal/passe"><i></i><span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34h34M5 34V15l9-6 9 6v19M23 18h12v16M3 16l11-8 11 8M10 34V24a4 4 0 0 1 8 0v10m-5-13v13m3-13v13M12 15h4m11 7h4v6h-4z"/></svg>Petit-Canal</span></a></div>
-  <div class="pin r" style="top:89.69%;left:60.99%"><a href="#murat/passe"><i></i><span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 36h24m-21 0 3-18 6-7 6 7 3 18M14 18h12M17 36v-5a3 3 0 1 1 6 0v5M7 6l26 22M7 28 33 6M16 14l-7-5 3-4 6 7m6 8 7 5-3 4-6-7m1-8 5-8 5 4-8 6m-8 4-5 8-5-4 8-6"/></svg>Moulin Murat</span></a></div>
-  <div class="pin l" style="top:18.76%;left:37.54%"><a href="#beauport/passe"><i></i><span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34h34M5 34V19l10-6v7l9-6v6l10-6v20M26 18l1-12h5l1 9M9 29v-5h5v5Zm9 0v-5h5v5Zm9 0v-5h4v5Z"/></svg>Beauport</span></a></div>
-  <div class="pin l" style="top:87.04%;left:58.40%"><a href="#trianon/passe"><i></i><span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 33h34M5 33V20h24v13M3 20l5-6h18l5 6M8 33v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6M30 16l1-11h4l1 28"/></svg>Roussel-Trianon</span></a></div>
-  <div class="pin r" style="top:33.50%;left:60.64%"><a href="#zevallos/passe"><i></i><span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 33h34M6 33V17H4l8-9h16l8 9H6m28 0v16M5 25h30M10 17v16m10-16v16m10-16v16M6 22h28M6 30h28M15 17v5m10-5v5m-10 3v5m10-5v5M14 13h3m6 0h3"/></svg>Zévallos</span></a></div>
-  <div class="pin r" style="top:75.17%;left:14.89%"><a href="#fort-delgres/passe"><i></i><span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34h34M5 34V13h4v4h4v-4h4v8h6v-8h4v4h4v-4h4v21M16 34v-6a4 4 0 0 1 8 0v6M20 20V5l8 3-8 3M10 24v4m20-4v4"/></svg>Fort Delgrès</span></a></div>
+ <div id="fiche" hidden aria-live="polite">
+  <button class="retour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m6-6-6 6 6 6"/></svg>Tout l’archipel</button>
+  <h2></h2><p class="quoi"></p>
+  <div class="cta"></div>
+  <p class="cle"></p>
  </div>
-</div><p class="mapnote">Relief © IGN · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p></section>
+</div>
+<div class="zoom"><button aria-label="Agrandir la carte"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button aria-label="Réduire la carte"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+<p class="mapnote">© <a href="https://geoservices.ign.fr/">IGN, BD ORTHO et photographies aériennes 1950-1965</a></p></section>
+
+<section id="vie" class="dark"><div class="wrap">
+ <div class="intro"><h2>Beauport au travail, années 1950</h2><p>La coupe à la main, l’amarrage des paquets, le train qui les emporte à l’usine. Trois scènes reconstituées en 3D, à l’emplacement exact des champs, des voies et des halles.</p></div>
+ <div class="film"><video muted loop playsinline preload="none" poster="/films/beauport-1.jpg" aria-label="Reconstitution animée"></video><button class="pause" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div>
+ <div class="scenes" role="group" aria-label="Choisir une scène">
+  <button aria-pressed="true" data-film="1"><strong>La coupe</strong>Les hommes coupent au coutelas, au ras du sol, puis étêtent et tronçonnent la canne. Les femmes l’attachent en paquets.</button>
+  <button aria-pressed="false" data-film="2"><strong>Le chargement</strong>Avant les chargeuses mécaniques du début des années 1960, les paquets montent à la main dans les wagons.</button>
+  <button aria-pressed="false" data-film="3"><strong>L’arrivée à l’usine</strong>Une locomotive Brookville tire la canne vers la pesée. L’usine reçoit la récolte de tout le nord de Grande-Terre.</button>
+ </div>
+ <details><summary>Ce qui est documenté, ce qui est supposé</summary><div>
+  <ul>
+   <li><strong>Le plan.</strong> Halles, voies ferrées et carrés de canne sont calés sur la <a href="https://geoservices.ign.fr/">photo aérienne IGN de 1950-1965 et la carte IGN de 1955</a>.</li>
+   <li><strong>Le travail.</strong> Coupe au coutelas, gants, attacheuses, locomotive qui vient chercher les paquets : <a href="https://www.caribbeanbosslady.com/2019/03/12/guadeloupe-recolte-sucriere-dantan-monique-ramsamy-raconte/">témoignage de Monique Ramsamy</a>, ancienne travailleuse de la canne pour Beauport, 2019.</li>
+   <li><strong>La locomotive.</strong> Modelée sur <a href="https://commons.wikimedia.org/wiki/File:Une_des_locomotives_de_Beauport-Pays_de_la_canne.jpg">les Brookville à moteur Caterpillar conservées sur place</a>. Voie de 1,20 m.</li>
+  </ul>
+  <ul>
+   <li><strong>Supposé.</strong> La hauteur des bâtiments et des cheminées, les façades, la forme des wagons, le détail des vêtements et des chapeaux, la place de chaque personne.</li>
+   <li><strong>À consulter.</strong> L’étude de Guy Lasserre, <a href="https://www.persee.fr/doc/caoum_0373-5834_1952_num_5_20_1817">« La Sucrerie Beauport », 1952</a>, et celle de Philippe Mioche sur <a href="https://www.erudit.org/en/journals/bshg/2013-n165-bshg01014/1020643ar/">le chemin de fer sucrier</a>, 2013. Elles n’ont pas encore été dépouillées pour cette reconstitution.</li>
+  </ul></div></details>
+</div></section>
 
 <section id="lieux"><div class="wrap">
  <div class="intro"><h2>D’une époque à l’autre</h2><p>Faites glisser la séparation sur l’image pour remonter le temps au même endroit.</p></div>
@@ -362,7 +416,78 @@ function route(){
 }
 if(!route())choose(0,46)
 addEventListener('hashchange',route)
-$$('.pin a').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.replaceState(null,'',a.hash);route()})
+/* Fond de carte IGN : satellite d'aujourd'hui et photographies aériennes de 1950-1965, avec séparation glissante. */
+function fondIGN(el,o){
+ const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(pointer: coarse)').matches
+ const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:19,maxNativeZoom:18,...q})
+ const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:8})
+ carte.createPane('passe').style.zIndex=250
+ tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg').addTo(carte)
+ const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:14})
+ const volet=carte.getPane('passe'),lisiere=document.createElement('div')
+ lisiere.className='lisiere';lisiere.hidden=true
+ lisiere.innerHTML='<em>Aujourd’hui</em><em>Années 1950</em><button role="slider" aria-label="Séparation entre la vue satellite et la photo aérienne des années 1950" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></button>'
+ el.append(lisiere);L.DomEvent.disableClickPropagation(lisiere);L.DomEvent.disableScrollPropagation(lisiere)
+ const poignee=lisiere.querySelector('button');let coupe=100,ouvert=false,anim
+ function rogner(){
+  const t=carte.getSize(),a=carte.containerPointToLayerPoint([0,0]),b=carte.containerPointToLayerPoint(t),x=a.x+t.x*coupe/100
+  volet.style.clip=`rect(${a.y}px,${b.x}px,${b.y}px,${x}px)`;lisiere.style.setProperty('--x',coupe+'%');poignee.setAttribute('aria-valuenow',Math.round(coupe))
+ }
+ carte.on('move zoom resize viewreset zoomend',rogner)
+ function couper(v){coupe=Math.max(2,Math.min(98,v));rogner()}
+ function glisser(de,vers,ms=1300){
+  cancelAnimationFrame(anim);if(calme)return couper(vers)
+  const t0=performance.now();(function pas(t){const u=Math.min(1,(t-t0)/ms),e=u*u*(3-2*u);couper(de+(vers-de)*e);if(u<1)anim=requestAnimationFrame(pas)})(t0)
+ }
+ function comparer(oui){
+  if(oui===ouvert)return;ouvert=oui;lisiere.hidden=!oui
+  if(oui){passe.addTo(carte);glisser(98,o.milieu?o.milieu():50)}else{cancelAnimationFrame(anim);passe.remove()}
+  el.classList.toggle('compare',oui)
+ }
+ poignee.onpointerdown=e=>{e.preventDefault();e.stopPropagation();cancelAnimationFrame(anim);poignee.setPointerCapture(e.pointerId)}
+ poignee.onpointermove=e=>{if(poignee.hasPointerCapture(e.pointerId)){const r=el.getBoundingClientRect();couper((e.clientX-r.left)/r.width*100)}}
+ poignee.onkeydown=e=>{const v={ArrowLeft:coupe-3,ArrowRight:coupe+3,Home:2,End:98}[e.key];if(v!==undefined){e.preventDefault();e.stopPropagation();couper(v)}}
+ // Repères
+ const reperes=o.lieux.map((s,i)=>{
+  const m=L.marker(s.point,{icon:L.divIcon({className:'repere '+(s.cote||'r'),iconSize:[0,0],html:`<a href="#${s.slug}/passe" aria-label="${s.nom}"><i></i><span>${s.signe}${s.court}</span></a>`}),keyboard:false,riseOnHover:true}).addTo(carte)
+  m.getElement().querySelector('a').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();e.stopPropagation();o.choix(i)});return m})
+ const marge=()=>{const m=o.marge?o.marge():{};return{paddingTopLeft:m.hg||[24,24],paddingBottomRight:m.bd||[24,24]}}
+ let actif=-1
+ const api={carte,comparer,
+  archipel(vite){actif=-1;comparer(false);reperes.forEach(m=>m.getElement().classList.remove('actif'));if(tactile&&o.page)carte.dragging.disable()
+   carte[vite||calme?'fitBounds':'flyToBounds']([[15.83,-61.82],[16.52,-61.0]],{...marge(),duration:1.6})},
+  aller(i,vite){
+   if(i===actif)return;actif=i;const s=o.lieux[i];reperes.forEach((m,n)=>m.getElement().classList.toggle('actif',n===i))
+   carte.dragging.enable();comparer(false)
+   const z=s.zoom||17,m=marge(),d=L.point((m.paddingTopLeft[0]-m.paddingBottomRight[0])/2,(m.paddingTopLeft[1]-m.paddingBottomRight[1])/2),c=carte.unproject(carte.project(s.point,z).subtract(d),z)
+   const fin=()=>{if(actif===i)comparer(true)}
+   if(vite||calme){carte.setView(c,z,{animate:false});fin()}else{carte.once('moveend',fin);carte.flyTo(c,z,{duration:2.4,easeLinearity:.2})}
+  }}
+ api.archipel(true);new ResizeObserver(()=>{carte.invalidateSize({pan:false});if(actif<0)api.archipel(true);else rogner()}).observe(el)
+ return api
+}
+
+// Carte d'ouverture
+const LIEUX=[{"slug": "petit-canal", "nom": "Prison de Petit-Canal", "court": "Petit-Canal", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V15l9-6 9 6v19M23 18h12v16M3 16l11-8 11 8M10 34V24a4 4 0 0 1 8 0v10m-5-13v13m3-13v13M12 15h4m11 7h4v6h-4z\"/></svg>", "point": [16.38009, -61.49226], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, le bourg est bien plus petit et la végétation l’entoure. Un nuage cache une partie de la photo d’époque.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu après 1844."}, {"slug": "murat", "nom": "Moulin Murat", "court": "Moulin Murat", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 36h24m-21 0 3-18 6-7 6 7 3 18M14 18h12M17 36v-5a3 3 0 1 1 6 0v5M7 6l26 22M7 28 33 6M16 14l-7-5 3-4 6 7m6 8 7 5-3 4-6-7m1-8 5-8 5 4-8 6m-8 4-5 8-5-4 8-6\"/></svg>", "point": [15.87837, -61.298851], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, de petites parcelles et des bois occupent les alentours du domaine.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1830."}, {"slug": "beauport", "nom": "Beauport, pays de la canne", "court": "Beauport", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V19l10-6v7l9-6v6l10-6v20M26 18l1-12h5l1 9M9 29v-5h5v5Zm9 0v-5h5v5Zm9 0v-5h4v5Z\"/></svg>", "point": [16.41743, -61.5146], "cote": "l", "zoom": 16.75, "quoi": "Dans les années 1950, l’usine est en activité. On distingue les halles, les maisons, les voies et les carrés de canne.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1960."}, {"slug": "trianon", "nom": "Habitation Roussel-Trianon", "court": "Roussel-Trianon", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M5 33V20h24v13M3 20l5-6h18l5 6M8 33v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6M30 16l1-11h4l1 28\"/></svg>", "point": [15.898509, -61.322739], "cote": "l", "zoom": 17, "quoi": "Dans les années 1950, les cultures entourent entièrement les bâtiments de l’ancienne sucrerie.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1865."}, {"slug": "zevallos", "nom": "Habitation Zévallos", "court": "Zévallos", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M6 33V17H4l8-9h16l8 9H6m28 0v16M5 25h30M10 17v16m10-16v16m10-16v16M6 22h28M6 30h28M15 17v5m10-5v5m-10 3v5m10-5v5M14 13h3m6 0h3\"/></svg>", "point": [16.305412, -61.302109], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, l’usine est fermée depuis longtemps. Les champs bordent la route, presque sans maisons.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1890."}, {"slug": "fort-delgres", "nom": "Fort Delgrès", "court": "Fort Delgrès", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V13h4v4h4v-4h4v8h6v-8h4v4h4v-4h4v21M16 34v-6a4 4 0 0 1 8 0v6M20 20V5l8 3-8 3M10 24v4m20-4v4\"/></svg>", "point": [15.988678, -61.722999], "cote": "r", "zoom": 16.75, "quoi": "Les bastions se lisent nettement dans les années 1950, entre la ville de Basse-Terre et la mer.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu en mai 1802."}],accueil=document.querySelector('#accueil'),fiche=document.querySelector('#fiche'),large=()=>innerWidth>850
+addEventListener('DOMContentLoaded',()=>{
+ if(!window.L)return
+ const carte=fondIGN(document.querySelector('#fond'),{lieux:LIEUX,molette:false,page:true,milieu:()=>large()?70:50,
+  marge:()=>large()?{hg:[Math.min(innerWidth*.45,680),60],bd:[90,60]}:{hg:[26,34],bd:[26,34]},choix:descendre})
+ function descendre(i){const s=LIEUX[i];accueil.hidden=true;fiche.hidden=false
+  fiche.querySelector('h2').textContent=s.nom;fiche.querySelector('.quoi').textContent=s.quoi
+  fiche.querySelector('.cta').innerHTML=(s.slug==='beauport'?'<a class="btn gold" href="#vie">Voir la vie sur place</a>':'')+`<a class="btn ${s.slug==='beauport'?'line':'gold'}" href="/carte#${s.slug}/passe/3d">Visiter en 3D</a><a class="btn line" href="#${s.slug}/passe">Comparer les époques</a>`
+  fiche.querySelector('.cle').textContent=s.cle;carte.aller(i)}
+ fiche.querySelector('.retour').onclick=()=>{fiche.hidden=true;accueil.hidden=false;carte.archipel()}
+ const [plus,moins]=$$('.zoom button');plus.onclick=()=>carte.carte.zoomIn();moins.onclick=()=>carte.carte.zoomOut()
+})
+// Films de Beauport : lecture seulement quand la section est visible
+const film=document.querySelector('.film video'),pause=document.querySelector('.pause'),scenes=$$('.scenes button');let voulu=!calm,vu=false,scene=0
+const icone=()=>{pause.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="'+(film.paused?'m7 4 13 8-13 8z':'M8 5v14m8-14v14')+'"/></svg>';pause.setAttribute('aria-label',film.paused?'Lire':'Mettre en pause')}
+function montrer(n){scene=n;scenes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n-1)));film.poster=`/films/beauport-${n}.jpg`;film.src=`/films/beauport-${n}.mp4`;if(voulu&&vu)film.play().catch(()=>{})}
+scenes.forEach((b,i)=>b.onclick=()=>{voulu=true;vu=true;montrer(i+1)})
+pause.onclick=()=>{if(!scene)montrer(1);if(film.paused){voulu=true;film.play().catch(()=>{})}else{voulu=false;film.pause()}}
+film.onplay=film.onpause=icone;icone()
+new IntersectionObserver(([e])=>{vu=e.isIntersecting;if(vu){if(!scene)montrer(1);if(voulu)film.play().catch(()=>{})}else film.pause()},{threshold:.35}).observe(film)
 </script>
 </body>
 </html>
