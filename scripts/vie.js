@@ -2,10 +2,27 @@
 import * as T from './three.mjs'
 import {GLTFLoader} from './three.mjs'
 const PI=Math.PI
-let source
+let source,matP
 const charger=()=>source??=fetch('/modeles/beauport-1950.glb').then(r=>{if(!r.ok)throw Error('Scène de vie indisponible');return r.arrayBuffer()}).catch(e=>{source=null;throw e})
 const alea=s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
 const REPOS={Coupeur:0,Attacheuse:4,Attacheuse_2:8,Chargeur:12,Aiguilleur:16,Conducteur:20}
+// Paquet d'une dizaine de tronçons d'un mètre, noué avec des feuilles. Géométrie légère, axe X.
+function fagot(graine,n=11){
+ const r=alea(graine),p=[],c=[],ix=[],pl=[],tube=(pts,ray,coul,cotes)=>{
+  const k0=p.length/3
+  pts.forEach((q,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize(),u=new T.Vector3(Math.abs(d.x)>.7?0:1,Math.abs(d.x)>.7?1:0,0).cross(d).normalize(),v=d.clone().cross(u)
+   for(let j=0;j<cotes;j++){const t=j*2*PI/cotes,x=Math.cos(t)*ray,y=Math.sin(t)*ray;p.push(q[0]+u.x*x+v.x*y,q[1]+u.y*x+v.y*y,q[2]+u.z*x+v.z*y);c.push(...coul[i])}})
+  for(let i=0;i<pts.length-1;i++)for(let j=0;j<cotes;j++){const a=k0+i*cotes+j,b=k0+i*cotes+(j+1)%cotes;ix.push(a,b,b+cotes,a,b+cotes,a+cotes)}
+  for(const [i,sens] of [[0,-1],[pts.length-1,1]])for(let j=1;j<cotes-1;j++)ix.push(k0+i*cotes,k0+i*cotes+(sens>0?j:j+1),k0+i*cotes+(sens>0?j+1:j))
+ }
+ for(let i=0;i<n;i++){let q;for(let e=0;e<50;e++){const a=r()*2*PI,d=Math.sqrt(r())*.062;q=[Math.cos(a)*d,Math.sin(a)*d];if(pl.every(o=>Math.hypot(o[0]-q[0],o[1]-q[1])>.029))break}pl.push(q)
+  const L=.93+r()*.14,x0=-L/2+(r()-.5)*.05,ton=r()
+  const vert=[.36-.08*ton,.33-.05*ton,.10+.05*ton],pal=[.44,.38,.22],pts=[],col=[]
+  for(let k=0;k<=5;k++){const u=k/5;pts.push([x0+u*L,q[0]*(.78+.22*Math.abs(2*u-1)),q[1]*(.78+.22*Math.abs(2*u-1))]);col.push(k%5===0?[.55,.50,.34]:k%2?vert:pal)}
+  tube(pts,.0145,col,5)}
+ for(const x of [-.02,.015])tube(Array.from({length:11},(_,i)=>{const a=i*2*PI/10;return[x+.015*Math.sin(a),.066*Math.cos(a),.066*Math.sin(a)]}),.007,Array(11).fill([.13,.19,.04]),4)
+ const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(c),3));g.setIndex(ix);g.computeVertexNormals();return g
+}
 export function vie(scene,modele){
  const groupe=new T.Object3D();groupe.name='Beauport_1950';scene.add(groupe)
  const lecteurs=[],leger=innerWidth<760,train=new T.Object3D();groupe.add(train);let pret=false
@@ -22,7 +39,8 @@ export function vie(scene,modele){
    }
    for(const n in G){const [x,y,z,cap,parent]=places[n];G[n].position.set(x,y,z);G[n].rotation.y=cap;G[n].userData.parent=parent;base.add(G[n])}
    base.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}})
-   const m=new T.AnimationMixer(base);m.clipAction(glb.animations[0]).play();lecteurs.push([m,decal]);return [base,G]
+   const noms=new Set;base.traverse(o=>noms.add(o.name));const geste=glb.animations[0];geste.tracks=geste.tracks.filter(t=>noms.has(t.name.slice(0,t.name.lastIndexOf('.'))))
+   const m=new T.AnimationMixer(base);m.clipAction(geste).play();lecteurs.push([m,decal]);return [base,G]
   }
   // gabarits : retirés de la scène avant le classement des acteurs
   const gab={};for(const o of [...a.scene.children])if(/^(touffe|herbe|paillis|paquet)\d|^Loco|^Wagon/.test(o.name)){gab[o.name]=o;a.scene.remove(o)}
@@ -30,6 +48,9 @@ export function vie(scene,modele){
   const [A]=acteurs(a,{Coupeur:[-12.7,.06,29.4,-PI/2-.35],Attacheuse:[-8.6,.06,31.6,1.9],Attacheuse_2:[-7.4,.06,26.6,.5],Chargeur:[-12.2,.05,17.95,PI],Aiguilleur:[10.8,.03,9.72,-.95],Conducteur:[0,0,0,PI/2]},0)
   const [B]=acteurs(b,{Coupeur:[-12.5,.06,34.8,-PI/2+.2],Attacheuse:[-8.9,.06,37.0,2.6],Chargeur:[-17.4,.05,17.95,PI]},2.7)
   groupe.add(A,B)
+  const paq=[fagot(11),fagot(29)]
+  for(const n of [0,1])gab['paquet'+n].traverse(o=>{if(o.isMesh)o.geometry=paq[n]})
+  for(const q of [A,B])q.traverse(o=>{if(/_paquet/.test(o.name))o.traverse(m=>{if(m.isMesh){m.geometry=paq[0];m.material=matP??=Object.assign(m.material.clone(),{vertexColors:true})}})})
   const mailles=o=>{const l=[];o.traverse(x=>x.isMesh&&l.push(x));return l}
   function semer(nom,liste,parent=groupe,ombre=true){
    if(!liste.length)return
@@ -60,7 +81,7 @@ export function vie(scene,modele){
   }
   const loco=gab.Locomotive_Brookville;loco.position.set(8.1,0,0);train.add(loco);loco.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true})
   ;[1,.95,1].forEach((p,i)=>{const w=wagon(p);w.position.x=8.1-5.5-5.05*i;train.add(w)})
-  A.traverse(o=>{if(o.userData.parent)0});const cond=A.children.find(o=>o.children[0]?.position.x===-20);if(cond){cond.position.set(8.1-1.45,1.16,-.30);train.userData.cond=cond}
+  const cond=A.children.find(o=>o.children[0]?.position.x===-20);if(cond){cond.position.set(8.1-1.45,1.16,-.30);train.userData.cond=cond}
   train.position.set(0,.30,12)
   ;[[-10.2,.5],[-15.25,1],[-20.3,1]].forEach(([x,p])=>{const w=wagon(p);w.position.set(x,.30,16.15);groupe.add(w)})
   pret=true
