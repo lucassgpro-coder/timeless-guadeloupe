@@ -1,4 +1,5 @@
 import {sol,dedans} from './hauteurs.js'
+import {solz,versChamp} from './zevallos-sol.js'
 export const trail={
  p:[
  ['Dans la cour',[3.24,2.01,.55],[-2.8,2.42,2.57],'Le figuier a poussé après l’abandon. Changez d’époque ici pour retrouver la cour et les murs avant son implantation.'],
@@ -33,7 +34,7 @@ trail.b.push(['Les ateliers',[-25,1.67,6],[-21,3.8,-12],'Les machines et les voi
 trail.f.push(['La poudrière',[50,15.2,-26],[62,14.6,-41],'La grande poudrière servait au stockage de la poudre. En 1976, elle a accueilli des scientifiques pendant la crise de la Soufrière.'])
 trail.t.push(['La cheminée',[29,1.67,6],[35,9,-12],'Au-dessus du soubassement en pierre, le conduit de briques évacuait les fumées de la sucrerie à vapeur.'])
 trail.z.push(['Les lucarnes',[3,2.1,18],[1,11,3.45],'Depuis le jardin, levez les yeux au-dessus de la galerie haute. Les lucarnes percent le versant du toit de tuiles.'])
-trail.z.push(['Au pied de la cheminée',[-13.55,2.14,-142.8],[-19,3.2,-149.5],'La corniche marque le passage du socle carré au conduit circulaire. Contournez la base pour repérer les deux ouvertures.'])
+trail.z.push(['Au pied de la cheminée',[-12,-2.03,-141],[-19,-.2,-149.5],'La corniche marque le passage du socle carré au conduit circulaire. Contournez la base pour repérer les deux ouvertures.'])
 trail.m.push(['La coiffe',[2,2.55,-8],[0,11,0],'Le sommet de la tour est aujourd’hui ouvert. La forme de la toiture ancienne est une hypothèse inspirée du moulin de Bézard.'])
 trail.p.push(['Sous le figuier',[2.7,2,1.4],[-5,4.2,4.6],'Du côté du pavillon, les racines se sont introduites entre les pierres après l’abandon de la geôle.'])
 export const sequence=[
@@ -61,14 +62,17 @@ export function walkable(k,stop,x,z){
  }
  if(k==='z'&&stop===5){
   const u=Math.abs(x+19),v=Math.abs(z+149.5)
-  return Math.max(u,v)>2.94&&Math.hypot(u,v)<11.2
+  return Math.max(u,v)>3.85&&Math.hypot(u,v)<14
  }
+ if(k==='z'&&stop===trail.z.length-2)return x>-12&&x<40&&z>-120.6&&z<-96&&!(x>0&&x<16&&z<-115.4)
+ if(k==='z'&&stop===trail.z.length-1){const [a,b]=versChamp(x,z);return a>-15&&a<2.6&&b>-3&&b<42&&Math.hypot(a+5.7,b-19.3)>2.6}
  if(k==='z'&&[1,2].includes(stop))return x>-7.99&&x<8&&z>4.05&&z<4.8
  if(k==='f'){const d=.7;return dedans(x,z)&&Math.hypot(sol(x+d,z)-sol(x-d,z),sol(x,z+d)-sol(x,z-d))<1.25}
  return areas[k].some(([l,r,t,b])=>x>=l&&x<=r&&z>=t&&z<=b)
 }
 export function eye(k,stop,x,z,period){
  if(k==='z'&&[1,2].includes(stop))return 1.65+(.016*x-.034*z+(stop===1?1.589:5.89))
+ if(k==='z'&&stop>=5)return solz(x,z)+1.65
  if(k==='m')return 2.44+Math.max(0,1-Math.hypot(x,z)/6)*.58
  if(k==='p')return z>10?1.65:1.99
  if(k==='f'&&stop!==6)return sol(x,z)+(stop===5?1.71:1.65)
@@ -78,4 +82,6 @@ export function eye(k,stop,x,z,period){
 trail.f.push(
  ['Le mémorial',[-54.5,1.71+4.32,21.78],[-54,1.58+4.32,25.2],'En 2002, Roger Arékian donne un visage au souvenir de Louis Delgrès. Faites quelques pas sur le côté pour découvrir le profil du portrait.'],
  ['Le poing levé',[75.5643,1.65+15.34,25.4664],[78.452,1.58+15.34,28.6636],'Le poing mesure 3 m. La caméra est à 1,65 m du sol. Le paysage reprend le panorama de REV. Depuis le mémorial, le poing se trouve à environ 132 m à vol d’oiseau vers l’est.'])
-export const visitTrail=(k,era,both)=>k==='f'&&(era||both)?trail.f.slice(0,5):trail[k]
+trail.z.push(['La cour à cannes',[17.2,-.27,-106.9],[5,.0,-121.6],'Les wagons passent à la bascule avant le moulin. Le local de pesée est conservé. Les halles, les rails et le wagon sont restitués.'],
+ ['Dans la canne',[118,1.3,-52],[110.9,1.35,-61.7],'Vers 1870, le propriétaire demande soixante travailleurs indiens. Ils coupent aux côtés des ouvriers créoles. La place du carré est supposée, d’après le tracé visible sur la photo aérienne des années 1950.'])
+export const visitTrail=(k,era,both)=>k==='z'&&(!era||both)?trail.z.slice(0,-2):k==='f'&&(era||both)?trail.f.slice(0,5):trail[k]

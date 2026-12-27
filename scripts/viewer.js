@@ -6,6 +6,7 @@ import {cast} from './people.js'
 import {lookout} from './lookout.js'
 import {siege} from './siege.js'
 import {POING} from './fort.js'
+import {PIED,HAUTEUR} from './zevallos.js'
 const points={
  "p":[["Ensemble",[25,24,34],[0,4.9,0],39],["Cour",[3.24,1.02,0.55],[-2.8,2.42,2.57],69],["Cellules",[1,35,10],[0,0,0],46],["Entrée",[-7.3,1.73,17],[-1.6,2.36,7.3],49]],
  "z":[["Ensemble",[20,15,37],[0,5.9,0],39],["Galeries",[-9,4.2,20],[-2,5.25,3],36],["Ferronnerie",[6.8,7.5,10],[3.4,6.42,4.95],36],["Toiture",[14,23,20],[0,8,0],48]],
@@ -61,7 +62,7 @@ async function clean(glb,name,signal){
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 function positionChimney(root,chimney){
  chimney.name='Grande_Cheminee'
- chimney.position.set(-19,ground.z,-149.5)
+ chimney.position.set(-19,PIED,-149.5);chimney.scale.setScalar(HAUTEUR/17)
  root.add(chimney)
 }
 function clear(scene){
@@ -287,11 +288,13 @@ export function visit(container,key,onLost,project){
    if(key==='z'){
     const {keyLight:light,shadow}=versions[i]
     versions[i].scene.fog.density=.0031-.00218*Math.min(1,Math.max(0,(cam.position.y-24)/54))
-    const tower=cam.position.z< -104||walking===5||walking<0&&ctl.target.z< -116
-    if(!!light.userData.tower!==tower){
-     light.userData.tower=tower
-     light.target.position.set(tower?-19:0,tower?7:4,tower?-149.5:0)
-     light.position.copy(light.target.position).add(new T.Vector3(23.68,26.56,17.12))
+    // l'ombre portée suit l'endroit visité : maison, cheminée, cour à cannes, champ
+    const lieux=[[0,4,0],[-19,3,-149.5],[9,0,-122],[113,1,-59]],ici=walking===5?1:lieux.reduce((b,[x,,z],n)=>{const a=Math.hypot(cam.position.x-x,cam.position.z-z)+Math.hypot(ctl.target.x-x,ctl.target.z-z);return a<b[0]?[a,n]:b},[1e9,0])[1]
+    if(light.userData.lieu!==ici){
+     light.userData.lieu=ici
+     light.target.position.set(...lieux[ici])
+     light.position.copy(light.target.position).add(new T.Vector3(...(i?[-17.4,24.6,14.6]:[23.68,26.56,17.12])))
+     light.target.updateMatrixWorld()
      shadow.needsUpdate=true
     }
    }
