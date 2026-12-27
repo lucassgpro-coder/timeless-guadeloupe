@@ -9,6 +9,10 @@ export const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort 
 export const lire=d=>new Promise((ok,non)=>new GLTFLoader().parse(d.slice(0),'',ok,non))
 export function image(u,srgb=true){const t=new T.Texture(),i=new Image();if(srgb)t.colorSpace='srgb';t.wrapS=t.wrapT=1000;t.anisotropy=8;i.onload=()=>{t.image=i;t.needsUpdate=true};i.src=u;return t}
 // Herbe de près sur le sol peint, brume bleutée au loin.
+const BRUME=`#ifdef USE_FOG
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
+     #endif`
+export const brume=(m,cle,plat)=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',BRUME);if(plat)s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);')};m.customProgramCacheKey=()=>cle}
 export function matieresSol(m,herbe){
    if(/^Sol_/.test(m.name)){m.onBeforeCompile=s=>{s.uniforms.brin={value:herbe}
      s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
@@ -17,15 +21,13 @@ export function matieresSol(m,herbe){
       vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
     m.customProgramCacheKey=()=>'sol-fort'}
    // au loin, une brume bleutée plutôt que blanche
-   if(/^Loin_/.test(m.name)){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`#ifdef USE_FOG
-      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
-     #endif`)};m.customProgramCacheKey=()=>'loin-fort'}
+   if(/^Loin_/.test(m.name))brume(m,'loin-fort')
 }
 // Arbres en panneaux croisés : [x, y, z, hauteur]
 export function panneaux(liste,place){
 {const p=[],n=[],u=[],q=[];for(const [a,k] of [[0,0],[PI/2,.5]]){const c=Math.cos(a)*.5,s=Math.sin(a)*.5,b=p.length/3;for(const [i,y,U,W] of [[-1,0,0,0],[1,0,.5,0],[1,1,.5,1],[-1,1,0,1]]){p.push(i*c,y,i*s);n.push(0,.9,.43);u.push((U?.494:.006)+k,W?.992:.004)}q.push(b,b+1,b+2,b,b+2,b+3)}
    const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('normal',new T.BufferAttribute(new Float32Array(n),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(u),2));b.setIndex(q)
-   const m=new T.MeshStandardMaterial({map:image('/modeles/arbres.webp'),alphaTest:.42,side:2,roughness:1,color:0xe8efcf});const o=new T.Mesh(b,m);place(o,liste.map(([x,y,z,h],i)=>[x,y,z,i*1.7,h]))}
+   const m=new T.MeshStandardMaterial({map:image('/modeles/arbres.webp'),alphaTest:.42,side:2,roughness:1,color:0xe8efcf});brume(m,'arbres-brume',true);const o=new T.Mesh(b,m);place(o,liste.map(([x,y,z,h],i)=>[x,y,z,i*1.7,h]))}
 }
 // Batterie : s le long du parapet, d vers l'intérieur
 const F0=[-95,-119],l0=Math.hypot(5,41),FU=[5/l0,41/l0],FN=[FU[1],-FU[0]]

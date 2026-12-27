@@ -7,7 +7,7 @@ const charger=()=>source??=fetch('/modeles/beauport-1950.glb').then(r=>{if(!r.ok
 const alea=s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
 const REPOS={Coupeur:0,Attacheuse:4,Attacheuse_2:8,Chargeur:12,Aiguilleur:16,Conducteur:20}
 // Paquet d'une dizaine de tronçons d'un mètre, noué avec des feuilles. Géométrie légère, axe X.
-export function fagot(graine,n=11){
+export function fagot(graine,n=11,ray=.0145){
  const r=alea(graine),p=[],c=[],ix=[],pl=[],tube=(pts,ray,coul,cotes)=>{
   const k0=p.length/3
   pts.forEach((q,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize(),u=new T.Vector3(Math.abs(d.x)>.7?0:1,Math.abs(d.x)>.7?1:0,0).cross(d).normalize(),v=d.clone().cross(u)
@@ -19,7 +19,7 @@ export function fagot(graine,n=11){
   const L=.93+r()*.14,x0=-L/2+(r()-.5)*.05,ton=r()
   const vert=[.34-.10*ton,.31-.04*ton,.045+.03*ton],pal=[.40,.32,.12],pts=[],col=[]
   for(let k=0;k<=5;k++){const u=k/5;pts.push([x0+u*L,q[0]*(.78+.22*Math.abs(2*u-1)),q[1]*(.78+.22*Math.abs(2*u-1))]);col.push(k%5===0?[.52,.44,.22]:k%2?vert:pal)}
-  tube(pts,.0145,col,5)}
+  tube(pts,ray,col,5)}
  for(const x of [-.02,.015])tube(Array.from({length:11},(_,i)=>{const a=i*2*PI/10;return[x+.015*Math.sin(a),.066*Math.cos(a),.066*Math.sin(a)]}),.007,Array(11).fill([.13,.19,.04]),4)
  const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(c),3));g.setIndex(ix);g.computeVertexNormals();return g
 }

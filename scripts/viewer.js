@@ -287,7 +287,7 @@ export function visit(container,key,onLost,project){
    if(!cast)continue
    if(key==='z'){
     const {keyLight:light,shadow}=versions[i]
-    versions[i].scene.fog.density=.0031-.00218*Math.min(1,Math.max(0,(cam.position.y-24)/54))
+    versions[i].scene.fog.density=.0011
     // l'ombre portée suit l'endroit visité : maison, cheminée, cour à cannes, champ
     const lieux=[[0,4,0],[-19,3,-149.5],[9,0,-122],[113,1,-59]],ici=walking===5?1:lieux.reduce((b,[x,,z],n)=>{const a=Math.hypot(cam.position.x-x,cam.position.z-z)+Math.hypot(ctl.target.x-x,ctl.target.z-z);return a<b[0]?[a,n]:b},[1e9,0])[1]
     if(light.userData.lieu!==ici){
