@@ -49,7 +49,7 @@ export function fort(scene,modele,passe){
   if(fregate){fregate.position.set(0,0,0);fregate.traverse(o=>{o.castShadow=false});for(let i=0;i<3;i++){const n=scene.getObjectByName('Navire_'+i);if(n){n.clear();n.add(fregate.clone())}}}
   if(canon){canon.position.set(0,0,0);place(canon,[5,12.2,19.4,26.6,33.8].map((s,i)=>{const [x,z]=lieu(s,i===1?9.25:5.85);return [x,1.05,z,cap(0,-1),1.6]}))}
   // arbres en panneaux croisés
-  {const p=[],n=[],u=[],q=[];for(const [a,k] of [[0,0],[PI/2,.5]]){const c=Math.cos(a)*.5,s=Math.sin(a)*.5,b=p.length/3;for(const [i,y,U,W] of [[-1,0,0,0],[1,0,.5,0],[1,1,.5,1],[-1,1,0,1]]){p.push(i*c,y,i*s);n.push(0,.9,.43);u.push(U+k,W)}q.push(b,b+1,b+2,b,b+2,b+3)}
+  {const p=[],n=[],u=[],q=[];for(const [a,k] of [[0,0],[PI/2,.5]]){const c=Math.cos(a)*.5,s=Math.sin(a)*.5,b=p.length/3;for(const [i,y,U,W] of [[-1,0,0,0],[1,0,.5,0],[1,1,.5,1],[-1,1,0,1]]){p.push(i*c,y,i*s);n.push(0,.9,.43);u.push((U?.494:.006)+k,W?.992:.004)}q.push(b,b+1,b+2,b,b+2,b+3)}
    const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('normal',new T.BufferAttribute(new Float32Array(n),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(u),2));b.setIndex(q)
    const m=new T.MeshStandardMaterial({map:image('/modeles/arbres.webp'),alphaTest:.42,side:2,roughness:1,color:0xe8efcf});const a=arbres[passe?'passe':'actuel'].filter((_,i)=>!leger||i%2),o=new T.Mesh(b,m);place(o,a.map(([x,y,z,h],i)=>[x,y,z,i*1.7,h]))}
   if(passe){
@@ -65,6 +65,16 @@ export function fort(scene,modele,passe){
    for(const [a,b] of [[-14.8,74.6],[-14.1,75.1]])tonneau(a,sol(a,b),b)
    for(const [s0,d0] of [[14.2,5.3],[21.6,5.3],[9.4,5.4]])for(let h=0;h<4;h++){const n=4-h;for(let i=0;i<n;i++)for(let k=0;k<n;k++){const [a,b]=lieu(s0+(i-(n-1)/2)*.155,d0+(k-(n-1)/2)*.155);objets.rod([a,y0+.02+h*.112,b],[a,y0+.09+h*.112,b],.05,0x1a1817,.078,8);objets.rod([a,y0+.09+h*.112,b],[a,y0+.15+h*.112,b],.078,0x1a1817,.045,8)}}
    objets.bake(racine,'Objets_1802')
+   // poterne du Galion, place et forme interprétées
+   {let and;g.traverse(o=>{if(o.isMesh&&o.material.name==='Andesite')and=o.material})
+    const p=(u,d,h)=>[27.5+.371*u+.928*d,4.6+h,86.6-.928*u+.371*d],w=.85,H=1.75,n=14,arc=(a,b,i)=>[a*Math.cos(PI*i/n),H+b*Math.sin(PI*i/n)]
+    const inn=[[w,0]],out=[[w+.34,0]];for(let i=0;i<=n;i++){inn.push(arc(w,w*.85,i));out.push(arc(w+.34,w*.85+.36,i))}inn.push([-w,0]);out.push([-w-.34,0])
+    const pan=(faces,m)=>{const a=[],t=[];for(const q of faces)for(const i of [0,1,2,0,2,3]){a.push(...p(...q[i]));t.push((q[i][0]+q[i][1])*.5,q[i][2]*.5)}const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(a),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(t),2));b.computeVertexNormals();const o=new T.Mesh(b,m);o.castShadow=o.receiveShadow=true;racine.add(o)}
+    const pierre=and?and.clone():new T.MeshStandardMaterial({color:0x5b5851});pierre.side=2;const F=[],N=[]
+    for(let i=0;i<inn.length-1;i++){const [a,b]=inn[i],[c,d]=inn[i+1],[e,h]=out[i],[k,l]=out[i+1];F.push([[a,1.66,b],[e,1.66,h],[k,1.66,l],[c,1.66,d]],[[a,1.66,b],[c,1.66,d],[c,1.3,d],[a,1.3,b]],[[e,1.66,h],[k,1.66,l],[k,.8,l],[e,.8,h]]);N.push([[0,1.40,0],[a,1.40,b],[c,1.40,d],[0,1.40,0]])}
+    pan(F,pierre);pan(N,new T.MeshBasicMaterial({color:0x0b0a08,side:2}))
+    pan([[[w,1.7,0],[w+.95,2.35,0],[w+.95,2.35,2.35],[w,1.7,2.35]]],new T.MeshStandardMaterial({color:0x5d4029,roughness:.9,side:2}))
+   }
    const X={Chargeur:0,Servant:4,Chef:8,Officier:12,Garde:16,Cuisiniere:20,Cartouches:24,Marcheur:28,Porteuse:32},data=await charger('/modeles/fort-vie.glb')
    for(const [decal,P] of [[0,{Chargeur:[...lieu(12.51,5.55),cap(0,1)],Servant:[...lieu(10.85,9.5),cap(.85,-.35)],Chef:[...lieu(12.25,11.15),cap(0,-1)],Officier:[...lieu(16.2,5.15),cap(.18,-1)],Garde:[-62,90.5,2.4],Cuisiniere:[-23.0,80.05,.75],Cartouches:[-18.1,75.55,.1],Marcheur:'a',Porteuse:'b'}],[2.6,{Chargeur:[...lieu(26.9,3.9),cap(0,1)],Servant:[...lieu(28.2,6.8),cap(-.8,-.3)],Chef:[...lieu(19.45,8.2),cap(0,-1)],Garde:[...lieu(30.4,9.4),cap(-.4,-.8)],Cartouches:[-16.8,75.55,-.1],Marcheur:'c',Porteuse:'d'}]]){
     if(leger&&decal)continue
