@@ -97,24 +97,24 @@ stop('Les écuries',[3,3,24],[19,12,42],2,[0,1],
 'Longeons la mare pour retrouver les écuries. La brique souligne la pierre claire des ouvertures. Même après l’arrivée de la vapeur, une habitation devait encore faire une place aux animaux. Un bâtiment agricole raconte ainsi une autre partie du travail quotidien.')
 ],
 f:[
-stop('Les batteries',[-83,2,9],[-64,11,19],1,[2,6],
-'Les canons sont tournés vers la rade. L’enceinte suit ici une ligne brisée.',
+stop('Les batteries',[-73,2.4,145],[-55,6.4,157],1,[2,6],
+'Ce bastion domine la rade et la ville de Basse-Terre. Le relief est celui du LiDAR HD de l’IGN.',
 'La position des pièces illustre la défense de la rade. Leur nombre ne constitue pas un inventaire de 1802.',
 'Depuis les hauteurs de Basse-Terre, le fort domine la rade. En mai 1802, on l’appelle encore le fort Saint-Charles. Louis Delgrès et ses compagnons y résistent aux troupes envoyées par Bonaparte. Ils défendent la liberté conquise lors de la première abolition de l’esclavage.'),
-stop('La caserne',[-7,9,-20],[-32,17,22],0,[1,4],
-'La longueur du bâtiment se lit dans la répétition des baies qui donnent sur la cour.',
+stop('La caserne',[-12,8.5,34],[-52,16,92],0,[1,4],
+'Une partie de la caserne est restaurée. Le reste subsiste en murs arasés.',
 'La façade présentée est une hypothèse. Les bâtiments du fort ont connu de nombreuses transformations.',
 'Tournons le dos à la mer. Au bord de la cour, une longue façade domine les autres bâtiments. C’est la grande caserne, destinée au logement des soldats. Pour comprendre la vie de la garnison, il faut aussi chercher deux ressources essentielles, l’eau et la poudre.'),
-stop('La citerne',[32.6,1,-12],[42,17,1],2,[4],
-'Entre la caserne et la poudrière, cherchez le bassin allongé, au ras du sol.',
-'Cette réserve d’eau illustre les besoins de la garnison. Le mode d’alimentation reste à préciser.',
-'À côté de la caserne, il faut cette fois baisser les yeux. Le bassin allongé représente une citerne. Conserver de l’eau était indispensable aux hommes du fort. Le diagnostic archéologique laisse ouverte une question très concrète. Comment cette citerne était-elle alimentée ?'),
-stop('La poudrière',[65,7.4,-20],[48,16,1],4,[4,6],
+stop('L’eau du fort',[56,15,16],[34,26,44],2,[4],
+'Un creux rectangulaire se lit dans le relief. Rien ne confirme ici qu’il s’agisse d’une citerne.',
+'La garnison dépendait de citernes. Leur emplacement n’est pas restitué dans cette vue.',
+'Sur cette plate-forme, un creux rectangulaire se devine dans le sol. Nous ne savons pas s’il s’agit d’une citerne. Conserver de l’eau était indispensable aux hommes du fort. Le diagnostic archéologique laisse ouverte une question très concrète. Comment cette citerne était-elle alimentée ?'),
+stop('La poudrière',[63.5,17,-42],[34,30,-12],4,[4,6],
 'Le bâtiment isolé à deux pans correspond à la grande poudrière. Son usage a changé au fil du temps.',
 'Le volume indique le stockage de la poudre. La position et l’aspect sont simplifiés.',
 'La grande poudrière servait à conserver la poudre des canons. Bien plus tard, en 1976, ce même bâtiment a accueilli des scientifiques pendant la crise de la Soufrière. Une histoire de surveillance du volcan se superpose ici à celle de la défense de la ville.'),
-stop('La poterne',[22,3.4,45],[8,9,25],3,[0,3],
-'Ce passage traverse le rempart du côté du Galion. L’escalier est une interprétation du relief.',
+stop('La poterne',[28.2,6.4,87],[50,11,107],3,[0,3],
+'Une poterne ouvrait du côté du Galion. Sa place exacte sur ce mur est interprétée.',
 'La poterne représente l’issue empruntée par les résistants. Le récit du siège poursuit leur trajet.',
 'Regardez cette ouverture discrète dans le rempart, du côté du Galion. Le 22 mai, selon la date retenue par la Direction des affaires culturelles, les résistants quittent le fort. Le dernier épisode se déroule ailleurs, au Matouba. Le 28 mai, Delgrès et ses compagnons font exploser le retranchement de l’habitation d’Anglemont.')
 ]}
@@ -128,11 +128,11 @@ stops.z.push(stop('L’auvent du perron',[.05,5.17,6.62],[5.3,8.94,13.43],3,[0,1
 'Les persiennes, le balcon et l’auvent reprennent la maison actuelle. Aucun document consulté ne confirme la couleur de la tôle à cette époque.',
 'Depuis la galerie haute, suivez les fines ondulations du toit au-dessus du perron. L’eau de pluie s’écoule vers le jardin. Sous le bord du toit, les volutes de métal rejoignent les poteaux. Au-delà du jardin, l’usine recevait les cannes de plusieurs habitations. Les documents consultés ne situent pas précisément les champs.'))
 stops.f.push(
-stop('Le mémorial',[-54,1.51,25.2],[-54.58,1.87,19.68],5,[8,7,10],
+stop('Le mémorial',[-54,1.51+4.32,25.2],[-54.58,1.87+4.32,19.68],5,[8,7,10],
 'Roger Arékian, 2002. Le visage de Louis Delgrès émerge du sol. Tournez autour du portrait pour suivre les reliefs de la chevelure.',
 'Cette œuvre a été installée deux siècles après les combats.',
 'Approchez du visage, puis déplacez-vous sur le côté. Les lignes qui partent du front se prolongent jusque derrière les oreilles. En deux mille deux, deux cents ans après la mort de Louis Delgrès, Roger Arékian lui consacre ce mémorial. Pour le réaliser, il associe le béton moulé, la pierre basaltique et les pavés du fort. Une autre sculpture, réalisée vingt et un ans plus tard, prolonge ce portrait.'),
-stop('Le poing levé',[78.452,1.56,28.6636],[74.103,1.65,23.8473],6,[9,7,11],
+stop('Le poing levé',[78.452,1.56+15.34,28.6636],[74.103,1.65+15.34,23.8473],6,[9,7,11],
 'Dimitri Fagbohoun, 2023. Bronze de 3 m. À environ 132 m à l’est du mémorial, le poing se dresse sur le bastion plat.',
 'Le poing est une création contemporaine.',
 'Regardez les doigts repliés et le pouce qui vient les serrer. Le poing surgit du sol, comme le visage de Delgrès. Dimitri Fagbohoun explique qu’il a imaginé le fort tout entier comme le corps de cet homme. Le vingt-sept mai deux mille vingt-trois, la Guadeloupe commémore l’abolition de l’esclavage. C’est le jour choisi pour inaugurer cette œuvre. Son titre reprend un vers de Paul Éluard. Tu rêvais d’être libre et je te continue.'))
@@ -144,6 +144,7 @@ stops.b.push(stop('La manœuvre du train',[10.0,1.7,11.0],[17.6,2.3,6.4],0,[3,2,
 'Le train de visite rappelle le réseau qui reliait les champs à l’usine.',
 'La locomotive reprend les Brookville à trois essieux conservées sur le site. Le fanion et la course du train sont illustratifs.',
 'Regardez la locomotive jaune. Deux machines de ce type sont conservées à Beauport, avec leur moteur Caterpillar. Elles circulaient sur une voie d’un mètre vingt. Derrière elle, les paquets s’empilent entre les montants des wagons. Avant les chargeuses mécaniques du début des années soixante, il fallait les monter à la main.'))
+// Fort Delgrès : relief LiDAR HD IGN.
 // Scenes are conjectural. Their bibliographic links document the site and task.
 export const life={
  z:stop('Le cahier de livraison',[-3.14,1.56,12.24],[.32,2.31,15.17],0,[1,2],'',
@@ -161,9 +162,9 @@ export const life={
  t:stop('L’eau des écuries',[11.23,1.07,13.51],[14.98,1.95,10.44],2,[0,1],'',
  'Vers 1865 · Un seau est vidé près des écuries. La mare et les bâtiments guident la scène. L’emplacement de cette auge est hypothétique.',
  'Observez la rangée des arcades et, à proximité, la mare. Les écuries rappellent que les animaux demandent des soins quotidiens, même après l’arrivée de la vapeur dans la sucrerie. Nous avons choisi de montrer un geste possible, celui de remplir une auge. Aucun relevé ne confirme la présence de cette auge à cet endroit.'),
- f:stop('Le guet sur la rade',[-82.09,1.15,-1.89],[-78.41,2.49,2.1],1,[0,2,3,7],'',
- 'Mai 1802 · Depuis la batterie, une sentinelle surveille la rade. La longue-vue, les tenues et les positions des navires sont interprétées.',
- 'Placez-vous derrière les canons et regardez la mer. En mai dix-huit cent deux, les défenseurs du fort Saint-Charles résistent aux troupes envoyées sous les ordres de Richepance. Surveiller la rade permet de suivre le mouvement des navires. Cette sentinelle est une figure anonyme. Le nombre de bateaux et leur formation ne décrivent pas un instant précis du siège.')
+ f:stop('La batterie face à la rade',[-72.6,2.3,146.2],[-59.6,4.1,153.4],1,[0,2,3,7],'',
+ 'Mai 1802 · Les servants chargent une pièce au refouloir. Un officier observe la rade. Les places et les tenues sont interprétées.',
+ 'Vous êtes sur le bastion qui regarde la rade. Le chargeur pousse la charge au fond du canon avec un long refouloir. Un servant soulève l’affût au levier. Derrière la pièce, le chef vise. En mai dix-huit cent deux, Louis Delgrès et ses compagnons défendent ici la liberté acquise en dix-sept cent quatre-vingt-quatorze, face aux troupes de Richepance. Les remparts suivent le relevé de l’IGN. Ces figures sont anonymes.')
 }
 for(const v of Object.values(life))v.life=true
 export const visitStops=(k,era,both)=>{
