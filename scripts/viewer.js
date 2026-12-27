@@ -278,6 +278,7 @@ export function visit(container,key,onLost,project){
      Math.hypot(ctl.target.x-78.452,ctl.target.z-28.6636)<5&&d<(detail?14:12.3)&&cam.position.y<POING+6.4)
    versions[0].closeup.set(detail,showPeople)
   }
+  const ombres=key==='f'&&innerWidth<760?4:10
   for(const i of split?[0,1]:[epoch]){
    const cast=versions[i]?.people
    if(!cast)continue
@@ -292,9 +293,9 @@ export function visit(container,key,onLost,project){
      shadow.needsUpdate=true
     }
    }
-   const showing=showPeople&&!solo&&chapter<0
-   if(cast.group.visible!==showing||showing&&Math.floor(sceneTime*10)!==versions[i].shadowFrame){
-    versions[i].shadow.needsUpdate=true;versions[i].shadowFrame=Math.floor(sceneTime*10)
+   const showing=showPeople&&!solo&&chapter<(key==='f'?2:0)
+   if(cast.group.visible!==showing||showing&&Math.floor(sceneTime*ombres)!==versions[i].shadowFrame){
+    versions[i].shadow.needsUpdate=true;versions[i].shadowFrame=Math.floor(sceneTime*ombres)
    }
    cast.group.visible=showing
    if(cast.group.visible)cast.update(sceneTime,detail&&i===0)

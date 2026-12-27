@@ -37,7 +37,7 @@ trail.z.push(['Au pied de la cheminée',[-13.55,2.14,-142.8],[-19,3.2,-149.5],'L
 trail.m.push(['La coiffe',[2,2.55,-8],[0,11,0],'Le sommet de la tour est aujourd’hui ouvert. La forme de la toiture ancienne est une hypothèse inspirée du moulin de Bézard.'])
 trail.p.push(['Sous le figuier',[2.7,2,1.4],[-5,4.2,4.6],'Du côté du pavillon, les racines se sont introduites entre les pierres après l’abandon de la geôle.'])
 export const sequence=[
- ['10 mai 1802','La rade sous le feu',[-52,6.2,158],[-120,-4,122],'Louis Delgrès et les résistants défendent la liberté acquise en 1794. Les canons de Saint-Charles ouvrent le feu contre les navires de Richepance.'],
+ ['10 mai 1802','La rade sous le feu',[-58.6,4.3,154.6],[-74,2.4,150.4],'Louis Delgrès et les résistants défendent la liberté acquise en 1794. Les canons de Saint-Charles ouvrent le feu contre les navires de Richepance.'],
  ['À partir du 18 mai','Le siège se resserre',[-150,88,205],[-8,1,60],'Les troupes de Richepance disposent de canons et de mortiers. Le bombardement du fort s’intensifie. Les affrontements s’étendent aussi aux mornes.'],
  ['22 mai','Par la poterne du Galion',[58,13,112],[27,6,87],'Les résistants quittent le fort du côté du Galion. Un groupe conduit par Joseph Ignace gagne la Grande-Terre. Louis Delgrès se replie vers le Matouba.'],
  ['28 mai · Hors du fort','Le Matouba',[-200,190,300],[10,0,30],'Sur l’habitation d’Anglemont, au Matouba, Delgrès et ses compagnons font exploser leur retranchement. Cet événement a lieu six jours après l’évacuation du fort.']
