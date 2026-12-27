@@ -218,6 +218,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
  .duo{aspect-ratio:5/4;border-radius:14px}
  .duo em{font-size:13px;padding:8px 11px;top:10px;left:10px}.duo em+em{right:10px}
  .tabs{margin-inline:calc(var(--gap)*-1);border-radius:0;padding-inline:var(--gap)}
+ .tabs.lieu{margin-inline:0;border-radius:13px;padding:5px;display:grid;grid-template-columns:1fr 1fr}
+ .tabs.lieu button{white-space:normal;text-align:center;line-height:1.25;padding:8px;min-height:58px}
  .place .cta .btn{flex:1 1 100%}
  .when button{padding:0 14px}
 }
@@ -251,11 +253,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 <section id="vie" class="dark"><div class="wrap">
  <div class="intro"><h2>La vie telle qu’elle pouvait l’être</h2><p>Des gestes de travail et de lutte reconstitués en 3D, sur le plan réel des lieux. Sous chaque film, ce qui est documenté et ce qui est supposé.</p></div>
  <div class="tabs lieu" role="tablist" aria-label="Choisir une époque">
-  <button role="tab" id="r-beauport" aria-controls="vie-beauport" aria-selected="true">Beauport, années 1950</button>
-  <button role="tab" id="r-fort" aria-controls="vie-fort" aria-selected="false" tabindex="-1">Fort Saint-Charles, mai 1802</button>
+  <button role="tab" id="r-beauport" aria-controls="recit-beauport" aria-selected="true">Beauport, années 1950</button>
+  <button role="tab" id="r-fort" aria-controls="recit-fort" aria-selected="false" tabindex="-1">Fort Saint-Charles, mai 1802</button>
  </div>
  <div class="film"><video muted loop playsinline preload="none" poster="/films/beauport-1.jpg" aria-label="Reconstitution animée"></video><button class="pause" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div>
- <div class="recit" id="vie-beauport">
+ <div class="recit" id="recit-beauport">
  <div class="scenes" role="group" aria-label="Choisir une scène">
   <button aria-pressed="true" data-film="beauport-1"><strong>La coupe</strong>Les hommes coupent au coutelas, au ras du sol, puis étêtent et tronçonnent la canne. Les femmes l’attachent en paquets.</button>
   <button aria-pressed="false" data-film="beauport-2"><strong>Le chargement</strong>Avant les chargeuses mécaniques du début des années 1960, les paquets montent à la main dans les wagons.</button>
@@ -272,7 +274,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
    <li><strong>À consulter.</strong> L’étude de Guy Lasserre, <a href="https://www.persee.fr/doc/caoum_0373-5834_1952_num_5_20_1817">« La Sucrerie Beauport », 1952</a>, et celle de Philippe Mioche sur <a href="https://www.erudit.org/en/journals/bshg/2013-n165-bshg01014/1020643ar/">le chemin de fer sucrier</a>, 2013. Elles n’ont pas encore été dépouillées pour cette reconstitution.</li>
   </ul></div></details>
  </div>
- <div class="recit" id="vie-fort" hidden>
+ <div class="recit" id="recit-fort" hidden>
  <div class="scenes" role="group" aria-label="Choisir une scène">
   <button aria-pressed="true" data-film="fort-1"><strong>La batterie</strong>Face à la rade, les servants chargent au refouloir et recalent l’affût au levier. Le 10 mai, les navires de Richepance sont en vue.</button>
   <button aria-pressed="false" data-film="fort-2"><strong>La cour</strong>Entre deux alertes, on prépare les cartouches, on cuisine, on soigne, on porte les munitions devant la caserne.</button>
@@ -512,8 +514,8 @@ function montrer(n){scene=n;scenes.forEach(b=>{if(b.dataset.film.split('-')[0]==
 scenes.forEach(b=>b.onclick=()=>{voulu=true;vu=true;montrer(b.dataset.film)})
 function epoque(i,focus){onglets.forEach((o,n)=>{o.setAttribute('aria-selected',String(n===i));o.tabIndex=n===i?0:-1});recits.forEach((d,n)=>d.hidden=n!==i);montrer(recits[i].querySelector('[aria-pressed=true]').dataset.film);if(focus)onglets[i].focus()}
 onglets.forEach((o,i)=>{o.onclick=()=>epoque(i);o.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();epoque(1-i,true)}}})
-const versFilm=()=>{const i=recits.findIndex(d=>'#'+d.id===location.hash);if(i>=0){epoque(i);document.querySelector('#vie').scrollIntoView()}}
-addEventListener('hashchange',versFilm);versFilm()
+const versFilm=(h=location.hash)=>{const i=recits.findIndex(d=>'#'+d.id===h.replace('vie-','recit-')&&h.startsWith('#vie-'));if(i>=0){epoque(i);document.querySelector('#vie').scrollIntoView()}}
+addEventListener('hashchange',()=>versFilm());addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#vie-"]');if(a&&a.hash===location.hash)versFilm()});versFilm()
 pause.onclick=()=>{if(!scene)montrer('beauport-1');if(film.paused){voulu=true;film.play().catch(()=>{})}else{voulu=false;film.pause()}}
 film.onplay=film.onpause=icone;icone()
 new IntersectionObserver(([e])=>{vu=e.isIntersecting;if(vu){if(!scene)montrer('beauport-1');if(voulu)film.play().catch(()=>{})}else film.pause()},{threshold:.35}).observe(film)
