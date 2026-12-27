@@ -36,7 +36,7 @@ export function fort(scene,modele,passe){
      s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
      s.fragmentShader='varying vec3 vMonde;uniform sampler2D brin;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
       {float d=distance(cameraPosition,vMonde);vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb;
-      vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.35);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
+      vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
     m.customProgramCacheKey=()=>'sol-fort'}
    // au loin, une brume bleutée plutôt que blanche
    if(/^Loin_/.test(m.name)){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`#ifdef USE_FOG
@@ -73,7 +73,7 @@ export function fort(scene,modele,passe){
     const pierre=and?and.clone():new T.MeshStandardMaterial({color:0x5b5851});pierre.side=2;const F=[],N=[]
     for(let i=0;i<inn.length-1;i++){const [a,b]=inn[i],[c,d]=inn[i+1],[e,h]=out[i],[k,l]=out[i+1];F.push([[a,1.66,b],[e,1.66,h],[k,1.66,l],[c,1.66,d]],[[a,1.66,b],[c,1.66,d],[c,1.3,d],[a,1.3,b]],[[e,1.66,h],[k,1.66,l],[k,.8,l],[e,.8,h]]);N.push([[0,1.40,0],[a,1.40,b],[c,1.40,d],[0,1.40,0]])}
     pan(F,pierre);pan(N,new T.MeshBasicMaterial({color:0x0b0a08,side:2}))
-    pan([[[w,1.7,0],[w+.95,2.35,0],[w+.95,2.35,2.35],[w,1.7,2.35]]],new T.MeshStandardMaterial({color:0x5d4029,roughness:.9,side:2}))
+    pan([[[w,1.7,0],[w+.95,2.35,0],[w+.95,2.35,2.35],[w,1.7,2.35]]],new T.MeshStandardMaterial({color:0x33241a,roughness:.95,side:2}))
    }
    const X={Chargeur:0,Servant:4,Chef:8,Officier:12,Garde:16,Cuisiniere:20,Cartouches:24,Marcheur:28,Porteuse:32},data=await charger('/modeles/fort-vie.glb')
    for(const [decal,P] of [[0,{Chargeur:[...lieu(12.51,5.55),cap(0,1)],Servant:[...lieu(10.85,9.5),cap(.85,-.35)],Chef:[...lieu(12.25,11.15),cap(0,-1)],Officier:[...lieu(16.2,5.15),cap(.18,-1)],Garde:[-62,90.5,2.4],Cuisiniere:[-23.0,80.05,.75],Cartouches:[-18.1,75.55,.1],Marcheur:'a',Porteuse:'b'}],[2.6,{Chargeur:[...lieu(26.9,3.9),cap(0,1)],Servant:[...lieu(28.2,6.8),cap(-.8,-.3)],Chef:[...lieu(19.45,8.2),cap(0,-1)],Garde:[...lieu(30.4,9.4),cap(-.4,-.8)],Cartouches:[-16.8,75.55,-.1],Marcheur:'c',Porteuse:'d'}],[1.3,{Marcheur:'e',Porteuse:'f'}],[3.9,{Marcheur:'g',Porteuse:'h'}]]){
