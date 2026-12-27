@@ -1,0 +1,100 @@
+// Fort Delgrès réel : relief LiDAR HD de l'IGN, remparts et bâtiments, garnison de mai 1802 (Blender).
+import * as T from './three.mjs'
+import {GLTFLoader} from './three.mjs'
+import {workshop} from './landscape.js'
+import {sol,relief,arbres,etat} from './hauteurs.js'
+export const POING=15.34,VISAGE=4.32
+const PI=Math.PI,cache={}
+const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
+const lire=d=>new Promise((ok,non)=>new GLTFLoader().parse(d.slice(0),'',ok,non))
+function image(u,srgb=true){const t=new T.Texture(),i=new Image();if(srgb)t.colorSpace='srgb';t.wrapS=t.wrapT=1000;t.anisotropy=8;i.onload=()=>{t.image=i;t.needsUpdate=true};i.src=u;return t}
+// Batterie : s le long du parapet, d vers l'intérieur
+const F0=[-95,-119],l0=Math.hypot(5,41),FU=[5/l0,41/l0],FN=[FU[1],-FU[0]]
+const lieu=(s,d)=>[F0[0]+FU[0]*s+FN[0]*d+15.3,37.6-(F0[1]+FU[1]*s+FN[1]*d)]
+const cap=(a,b)=>Math.atan2(FU[0]*a+FN[0]*b,-(FU[1]*a+FN[1]*b))
+export function fort(scene,modele,passe){
+ const racine=new T.Object3D(),monde=scene.getObjectByName('Terrain_REV')?.parent;racine.name='Fort_reel';(monde||scene).add(racine);const gens=new T.Object3D();gens.name='Garnison_1802';racine.add(gens)
+ // L'enceinte schématique et son décor cèdent la place au relief relevé. Les deux sculptures numérisées restent.
+ for(const o of [...modele.children]){
+  if(/Poing$/.test(o.name)&&/REV/.test(o.name))o.position.y+=POING
+  else if(/REV_Visage/.test(o.name))o.position.y+=VISAGE
+  else modele.remove(o)
+ }
+ if(monde)for(const o of [...monde.children]){
+  if(o.name==='Terrain_REV'||/Abords_interpret/.test(o.name)||o.position.y===-20)o.visible=false
+  else if(o.position.y===-19.5){o.position.set(-2800,-36.55,900);o.scale.set(9,6,1)}
+ }
+ const lecteurs=[],marcheurs=[],leger=innerWidth<760;let pret=false
+ ;(async()=>{
+  const g=(await lire(await charger('/modeles/fort-'+(passe?'1802':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg')
+  let canon;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&(o.name==='Relief_fort'||o.parent.name==='Relief_fort')&&/^Sol_/.test(o.material.name))relief(o)})
+  let fregate;for(const o of [...g.children]){if(o.name==='Fregate'){fregate=o;g.remove(o)}else if(/^wdg|_ball_/.test(o.name))g.remove(o);else if(o.name==='Canon'){canon=o;g.remove(o)}}
+  g.traverse(o=>{if(!o.isMesh)return
+   const m=o.material;o.receiveShadow=true;o.castShadow=!/Relief/.test(o.name)&&!/Relief/.test(o.parent.name)
+   if(m.map)m.map.anisotropy=8
+   if(/^Sol_/.test(m.name)){m.onBeforeCompile=s=>{s.uniforms.brin={value:herbe}
+     s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
+     s.fragmentShader='varying vec3 vMonde;uniform sampler2D brin;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      {float d=distance(cameraPosition,vMonde);vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb;
+      vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
+    m.customProgramCacheKey=()=>'sol-fort'}
+   // au loin, une brume bleutée plutôt que blanche
+   if(/^Loin_/.test(m.name)){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`#ifdef USE_FOG
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
+     #endif`)};m.customProgramCacheKey=()=>'loin-fort'}
+  })
+  racine.add(g)
+  const place=(o,l)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i)})}
+  // les frégates remplacent les navires schématiques
+  if(fregate){fregate.position.set(0,0,0);fregate.traverse(o=>{o.castShadow=false});for(let i=0;i<3;i++){const n=scene.getObjectByName('Navire_'+i);if(n){n.clear();n.add(fregate.clone())}}}
+  if(canon){canon.position.set(0,0,0);place(canon,[5,12.2,19.4,26.6,33.8].map((s,i)=>{const [x,z]=lieu(s,i===1?9.25:5.85);return [x,1.05,z,cap(0,-1),1.6]}))}
+  // arbres en panneaux croisés
+  {const p=[],n=[],u=[],q=[];for(const [a,k] of [[0,0],[PI/2,.5]]){const c=Math.cos(a)*.5,s=Math.sin(a)*.5,b=p.length/3;for(const [i,y,U,W] of [[-1,0,0,0],[1,0,.5,0],[1,1,.5,1],[-1,1,0,1]]){p.push(i*c,y,i*s);n.push(0,.9,.43);u.push((U?.494:.006)+k,W?.992:.004)}q.push(b,b+1,b+2,b,b+2,b+3)}
+   const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('normal',new T.BufferAttribute(new Float32Array(n),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(u),2));b.setIndex(q)
+   const m=new T.MeshStandardMaterial({map:image('/modeles/arbres.webp'),alphaTest:.42,side:2,roughness:1,color:0xe8efcf});const a=arbres[passe?'passe':'actuel'].filter((_,i)=>!leger||i%2),o=new T.Mesh(b,m);place(o,a.map(([x,y,z,h],i)=>[x,y,z,i*1.7,h]))}
+  if(passe){
+   const objets=workshop(),y0=1.02;let [x,z]=[-22.5,79.5],y=sol(x,z)
+   // foyer et marmite, table aux cartouches, tonneaux et boulets
+   for(const [r0,h0,r1,h1] of [[.12,.24,.26,.32],[.26,.32,.30,.46],[.30,.46,.25,.62],[.25,.62,.28,.66]])objets.rod([x,y+h0,z],[x,y+h1,z],r0,0x161514,r1,20)
+   for(let i=0;i<5;i++){const a=i*1.257;objets.box(x+.36*Math.cos(a),y+.10,z+.36*Math.sin(a),.24,.24,.2,0x4b4742)}
+   for(let i=0;i<6;i++){const a=i*1.05;objets.rod([x+.6*Math.cos(a),y+.05,z+.6*Math.sin(a)],[x,y+.12,z],.03,0x3a2416)}
+   const [tx,tz]=[-17.5,76.2],ty=sol(tx,tz);objets.box(tx,ty+.86,tz,2.2,.06,.85,0x6d4c31);for(const a of [-1,1])for(const b of [-.34,.34])objets.box(tx+a,ty+.42,tz+b,.09,.84,.09,0x57391f)
+   const r=(s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296))(77);for(let i=0;i<40;i++){const a=tx-.95+r()*1.9,b=tz-.32+r()*.5;objets.rod([a-.045,ty+.90,b],[a+.045,ty+.90,b+.01],.010,0xd9cda9,.010,6)}
+   const tonneau=(x,y,z)=>{objets.rod([x,y,z],[x,y+.44,z],.27,0x6b4526,.34,14);objets.rod([x,y+.44,z],[x,y+.88,z],.34,0x6b4526,.27,14);for(const h of [.1,.3,.56,.76]){const q=.352-.16*Math.abs(h-.44);objets.rod([x,y+h,z],[x,y+h+.04,z],q,0x2d2723,q,14)}}
+   for(const [s,d] of [[15.2,11.2],[15.9,11.5],[15.4,12.1],[22.8,10.4]]){const [a,b]=lieu(s,d);tonneau(a,y0,b)}
+   for(const [a,b] of [[-14.8,74.6],[-14.1,75.1]])tonneau(a,sol(a,b),b)
+   for(const [s0,d0] of [[14.2,5.3],[21.6,5.3],[9.4,5.4]])for(let h=0;h<4;h++){const n=4-h;for(let i=0;i<n;i++)for(let k=0;k<n;k++){const [a,b]=lieu(s0+(i-(n-1)/2)*.155,d0+(k-(n-1)/2)*.155);objets.rod([a,y0+.02+h*.112,b],[a,y0+.09+h*.112,b],.05,0x1a1817,.078,8);objets.rod([a,y0+.09+h*.112,b],[a,y0+.15+h*.112,b],.078,0x1a1817,.045,8)}}
+   objets.bake(racine,'Objets_1802')
+   // poterne du Galion, place et forme interprétées
+   {let and;g.traverse(o=>{if(o.isMesh&&o.material.name==='Andesite')and=o.material})
+    const p=(u,d,h)=>[27.5+.371*u+.928*d,4.6+h,86.6-.928*u+.371*d],w=.85,H=1.75,n=14,arc=(a,b,i)=>[a*Math.cos(PI*i/n),H+b*Math.sin(PI*i/n)]
+    const inn=[[w,0]],out=[[w+.34,0]];for(let i=0;i<=n;i++){inn.push(arc(w,w*.85,i));out.push(arc(w+.34,w*.85+.36,i))}inn.push([-w,0]);out.push([-w-.34,0])
+    const pan=(faces,m)=>{const a=[],t=[];for(const q of faces)for(const i of [0,1,2,0,2,3]){a.push(...p(...q[i]));t.push((q[i][0]+q[i][1])*.5,q[i][2]*.5)}const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(a),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(t),2));b.computeVertexNormals();const o=new T.Mesh(b,m);o.castShadow=o.receiveShadow=true;racine.add(o)}
+    const pierre=and?and.clone():new T.MeshStandardMaterial({color:0x5b5851});pierre.side=2;const F=[],N=[]
+    for(let i=0;i<inn.length-1;i++){const [a,b]=inn[i],[c,d]=inn[i+1],[e,h]=out[i],[k,l]=out[i+1];F.push([[a,1.66,b],[e,1.66,h],[k,1.66,l],[c,1.66,d]],[[a,1.66,b],[c,1.66,d],[c,1.3,d],[a,1.3,b]],[[e,1.66,h],[k,1.66,l],[k,.8,l],[e,.8,h]]);N.push([[0,1.40,0],[a,1.40,b],[c,1.40,d],[0,1.40,0]])}
+    pan(F,pierre);pan(N,new T.MeshBasicMaterial({color:0x0b0a08,side:2}))
+    pan([[[w,1.7,0],[w+.95,2.35,0],[w+.95,2.35,2.35],[w,1.7,2.35]]],new T.MeshStandardMaterial({color:0x33241a,roughness:.95,side:2}))
+   }
+   const X={Chargeur:0,Servant:4,Chef:8,Officier:12,Garde:16,Cuisiniere:20,Cartouches:24,Marcheur:28,Porteuse:32},data=await charger('/modeles/fort-vie.glb')
+   for(const [decal,P] of [[0,{Chargeur:[...lieu(12.51,5.55),cap(0,1)],Servant:[...lieu(10.85,9.5),cap(.85,-.35)],Chef:[...lieu(12.25,11.15),cap(0,-1)],Officier:[...lieu(16.2,5.15),cap(.18,-1)],Garde:[-62,90.5,2.4],Cuisiniere:[-23.0,80.05,.75],Cartouches:[-18.1,75.55,.1],Marcheur:'a',Porteuse:'b'}],[2.6,{Chargeur:[...lieu(26.9,3.9),cap(0,1)],Servant:[...lieu(28.2,6.8),cap(-.8,-.3)],Chef:[...lieu(19.45,8.2),cap(0,-1)],Garde:[...lieu(30.4,9.4),cap(-.4,-.8)],Cartouches:[-16.8,75.55,-.1],Marcheur:'c',Porteuse:'d'}],[1.3,{Marcheur:'e',Porteuse:'f'}],[3.9,{Marcheur:'g',Porteuse:'h'}]]){
+    if(leger&&decal>2)continue
+    const glb=await lire(data),b=glb.scene,noms=new Set
+    for(const o of [...b.children]){const n=o.name.split('_')[0],p=P[n];if(!p||n==='Chargeur'&&decal){b.remove(o);continue}
+     const q=new T.Object3D,w=new T.Object3D;w.position.x=-X[n];q.add(w);w.add(o);b.add(q)
+     if(typeof p==='string')marcheurs.push([q,p,decal]);else{q.position.set(p[0],p[1]>118?y0:sol(p[0],p[1])+.03,p[1]);q.rotation.y=p[2]}}
+    b.traverse(o=>{noms.add(o.name);if(o.isMesh){if(/Cuir/.test(o.material.name))o.material.color.set(0x241a13);o.castShadow=o.receiveShadow=true;o.frustumCulled=false}})
+    const c=glb.animations[0];c.tracks=c.tracks.filter(t=>noms.has(t.name.slice(0,t.name.lastIndexOf('.'))));const m=new T.AnimationMixer(b);m.clipAction(c).play();lecteurs.push([m,decal,b]);b.userData.sortie=P.Marcheur>'d';gens.add(b)
+   }
+  }
+  pret=true
+ })().catch(e=>console.warn('Fort',e))
+ // rondes dans la cour : aller, demi-tour, retour
+ const R={a:[[-38,66],[-8,44],1.2,0],c:[[-38,66],[-8,44],1.2,1.5],b:[[-30,94],[-14,70],1.05,0],d:[[-46,92],[-30,72],1.05,8],
+  e:[[28.8,87.1],[64,110],.95,6.4,1],f:[[28.8,87.1],[64,110],.95,4.1,1],g:[[28.8,87.1],[64,110],.95,1.9,1],h:[[28.8,87.1],[64,110],.95,11,1]}
+ return {figures:gens,update(t){
+  if(!pret)return
+  for(const o of gens.children)o.visible=!!o.userData.sortie===etat.sortie
+  for(const [m,d,b] of lecteurs)if(b.visible)m.setTime((t+d)%6)
+  for(const [q,k,d] of marcheurs){const [[a,b],[c,e],v,s,seul]=R[k];if(!!seul!==etat.sortie)continue;const L=Math.hypot(c-a,e-b);let u=(t*v+s)%(seul?L:2*L);const r=u>L;if(r)u=2*L-u;const x=a+(c-a)*u/L,z=b+(e-b)*u/L;q.position.set(x,sol(x,z)+.03,z);q.rotation.y=Math.atan2(c-a,e-b)+(r?PI:0)}
+ }}
+}
