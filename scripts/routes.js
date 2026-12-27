@@ -27,7 +27,7 @@ export const trail={
  ['La cour de la garnison',[-36,1.65,86],[-14,4.2,44],'La grande caserne longeait la cour. Les incendies du XIXᵉ puis du XXᵉ siècle l’ont profondément modifiée. À droite s’élève la partie la plus ancienne du fort.'],
  ['Les batteries',[-60,2.7,151],[-73,1.8,143],'Ce bastion regarde la rade et la ville. Le 10 mai 1802, les canons du fort visent les navires de Richepance.'],
  ['Au pied du cavalier',[52,15.6,22],[63,14.5,8],'Cette plate-forme domine la rivière du Galion. Un creux rectangulaire se lit dans le relief. Rien ne confirme ici qu’il s’agisse d’une citerne.'],
- ['La poterne',[39,6.1,95],[27.5,6.0,86.4],'Une poterne ouvrait sur le Galion. Elle a permis la sortie des résistants, le 22 mai 1802. Sa place exacte sur ce mur est interprétée.']]
+ ['La poterne',[34.6,6.1,91.8],[27.5,6.1,86.4],'Une poterne ouvrait sur le Galion. Elle a permis la sortie des résistants, le 22 mai 1802. Sa place exacte sur ce mur est interprétée.']]
 }
 trail.b.push(['Les ateliers',[-25,1.67,6],[-21,3.8,-12],'Les machines et les voies nécessitaient un entretien régulier. Le plan de Beauport situe les ateliers près de la sucrerie.'])
 trail.f.push(['La poudrière',[50,15.2,-26],[62,14.6,-41],'La grande poudrière servait au stockage de la poudre. En 1976, elle a accueilli des scientifiques pendant la crise de la Soufrière.'])

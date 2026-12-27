@@ -1,5 +1,5 @@
 import * as T from './three.mjs'
-import {sol} from './hauteurs.js'
+import {sol,etat} from './hauteurs.js'
 export function siege(scene){
  const group=new T.Group();scene.add(group);group.visible=false
  const box=new T.BoxGeometry(1,1,1)
@@ -69,7 +69,7 @@ export function siege(scene){
   const marker=new T.Mesh(box,light);group.add(marker);return marker
  })
  return {show(j,tm,cam){
-  group.visible=true
+  group.visible=true;etat.sortie=j===2
   ships.forEach((s,i)=>{s.visible=j<2;s.rotation.x=.018*Math.sin(i+tm);s.position.z=[60,-90,150][i]+Math.sin(tm*.13+i)*4})
   smoke.forEach((s,i)=>{
    s.visible=j>=0&&j<2
@@ -81,8 +81,8 @@ export function siege(scene){
   path.forEach((obj,i)=>{
    obj.visible=j===2
    const a=(i/43+tm*.086)%1
-   const x=30+a*34,z=88+a*22+Math.sin(a*5)*3;obj.position.set(x,sol(x,z)+.9+Math.sin(a*3.14)*.19,z)
-   obj.scale.setScalar(.42+.24*(((i%6)/6)))
+   const x=30+a*34,z=88+a*22+Math.sin(a*5)*3;obj.position.set(x,sol(x,z)+.08,z)
+   obj.scale.setScalar(.14)
   })
  }}
 }

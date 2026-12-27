@@ -2,7 +2,7 @@
 import * as T from './three.mjs'
 import {GLTFLoader} from './three.mjs'
 import {workshop} from './landscape.js'
-import {sol,relief,arbres} from './hauteurs.js'
+import {sol,relief,arbres,etat} from './hauteurs.js'
 export const POING=15.34,VISAGE=4.32
 const PI=Math.PI,cache={}
 const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
@@ -76,23 +76,25 @@ export function fort(scene,modele,passe){
     pan([[[w,1.7,0],[w+.95,2.35,0],[w+.95,2.35,2.35],[w,1.7,2.35]]],new T.MeshStandardMaterial({color:0x5d4029,roughness:.9,side:2}))
    }
    const X={Chargeur:0,Servant:4,Chef:8,Officier:12,Garde:16,Cuisiniere:20,Cartouches:24,Marcheur:28,Porteuse:32},data=await charger('/modeles/fort-vie.glb')
-   for(const [decal,P] of [[0,{Chargeur:[...lieu(12.51,5.55),cap(0,1)],Servant:[...lieu(10.85,9.5),cap(.85,-.35)],Chef:[...lieu(12.25,11.15),cap(0,-1)],Officier:[...lieu(16.2,5.15),cap(.18,-1)],Garde:[-62,90.5,2.4],Cuisiniere:[-23.0,80.05,.75],Cartouches:[-18.1,75.55,.1],Marcheur:'a',Porteuse:'b'}],[2.6,{Chargeur:[...lieu(26.9,3.9),cap(0,1)],Servant:[...lieu(28.2,6.8),cap(-.8,-.3)],Chef:[...lieu(19.45,8.2),cap(0,-1)],Garde:[...lieu(30.4,9.4),cap(-.4,-.8)],Cartouches:[-16.8,75.55,-.1],Marcheur:'c',Porteuse:'d'}]]){
-    if(leger&&decal)continue
+   for(const [decal,P] of [[0,{Chargeur:[...lieu(12.51,5.55),cap(0,1)],Servant:[...lieu(10.85,9.5),cap(.85,-.35)],Chef:[...lieu(12.25,11.15),cap(0,-1)],Officier:[...lieu(16.2,5.15),cap(.18,-1)],Garde:[-62,90.5,2.4],Cuisiniere:[-23.0,80.05,.75],Cartouches:[-18.1,75.55,.1],Marcheur:'a',Porteuse:'b'}],[2.6,{Chargeur:[...lieu(26.9,3.9),cap(0,1)],Servant:[...lieu(28.2,6.8),cap(-.8,-.3)],Chef:[...lieu(19.45,8.2),cap(0,-1)],Garde:[...lieu(30.4,9.4),cap(-.4,-.8)],Cartouches:[-16.8,75.55,-.1],Marcheur:'c',Porteuse:'d'}],[1.3,{Marcheur:'e',Porteuse:'f'}],[3.9,{Marcheur:'g',Porteuse:'h'}]]){
+    if(leger&&decal>2)continue
     const glb=await lire(data),b=glb.scene,noms=new Set
     for(const o of [...b.children]){const n=o.name.split('_')[0],p=P[n];if(!p||n==='Chargeur'&&decal){b.remove(o);continue}
      const q=new T.Object3D,w=new T.Object3D;w.position.x=-X[n];q.add(w);w.add(o);b.add(q)
      if(typeof p==='string')marcheurs.push([q,p,decal]);else{q.position.set(p[0],p[1]>118?y0:sol(p[0],p[1])+.03,p[1]);q.rotation.y=p[2]}}
     b.traverse(o=>{noms.add(o.name);if(o.isMesh){if(/Cuir/.test(o.material.name))o.material.color.set(0x241a13);o.castShadow=o.receiveShadow=true;o.frustumCulled=false}})
-    const c=glb.animations[0];c.tracks=c.tracks.filter(t=>noms.has(t.name.slice(0,t.name.lastIndexOf('.'))));const m=new T.AnimationMixer(b);m.clipAction(c).play();lecteurs.push([m,decal]);gens.add(b)
+    const c=glb.animations[0];c.tracks=c.tracks.filter(t=>noms.has(t.name.slice(0,t.name.lastIndexOf('.'))));const m=new T.AnimationMixer(b);m.clipAction(c).play();lecteurs.push([m,decal,b]);b.userData.sortie=P.Marcheur>'d';gens.add(b)
    }
   }
   pret=true
  })().catch(e=>console.warn('Fort',e))
  // rondes dans la cour : aller, demi-tour, retour
- const R={a:[[-38,66],[-8,44],1.2,0],c:[[-38,66],[-8,44],1.2,1.5],b:[[-30,94],[-14,70],1.05,0],d:[[-46,92],[-30,72],1.05,8]}
+ const R={a:[[-38,66],[-8,44],1.2,0],c:[[-38,66],[-8,44],1.2,1.5],b:[[-30,94],[-14,70],1.05,0],d:[[-46,92],[-30,72],1.05,8],
+  e:[[28.8,87.1],[64,110],.95,6.4,1],f:[[28.8,87.1],[64,110],.95,4.1,1],g:[[28.8,87.1],[64,110],.95,1.9,1],h:[[28.8,87.1],[64,110],.95,11,1]}
  return {figures:gens,update(t){
   if(!pret)return
-  for(const [m,d] of lecteurs)m.setTime((t+d)%6)
-  for(const [q,k,d] of marcheurs){const [[a,b],[c,e],v,s]=R[k],L=Math.hypot(c-a,e-b);let u=(t*v+s)%(2*L);const r=u>L;if(r)u=2*L-u;const x=a+(c-a)*u/L,z=b+(e-b)*u/L;q.position.set(x,sol(x,z)+.03,z);q.rotation.y=Math.atan2(c-a,e-b)+(r?PI:0)}
+  for(const o of gens.children)o.visible=!!o.userData.sortie===etat.sortie
+  for(const [m,d,b] of lecteurs)if(b.visible)m.setTime((t+d)%6)
+  for(const [q,k,d] of marcheurs){const [[a,b],[c,e],v,s,seul]=R[k];if(!!seul!==etat.sortie)continue;const L=Math.hypot(c-a,e-b);let u=(t*v+s)%(seul?L:2*L);const r=u>L;if(r)u=2*L-u;const x=a+(c-a)*u/L,z=b+(e-b)*u/L;q.position.set(x,sol(x,z)+.03,z);q.rotation.y=Math.atan2(c-a,e-b)+(r?PI:0)}
  }}
 }

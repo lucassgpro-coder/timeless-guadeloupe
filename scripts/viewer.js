@@ -110,6 +110,8 @@ function build(glb,key,past,refresh){
  rim.position.set(-5,5,-7)
  scene.add(keyLight,keyLight.target,rim,new T.HemisphereLight(0xfafaff,0xd1bea8,1.76))
  const world=outdoors(scene,key,past,refresh)
+ // sans mipmaps, la couture du ciel panoramique disparaît
+ scene.traverse(o=>{const p=o.material?.uniforms?.picture?.value;if(p){p.generateMipmaps=false;p.minFilter=1006}})
  const people=cast(scene,key,past,group)
  world.finish(group)
  world.finish(people.group)
@@ -293,7 +295,7 @@ export function visit(container,key,onLost,project){
      shadow.needsUpdate=true
     }
    }
-   const showing=showPeople&&!solo&&chapter<(key==='f'?2:0)
+   const showing=showPeople&&!solo&&chapter<(key==='f'?3:0)
    if(cast.group.visible!==showing||showing&&Math.floor(sceneTime*ombres)!==versions[i].shadowFrame){
     versions[i].shadow.needsUpdate=true;versions[i].shadowFrame=Math.floor(sceneTime*ombres)
    }
