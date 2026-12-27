@@ -1,5 +1,5 @@
 {
- "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/8a34c9b7-cdc9-46e2-a5f4-72170acbd62e.zip",
+ "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/c1e92867-ce2e-4532-8398-a163abeb8fa7.zip",
  "scripts": {
   "people.js": "scripts/people.js",
   "stops.js": "scripts/stops.js",
@@ -60,81 +60,81 @@
   },
   "modeles/zevallos-actuel.glb": {
    "de": 32879410,
-   "taille": 8424312,
-   "sha1": "3af7160a3f57e2030a797af8ed3583f01a7ea962"
+   "taille": 8421468,
+   "sha1": "538ea17dd291d2c1ec56ca6b2b23a007d7b27c47"
   },
   "modeles/zevallos-vie.glb": {
-   "de": 41303776,
-   "taille": 7742004,
-   "sha1": "efc88636d5652f0bf565c7f4d6c9c51252f1ea78"
+   "de": 41300932,
+   "taille": 7742008,
+   "sha1": "149f572d4700bbec7f47aa8679cbc97c46782c9b"
   },
   "films/beauport-1.jpg": {
-   "de": 49045830,
+   "de": 49042990,
    "taille": 257988,
    "sha1": "5c7a2fe9985993043a1bd1ae8341e41313e2c65f"
   },
   "films/beauport-1.mp4": {
-   "de": 49303868,
+   "de": 49301028,
    "taille": 2033257,
    "sha1": "804be16584f6c8ca0cef44a491ea389dfca48bd4"
   },
   "films/beauport-2.jpg": {
-   "de": 51337175,
+   "de": 51334335,
    "taille": 247180,
    "sha1": "a10debea87f7df43b035e23141c4b50d492e63e8"
   },
   "films/beauport-2.mp4": {
-   "de": 51584405,
+   "de": 51581565,
    "taille": 1748917,
    "sha1": "179d6e9d1361c977ca1aeb77608ea1214bf361ed"
   },
   "films/beauport-3.jpg": {
-   "de": 53333372,
+   "de": 53330532,
    "taille": 206796,
    "sha1": "2b7e4ed7ccfd4f7e39cfb6f63cab411ac558a8e0"
   },
   "films/beauport-3.mp4": {
-   "de": 53540218,
+   "de": 53537378,
    "taille": 2389436,
    "sha1": "dd047f294bdb852804f99d9650e9c75a92790a80"
   },
   "films/fort-1.jpg": {
-   "de": 55929700,
+   "de": 55926860,
    "taille": 142945,
    "sha1": "04ebb3112e0eadda2386f8e3479f1089b33e5e66"
   },
   "films/fort-1.mp4": {
-   "de": 56072691,
+   "de": 56069851,
    "taille": 509451,
    "sha1": "08dfda68cb6cce531d8c8b53abc0cda0159988ec"
   },
   "films/fort-2.jpg": {
-   "de": 56582188,
+   "de": 56579348,
    "taille": 171621,
    "sha1": "2a8e878abe371ce22c8ec181e434d937984f4d0e"
   },
   "films/fort-2.mp4": {
-   "de": 56753855,
+   "de": 56751015,
    "taille": 935136,
    "sha1": "3bea23af65b81f97f28e05ba28deac329a14a207"
   },
   "films/fort-3.jpg": {
-   "de": 57689037,
+   "de": 57686197,
    "taille": 118220,
    "sha1": "ca446c9041f2c7c9eee5815658848fce2b1ad984"
   },
   "films/fort-3.mp4": {
-   "de": 57807303,
+   "de": 57804463,
    "taille": 1686768,
    "sha1": "33ba2eb37b4be94989090ca48562692abbad12d8"
   },
   "films/fort-vue-0.jpg": {
-   "de": 59494121,
+   "de": 59491281,
    "taille": 294671,
    "sha1": "8d024ed4b56124a4c06dec1038a5e57bd49147b8"
   },
   "films/fort-vue-1.jpg": {
-   "de": 59788842,
+   "de": 59786002,
    "taille": 186211,
    "sha1": "3f7c1348759043a527dcdd0249dea53919c92d58"
   }

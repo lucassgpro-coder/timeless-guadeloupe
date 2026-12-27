@@ -53,7 +53,7 @@ export function zevallos(scene,modele,passe){
     const q=G[n]??=(()=>{const q=new T.Object3D,w=new T.Object3D;w.position.x=-X[n];q.add(w);return q})();q.children[0].add(o)
    }
    for(const n in G){const q=G[n],p=P[n];b.add(q);if(typeof p[0]==='string')marcheurs.push([q,p[0],p[1]]);else{q.position.set(p[0],p[3]??solz(p[0],p[1])+.02,p[1]);q.rotation.y=p[2]}}
-   b.traverse(o=>{noms.add(o.name);if(!o.isMesh)return;if(/_paquet/.test(o.name)||/_paquet/.test(o.parent.name)){o.geometry=paq[0];o.material=matP}if(/Cuir/.test(o.material.name))o.material.color.set(0x2b1f17);o.castShadow=o.receiveShadow=true;o.frustumCulled=false})
+   b.traverse(o=>{noms.add(o.name);if(!o.isMesh)return;if(/_paquet/.test(o.name)||/_paquet/.test(o.parent.name)){o.geometry=paq[0];o.material=matP}if(/Cuir/.test(o.material.name))o.material.color.set(0x2b1f17);if(o.material.metalness>.4){o.material.metalness=.15;o.material.color.set(/Lame|Fer/.test(o.material.name)?0x8d8a84:0x4a4742)}o.castShadow=o.receiveShadow=true;o.frustumCulled=false})
    const c=glb.animations[0];c.tracks=c.tracks.filter(t=>noms.has(t.name.slice(0,t.name.lastIndexOf('.'))));const m=new T.AnimationMixer(b);m.clipAction(c).play();lecteurs.push([m,decal]);gens.add(b)
   }
   // coupe : touffes, souches, paille et paquets liés
