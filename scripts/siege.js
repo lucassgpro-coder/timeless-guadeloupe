@@ -51,7 +51,7 @@ export function siege(scene){
  for(let i=0;i<3;i++){
   const ship=shipModel(.48-i*.12);ship.position.set([-430,-600,-690][i],-36.5,[60,-90,150][i])
   ship.rotation.y=.23-i*.37
-  ships.push(ship);group.add(ship)
+  ship.name='Navire_'+i;ships.push(ship);group.add(ship)
  }
  const smoke=[]
  const cv=document.createElement('canvas');cv.width=cv.height=128;const ctx=cv.getContext('2d')

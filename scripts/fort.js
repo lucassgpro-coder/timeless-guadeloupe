@@ -28,7 +28,7 @@ export function fort(scene,modele,passe){
  ;(async()=>{
   const g=(await lire(await charger('/modeles/fort-'+(passe?'1802':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg')
   let canon;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&(o.name==='Relief_fort'||o.parent.name==='Relief_fort')&&/^Sol_/.test(o.material.name))relief(o)})
-  for(const o of [...g.children]){if(/^wdg|_ball_|^Fregate/.test(o.name))g.remove(o);else if(o.name==='Canon'){canon=o;g.remove(o)}}
+  let fregate;for(const o of [...g.children]){if(o.name==='Fregate'){fregate=o;g.remove(o)}else if(/^wdg|_ball_/.test(o.name))g.remove(o);else if(o.name==='Canon'){canon=o;g.remove(o)}}
   g.traverse(o=>{if(!o.isMesh)return
    const m=o.material;o.receiveShadow=true;o.castShadow=!/Relief/.test(o.name)&&!/Relief/.test(o.parent.name)
    if(m.map)m.map.anisotropy=8
@@ -36,11 +36,13 @@ export function fort(scene,modele,passe){
      s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
      s.fragmentShader='varying vec3 vMonde;uniform sampler2D brin;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
       {float d=distance(cameraPosition,vMonde);vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb;
-      vec3 k=mix(a*b*18.,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
+      vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.35);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
     m.customProgramCacheKey=()=>'sol-fort'}
   })
   racine.add(g)
   const place=(o,l)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i)})}
+  // les frégates remplacent les navires schématiques
+  if(fregate){fregate.position.set(0,0,0);fregate.traverse(o=>{o.castShadow=false});for(let i=0;i<3;i++){const n=scene.getObjectByName('Navire_'+i);if(n){n.clear();n.add(fregate.clone())}}}
   if(canon){canon.position.set(0,0,0);place(canon,[5,12.2,19.4,26.6,33.8].map((s,i)=>{const [x,z]=lieu(s,i===1?9.25:5.85);return [x,1.05,z,cap(0,-1),1.6]}))}
   // arbres en panneaux croisés
   {const p=[],n=[],u=[],q=[];for(const [a,k] of [[0,0],[PI/2,.5]]){const c=Math.cos(a)*.5,s=Math.sin(a)*.5,b=p.length/3;for(const [i,y,U,W] of [[-1,0,0,0],[1,0,.5,0],[1,1,.5,1],[-1,1,0,1]]){p.push(i*c,y,i*s);n.push(0,.9,.43);u.push(U+k,W)}q.push(b,b+1,b+2,b,b+2,b+3)}
