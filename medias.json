@@ -1,80 +1,120 @@
 {
-  "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/e4eeab1e-6b1f-4659-aa48-c2767aab10ad.zip",
-  "scripts": {
-    "people.js": "scripts/people.js",
-    "stops.js": "scripts/stops.js",
-    "heritage.js": "scripts/heritage.js",
-    "vie.js": "scripts/vie.js",
-    "fort.js": "scripts/fort.js",
-    "hauteurs.js": "scripts/hauteurs.js",
-    "viewer.js": "scripts/viewer.js",
-    "lookout.js": "scripts/lookout.js",
-    "routes.js": "scripts/routes.js",
-    "siege.js": "scripts/siege.js",
-    "plans.js": "scripts/plans.js",
-    "atlas.js": "scripts/atlas.js",
-    "guide.js": "scripts/guide.js"
+ "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/b478e0d0-2bac-4ce4-a6ac-7392c912cf73.zip",
+ "scripts": {
+  "people.js": "scripts/people.js",
+  "stops.js": "scripts/stops.js",
+  "heritage.js": "scripts/heritage.js",
+  "vie.js": "scripts/vie.js",
+  "fort.js": "scripts/fort.js",
+  "hauteurs.js": "scripts/hauteurs.js",
+  "viewer.js": "scripts/viewer.js",
+  "lookout.js": "scripts/lookout.js",
+  "routes.js": "scripts/routes.js",
+  "siege.js": "scripts/siege.js",
+  "plans.js": "scripts/plans.js",
+  "atlas.js": "scripts/atlas.js",
+  "guide.js": "scripts/guide.js"
+ },
+ "medias": {
+  "modeles/arbres.webp": {
+   "de": 49,
+   "taille": 200424,
+   "sha1": "5739ef8abf81a615135ad7743d54a758540c906e"
   },
-  "medias": {
-    "modeles/arbres.webp": {
-      "de": 49,
-      "taille": 200424,
-      "sha1": "5739ef8abf81a615135ad7743d54a758540c906e"
-    },
-    "modeles/beauport-1950.glb": {
-      "de": 200528,
-      "taille": 4866772,
-      "sha1": "58649a007a60ed9b57076884630699d579c76418"
-    },
-    "modeles/fort-1802.glb": {
-      "de": 5067351,
-      "taille": 7084352,
-      "sha1": "a8993535f80b4e56a1fc3054034ded7a875bda24"
-    },
-    "modeles/fort-actuel.glb": {
-      "de": 12151756,
-      "taille": 6131716,
-      "sha1": "240a196f0d896c9d0e8407fb84b8963dbdd8828d"
-    },
-    "modeles/fort-vie.glb": {
-      "de": 18283522,
-      "taille": 5582664,
-      "sha1": "a8bd65c6f570275a14d2c647b6863db126d635f8"
-    },
-    "modeles/herbe.jpg": {
-      "de": 23866233,
-      "taille": 87483,
-      "sha1": "4ef131104d9f37bd744be5e5a0cf9d4a1b2f402e"
-    },
-    "films/beauport-1.jpg": {
-      "de": 23953766,
-      "taille": 257988,
-      "sha1": "5c7a2fe9985993043a1bd1ae8341e41313e2c65f"
-    },
-    "films/beauport-1.mp4": {
-      "de": 24211804,
-      "taille": 2033257,
-      "sha1": "804be16584f6c8ca0cef44a491ea389dfca48bd4"
-    },
-    "films/beauport-2.jpg": {
-      "de": 26245111,
-      "taille": 247180,
-      "sha1": "a10debea87f7df43b035e23141c4b50d492e63e8"
-    },
-    "films/beauport-2.mp4": {
-      "de": 26492341,
-      "taille": 1748917,
-      "sha1": "179d6e9d1361c977ca1aeb77608ea1214bf361ed"
-    },
-    "films/beauport-3.jpg": {
-      "de": 28241308,
-      "taille": 206796,
-      "sha1": "2b7e4ed7ccfd4f7e39cfb6f63cab411ac558a8e0"
-    },
-    "films/beauport-3.mp4": {
-      "de": 28448154,
-      "taille": 2389436,
-      "sha1": "dd047f294bdb852804f99d9650e9c75a92790a80"
-    }
+  "modeles/beauport-1950.glb": {
+   "de": 200528,
+   "taille": 4866772,
+   "sha1": "58649a007a60ed9b57076884630699d579c76418"
+  },
+  "modeles/fort-1802.glb": {
+   "de": 5067351,
+   "taille": 7084352,
+   "sha1": "a8993535f80b4e56a1fc3054034ded7a875bda24"
+  },
+  "modeles/fort-actuel.glb": {
+   "de": 12151756,
+   "taille": 6131716,
+   "sha1": "240a196f0d896c9d0e8407fb84b8963dbdd8828d"
+  },
+  "modeles/fort-vie.glb": {
+   "de": 18283522,
+   "taille": 5582664,
+   "sha1": "a8bd65c6f570275a14d2c647b6863db126d635f8"
+  },
+  "modeles/herbe.jpg": {
+   "de": 23866233,
+   "taille": 87483,
+   "sha1": "4ef131104d9f37bd744be5e5a0cf9d4a1b2f402e"
+  },
+  "films/beauport-1.jpg": {
+   "de": 23953766,
+   "taille": 257988,
+   "sha1": "5c7a2fe9985993043a1bd1ae8341e41313e2c65f"
+  },
+  "films/beauport-1.mp4": {
+   "de": 24211804,
+   "taille": 2033257,
+   "sha1": "804be16584f6c8ca0cef44a491ea389dfca48bd4"
+  },
+  "films/beauport-2.jpg": {
+   "de": 26245111,
+   "taille": 247180,
+   "sha1": "a10debea87f7df43b035e23141c4b50d492e63e8"
+  },
+  "films/beauport-2.mp4": {
+   "de": 26492341,
+   "taille": 1748917,
+   "sha1": "179d6e9d1361c977ca1aeb77608ea1214bf361ed"
+  },
+  "films/beauport-3.jpg": {
+   "de": 28241308,
+   "taille": 206796,
+   "sha1": "2b7e4ed7ccfd4f7e39cfb6f63cab411ac558a8e0"
+  },
+  "films/beauport-3.mp4": {
+   "de": 28448154,
+   "taille": 2389436,
+   "sha1": "dd047f294bdb852804f99d9650e9c75a92790a80"
+  },
+  "films/fort-1.jpg": {
+   "de": 30837636,
+   "taille": 142945,
+   "sha1": "04ebb3112e0eadda2386f8e3479f1089b33e5e66"
+  },
+  "films/fort-1.mp4": {
+   "de": 30980627,
+   "taille": 509451,
+   "sha1": "08dfda68cb6cce531d8c8b53abc0cda0159988ec"
+  },
+  "films/fort-2.jpg": {
+   "de": 31490124,
+   "taille": 171621,
+   "sha1": "2a8e878abe371ce22c8ec181e434d937984f4d0e"
+  },
+  "films/fort-2.mp4": {
+   "de": 31661791,
+   "taille": 935136,
+   "sha1": "3bea23af65b81f97f28e05ba28deac329a14a207"
+  },
+  "films/fort-3.jpg": {
+   "de": 32596973,
+   "taille": 118220,
+   "sha1": "ca446c9041f2c7c9eee5815658848fce2b1ad984"
+  },
+  "films/fort-3.mp4": {
+   "de": 32715239,
+   "taille": 1686768,
+   "sha1": "33ba2eb37b4be94989090ca48562692abbad12d8"
+  },
+  "films/fort-vue-0.jpg": {
+   "de": 34402057,
+   "taille": 294671,
+   "sha1": "8d024ed4b56124a4c06dec1038a5e57bd49147b8"
+  },
+  "films/fort-vue-1.jpg": {
+   "de": 34696778,
+   "taille": 186211,
+   "sha1": "3f7c1348759043a527dcdd0249dea53919c92d58"
   }
+ }
 }
