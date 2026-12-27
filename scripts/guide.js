@@ -110,7 +110,7 @@ export function createGuide({state,focus,reset,walk,jump,next}){
     if(selected===5)$('#fallback').src='assets/cheminee.webp'
     else $('#fallback').src='assets/z'+era+(selected===4||selected===2?'-detail':'')+'.webp'
    }
-   if(state().flat&&key==='f'&&!era)$('#fallback').src=selected===6?'assets/fort-poing.webp':selected===5?'assets/f0-detail.webp':'assets/f0.webp'
+   if(state().flat&&key==='f'&&!era)$('#fallback').src=selected===6?'assets/fort-poing.webp':selected===5?'assets/f0-detail.webp':'films/fort-vue-0.jpg'
    $('#cueClose').onclick=()=>clear(true)
    $('#spotFocus').onclick=()=>focus(p)
    $('#prevCue').onclick=()=>choose((selected+items.length-1)%items.length,rolling)
