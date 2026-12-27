@@ -5,9 +5,28 @@ import {workshop} from './landscape.js'
 import {sol,relief,arbres,etat} from './hauteurs.js'
 export const POING=15.34,VISAGE=4.32
 const PI=Math.PI,cache={}
-const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
-const lire=d=>new Promise((ok,non)=>new GLTFLoader().parse(d.slice(0),'',ok,non))
-function image(u,srgb=true){const t=new T.Texture(),i=new Image();if(srgb)t.colorSpace='srgb';t.wrapS=t.wrapT=1000;t.anisotropy=8;i.onload=()=>{t.image=i;t.needsUpdate=true};i.src=u;return t}
+export const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
+export const lire=d=>new Promise((ok,non)=>new GLTFLoader().parse(d.slice(0),'',ok,non))
+export function image(u,srgb=true){const t=new T.Texture(),i=new Image();if(srgb)t.colorSpace='srgb';t.wrapS=t.wrapT=1000;t.anisotropy=8;i.onload=()=>{t.image=i;t.needsUpdate=true};i.src=u;return t}
+// Herbe de près sur le sol peint, brume bleutée au loin.
+export function matieresSol(m,herbe){
+   if(/^Sol_/.test(m.name)){m.onBeforeCompile=s=>{s.uniforms.brin={value:herbe}
+     s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
+     s.fragmentShader='varying vec3 vMonde;uniform sampler2D brin;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      {float d=distance(cameraPosition,vMonde);vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb;
+      vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
+    m.customProgramCacheKey=()=>'sol-fort'}
+   // au loin, une brume bleutée plutôt que blanche
+   if(/^Loin_/.test(m.name)){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`#ifdef USE_FOG
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
+     #endif`)};m.customProgramCacheKey=()=>'loin-fort'}
+}
+// Arbres en panneaux croisés : [x, y, z, hauteur]
+export function panneaux(liste,place){
+{const p=[],n=[],u=[],q=[];for(const [a,k] of [[0,0],[PI/2,.5]]){const c=Math.cos(a)*.5,s=Math.sin(a)*.5,b=p.length/3;for(const [i,y,U,W] of [[-1,0,0,0],[1,0,.5,0],[1,1,.5,1],[-1,1,0,1]]){p.push(i*c,y,i*s);n.push(0,.9,.43);u.push((U?.494:.006)+k,W?.992:.004)}q.push(b,b+1,b+2,b,b+2,b+3)}
+   const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('normal',new T.BufferAttribute(new Float32Array(n),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(u),2));b.setIndex(q)
+   const m=new T.MeshStandardMaterial({map:image('/modeles/arbres.webp'),alphaTest:.42,side:2,roughness:1,color:0xe8efcf});const o=new T.Mesh(b,m);place(o,liste.map(([x,y,z,h],i)=>[x,y,z,i*1.7,h]))}
+}
 // Batterie : s le long du parapet, d vers l'intérieur
 const F0=[-95,-119],l0=Math.hypot(5,41),FU=[5/l0,41/l0],FN=[FU[1],-FU[0]]
 const lieu=(s,d)=>[F0[0]+FU[0]*s+FN[0]*d+15.3,37.6-(F0[1]+FU[1]*s+FN[1]*d)]
@@ -32,16 +51,7 @@ export function fort(scene,modele,passe){
   g.traverse(o=>{if(!o.isMesh)return
    const m=o.material;o.receiveShadow=true;o.castShadow=!/Relief/.test(o.name)&&!/Relief/.test(o.parent.name)
    if(m.map)m.map.anisotropy=8
-   if(/^Sol_/.test(m.name)){m.onBeforeCompile=s=>{s.uniforms.brin={value:herbe}
-     s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
-     s.fragmentShader='varying vec3 vMonde;uniform sampler2D brin;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-      {float d=distance(cameraPosition,vMonde);vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb;
-      vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
-    m.customProgramCacheKey=()=>'sol-fort'}
-   // au loin, une brume bleutée plutôt que blanche
-   if(/^Loin_/.test(m.name)){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`#ifdef USE_FOG
-      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
-     #endif`)};m.customProgramCacheKey=()=>'loin-fort'}
+   matieresSol(m,herbe)
   })
   racine.add(g)
   const place=(o,l)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i)})}
@@ -49,9 +59,7 @@ export function fort(scene,modele,passe){
   if(fregate){fregate.position.set(0,0,0);fregate.traverse(o=>{o.castShadow=false});for(let i=0;i<3;i++){const n=scene.getObjectByName('Navire_'+i);if(n){n.clear();n.add(fregate.clone())}}}
   if(canon){canon.position.set(0,0,0);place(canon,[5,12.2,19.4,26.6,33.8].map((s,i)=>{const [x,z]=lieu(s,i===1?9.25:5.85);return [x,1.05,z,cap(0,-1),1.6]}))}
   // arbres en panneaux croisés
-  {const p=[],n=[],u=[],q=[];for(const [a,k] of [[0,0],[PI/2,.5]]){const c=Math.cos(a)*.5,s=Math.sin(a)*.5,b=p.length/3;for(const [i,y,U,W] of [[-1,0,0,0],[1,0,.5,0],[1,1,.5,1],[-1,1,0,1]]){p.push(i*c,y,i*s);n.push(0,.9,.43);u.push((U?.494:.006)+k,W?.992:.004)}q.push(b,b+1,b+2,b,b+2,b+3)}
-   const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('normal',new T.BufferAttribute(new Float32Array(n),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(u),2));b.setIndex(q)
-   const m=new T.MeshStandardMaterial({map:image('/modeles/arbres.webp'),alphaTest:.42,side:2,roughness:1,color:0xe8efcf});const a=arbres[passe?'passe':'actuel'].filter((_,i)=>!leger||i%2),o=new T.Mesh(b,m);place(o,a.map(([x,y,z,h],i)=>[x,y,z,i*1.7,h]))}
+  panneaux(arbres[passe?'passe':'actuel'].filter((_,i)=>!leger||i%2),place)
   if(passe){
    const objets=workshop(),y0=1.02;let [x,z]=[-22.5,79.5],y=sol(x,z)
    // foyer et marmite, table aux cartouches, tonneaux et boulets

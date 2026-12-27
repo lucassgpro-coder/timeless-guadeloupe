@@ -7,7 +7,7 @@ const charger=()=>source??=fetch('/modeles/beauport-1950.glb').then(r=>{if(!r.ok
 const alea=s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
 const REPOS={Coupeur:0,Attacheuse:4,Attacheuse_2:8,Chargeur:12,Aiguilleur:16,Conducteur:20}
 // Paquet d'une dizaine de tronçons d'un mètre, noué avec des feuilles. Géométrie légère, axe X.
-function fagot(graine,n=11){
+export function fagot(graine,n=11){
  const r=alea(graine),p=[],c=[],ix=[],pl=[],tube=(pts,ray,coul,cotes)=>{
   const k0=p.length/3
   pts.forEach((q,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize(),u=new T.Vector3(Math.abs(d.x)>.7?0:1,Math.abs(d.x)>.7?1:0,0).cross(d).normalize(),v=d.clone().cross(u)
