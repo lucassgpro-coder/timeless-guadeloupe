@@ -3,6 +3,8 @@
 import * as T from './three.mjs'
 import {workshop} from './landscape.js'
 import {vie} from './vie.js'
+import {fort,POING,VISAGE} from './fort.js'
+import {sol} from './hauteurs.js'
 const {cos,sin,PI,abs}=Math
 function joint(parent,x,y,z){
  const o=new T.Group();o.position.set(x,y,z);parent.add(o);return o
@@ -275,7 +277,7 @@ export const placements={
  m:[[2.79,.793,5.25,-2.61,1.68,0],[-4.5,.793,8.52,1.57,1.74,2.14]],
  b:[[-5.52,.025,4.36,2.55,1.64,0],[5.3,.025,5.83,1.57,1.74,3.8],[20.66,.025,-1,-1.7,1.79,0]],
  t:[[-6.3,-.05,8.08,1.57,1.69,3.9],[8.2,-.05,4.2,-2.43,1.77,0],[13.93,-.05,12.17,-2.43,1.62,0]],
- f:[[-21,.036,3.1,1.57,1.69,4.2],[-56.56,.062,24.44,1.37,1.78,0],[77.1688,.025,29.7431,2.5047,1.70,0],[-73,.003,-1.82,-1.58,1.74,0]]
+ f:[[-30,sol(-30,86)+.03,86,1.57,1.69,2.2],[-56.56,.062+VISAGE,24.44,1.37,1.78,0],[77.1688,.025+POING,29.7431,2.5047,1.70,0],[-64,sol(-64,150)+.03,150,-1.9,1.74,0]]
 }
 export const actions={
  z:[[-3.13,.495,11.695,.07,1.748,0,'scribe'],[-2.65,.495,13.07,-2.89,1.68,0,'sample'],[-9,.495,13.5,PI*.5,1.73,2,'sack']],
@@ -351,6 +353,8 @@ function dress(group,key){
 
 export function cast(scene,key,past,model){
  // Beauport : personnages, gestes et train issus de la reconstitution des années 1950.
+ const relief=key==='f'?fort(scene,model,past):null
+ if(past&&relief)return {group:relief.figures,update:relief.update}
  if(past&&key==='b'){const v=vie(scene,model);v.update(0);return {group:v.groupe,update:v.update}}
  const group=joint(scene,0,0,0),people=[]
  group.name='Figures_interprétées'
