@@ -2,7 +2,7 @@
 import * as T from './three.mjs'
 import {GLTFLoader} from './three.mjs'
 import {workshop} from './landscape.js'
-import {sol,arbres} from './hauteurs.js'
+import {sol,relief,arbres} from './hauteurs.js'
 export const POING=15.34,VISAGE=4.32
 const PI=Math.PI,cache={}
 const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
@@ -27,7 +27,7 @@ export function fort(scene,modele,passe){
  const lecteurs=[],marcheurs=[],leger=innerWidth<760;let pret=false
  ;(async()=>{
   const g=(await lire(await charger('/modeles/fort-'+(passe?'1802':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg')
-  let canon
+  let canon;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&(o.name==='Relief_fort'||o.parent.name==='Relief_fort')&&/^Sol_/.test(o.material.name))relief(o)})
   for(const o of [...g.children]){if(/^wdg|_ball_|^Fregate/.test(o.name))g.remove(o);else if(o.name==='Canon'){canon=o;g.remove(o)}}
   g.traverse(o=>{if(!o.isMesh)return
    const m=o.material;o.receiveShadow=true;o.castShadow=!/Relief/.test(o.name)&&!/Relief/.test(o.parent.name)
