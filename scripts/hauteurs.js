@@ -4,6 +4,8 @@
 const reperes=[[-36,86,-0.34],[-30,86,-0.26],[-60,151,0.94],[-64,150,0.86],[52,22,12.36],[39,95,0.34],[-54.5,21.8,4.25],[75.6,25.5,14.87],[-22.5,79.5,-0.12],[-17.5,76.2,-0.12],[-23,52,0.02]]
 const X0=-136,Z0=-124,PAS=1.25,NX=242,NZ=252
 let H=null
+// Pendant l'étape du 22 mai, la garnison sort par la poterne.
+export const etat={sortie:false}
 export function relief(maille){
  const g=maille.geometry,p=g.attributes.position,e=maille.matrixWorld.elements,k=g.index,n=k?k.count:p.count,P=[]
  for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i);P.push((e[0]*a+e[4]*b+e[8]*c+e[12]-X0)/PAS,e[1]*a+e[5]*b+e[9]*c+e[13],(e[2]*a+e[6]*b+e[10]*c+e[14]-Z0)/PAS)}
