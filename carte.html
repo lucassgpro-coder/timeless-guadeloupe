@@ -9,6 +9,36 @@
 <link rel="preload" as="image" href="assets/iles.webp"><link rel="preload" as="image" href="assets/p0-detail.webp">
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>.leaflet-container{background:#0b3a5a;font:inherit}
+.leaflet-pane.leaflet-passe-pane{filter:sepia(.32) contrast(1.12) brightness(1.06)}
+.repere a{position:absolute;top:-22px;left:-7px;height:44px;display:flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap;color:#f7f4ec}
+.repere.l a{left:auto;right:-7px;flex-direction:row-reverse}
+.repere i{width:14px;height:14px;border-radius:50%;background:#fbe2a9;border:2px solid #122b31;box-shadow:0 0 0 3px #ffedc79c,0 0 0 4px #071e2766;flex:none}
+.repere span{display:flex;align-items:center;gap:7px;background:#082632f0;border:1px solid #fff4;border-radius:20px;height:36px;padding:0 13px 0 8px;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.repere svg{width:23px;height:23px;fill:none;stroke:#ecca90;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.repere a:hover span,.repere a:focus-visible span,.repere.actif span{background:#ecca90;color:#0a232e}
+.repere a:hover svg,.repere a:focus-visible svg,.repere.actif svg{stroke:#0a232e}
+.lisiere{position:absolute;inset:0;z-index:650;pointer-events:none}
+.lisiere:before{content:'';position:absolute;inset-block:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 9px #0008}
+.lisiere button{position:absolute;left:var(--x);top:54%;width:52px;height:52px;margin:-26px;border-radius:50%;border:2px solid #fff;background:#0a232e;color:#fff;display:grid;place-items:center;pointer-events:auto;cursor:ew-resize;touch-action:none;padding:0}
+.lisiere button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lisiere em{position:absolute;bottom:58px;left:var(--x);font:500 14px/1 DM,sans-serif;background:#082632ef;color:#fff;padding:9px 14px;border-radius:20px;transform:translateX(calc(-100% - 14px));white-space:nowrap}
+.lisiere em+em{background:#ecca90;color:#0a232e;transform:translateX(14px)}
+#fond{position:absolute;inset:0;z-index:1}
+#atlas.sat #plane,#atlas.sat #grid,#atlas.sat #chart:before,#atlas.sat #scale{display:none}
+#atlas:not(.sat) #fond{display:none}
+#atlas .hors{position:absolute;inset:0;z-index:2;pointer-events:none}
+#atlas .hors>*{pointer-events:auto}#atlas .hors .compass{pointer-events:none}
+#card{z-index:3}
+#fondchoix{position:absolute;z-index:3;top:22px;left:50%;display:flex;gap:3px;background:#082632ef;border:1px solid #fff3;border-radius:11px;padding:4px;transform:translateX(calc(-50% + (var(--cw) + var(--gap))/2))}
+#fondchoix button{min-height:40px;padding:0 15px;border-radius:8px;font-weight:500;color:#dfe9e6}
+#fondchoix button[aria-pressed=true]{background:#ecca90;color:#0a232e}
+#filmlien{display:none;margin-top:10px;min-height:44px;align-items:center;justify-content:center;font-weight:600;color:#88442f;text-underline-offset:4px}
+#card[data-site=b] #filmlien{display:flex}
+@media(max-width:850px){#fond{position:absolute}#fondchoix{transform:translateX(-50%);top:10px}#fondchoix button{min-height:38px;padding:0 11px;font-size:13px}.repere span{height:31px;font-size:13px;padding:0 10px 0 6px;gap:5px}.repere svg{width:18px;height:18px}.repere a{gap:6px}.lisiere em{bottom:30px;font-size:12px;padding:7px 10px}}
+</style>
 <script>/* Le logo ramène à la page du projet. */addEventListener('click',e=>{if(e.target.closest?.('.brand'))e.stopPropagation()},true)</script>
 <script type="module" src="atlas.js"></script>
 </head>
@@ -116,4 +146,77 @@
  <button id="close" title="Fermer" aria-label="Fermer"><i data-icon="close"></i></button>
  <div id="content"></div>
 </dialog>
+<script>/* Fond de carte IGN : satellite d'aujourd'hui et photographies aériennes de 1950-1965, avec séparation glissante. */
+function fondIGN(el,o){
+ const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(pointer: coarse)').matches
+ const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:19,maxNativeZoom:18,...q})
+ const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:8}).setView([16.18,-61.4],9)
+ carte.createPane('passe').style.zIndex=250
+ tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg').addTo(carte)
+ const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:14})
+ const volet=carte.getPane('passe'),lisiere=document.createElement('div')
+ lisiere.className='lisiere';lisiere.hidden=true
+ lisiere.innerHTML='<em>Aujourd’hui</em><em>Années 1950</em><button role="slider" aria-label="Séparation entre la vue satellite et la photo aérienne des années 1950" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></button>'
+ el.append(lisiere);L.DomEvent.disableClickPropagation(lisiere);L.DomEvent.disableScrollPropagation(lisiere)
+ const poignee=lisiere.querySelector('button');let coupe=100,ouvert=false,anim
+ function rogner(){
+  const t=carte.getSize(),a=carte.containerPointToLayerPoint([0,0]),b=carte.containerPointToLayerPoint(t),x=a.x+t.x*coupe/100
+  volet.style.clip=`rect(${a.y}px,${b.x}px,${b.y}px,${x}px)`;lisiere.style.setProperty('--x',coupe+'%');poignee.setAttribute('aria-valuenow',Math.round(coupe))
+ }
+ carte.on('move zoom resize viewreset zoomend',rogner)
+ function couper(v){coupe=Math.max(2,Math.min(98,v));rogner()}
+ function glisser(de,vers,ms=1300){
+  cancelAnimationFrame(anim);if(calme)return couper(vers)
+  const t0=performance.now();(function pas(t){const u=Math.min(1,(t-t0)/ms),e=u*u*(3-2*u);couper(de+(vers-de)*e);if(u<1)anim=requestAnimationFrame(pas)})(t0)
+ }
+ function comparer(oui){
+  if(oui===ouvert)return;ouvert=oui;lisiere.hidden=!oui
+  if(oui){passe.addTo(carte);glisser(98,o.milieu?o.milieu():50)}else{cancelAnimationFrame(anim);passe.remove()}
+  el.classList.toggle('compare',oui)
+ }
+ poignee.onpointerdown=e=>{e.preventDefault();e.stopPropagation();cancelAnimationFrame(anim);poignee.setPointerCapture(e.pointerId)}
+ poignee.onpointermove=e=>{if(poignee.hasPointerCapture(e.pointerId)){const r=el.getBoundingClientRect();couper((e.clientX-r.left)/r.width*100)}}
+ poignee.onkeydown=e=>{const v={ArrowLeft:coupe-3,ArrowRight:coupe+3,Home:2,End:98}[e.key];if(v!==undefined){e.preventDefault();e.stopPropagation();couper(v)}}
+ // Repères
+ const reperes=o.lieux.map((s,i)=>{
+  const m=L.marker(s.point,{icon:L.divIcon({className:'repere '+(s.cote||'r'),iconSize:[0,0],html:`<a href="#${s.slug}/passe" aria-label="${s.nom}"><i></i><span>${s.signe}${s.court}</span></a>`}),keyboard:false,riseOnHover:true}).addTo(carte)
+  m.getElement().querySelector('a').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();e.stopPropagation();o.choix(i)});return m})
+ const marge=()=>{const m=o.marge?o.marge():{};return{paddingTopLeft:m.hg||[24,24],paddingBottomRight:m.bd||[24,24]}}
+ let actif=-1
+ const api={carte,comparer,
+  archipel(vite){actif=-1;comparer(false);reperes.forEach(m=>m.getElement().classList.remove('actif'));if(tactile&&o.page)carte.dragging.disable()
+   carte[vite||calme?'fitBounds':'flyToBounds']([[15.83,-61.82],[16.52,-61.0]],{...marge(),duration:1.6})},
+  aller(i,vite){
+   if(i===actif)return;actif=i;const s=o.lieux[i];reperes.forEach((m,n)=>m.getElement().classList.toggle('actif',n===i))
+   carte.dragging.enable();comparer(false)
+   const z=s.zoom||17,m=marge(),d=L.point((m.paddingTopLeft[0]-m.paddingBottomRight[0])/2,(m.paddingTopLeft[1]-m.paddingBottomRight[1])/2),c=carte.unproject(carte.project(s.point,z).subtract(d),z)
+   const fin=()=>{if(actif===i)comparer(true)}
+   if(vite||calme){carte.setView(c,z,{animate:false});fin()}else{carte.once('moveend',fin);carte.flyTo(c,z,{duration:2.4,easeLinearity:.2})}
+  }}
+ api.archipel(true);new ResizeObserver(()=>{carte.invalidateSize({pan:false});if(actif<0)api.archipel(true);else rogner()}).observe(el)
+ return api
+}
+const LIEUX=[{"slug": "petit-canal", "nom": "Prison de Petit-Canal", "court": "Petit-Canal", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V15l9-6 9 6v19M23 18h12v16M3 16l11-8 11 8M10 34V24a4 4 0 0 1 8 0v10m-5-13v13m3-13v13M12 15h4m11 7h4v6h-4z\"/></svg>", "point": [16.38009, -61.49226], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, le bourg est bien plus petit et la végétation l’entoure. Un nuage cache une partie de la photo d’époque.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu après 1844."}, {"slug": "zevallos", "nom": "Habitation Zévallos", "court": "Zévallos", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M6 33V17H4l8-9h16l8 9H6m28 0v16M5 25h30M10 17v16m10-16v16m10-16v16M6 22h28M6 30h28M15 17v5m10-5v5m-10 3v5m10-5v5M14 13h3m6 0h3\"/></svg>", "point": [16.305412, -61.302109], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, l’usine est fermée depuis longtemps. Les champs bordent la route, presque sans maisons.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1890."}, {"slug": "murat", "nom": "Moulin Murat", "court": "Moulin Murat", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 36h24m-21 0 3-18 6-7 6 7 3 18M14 18h12M17 36v-5a3 3 0 1 1 6 0v5M7 6l26 22M7 28 33 6M16 14l-7-5 3-4 6 7m6 8 7 5-3 4-6-7m1-8 5-8 5 4-8 6m-8 4-5 8-5-4 8-6\"/></svg>", "point": [15.87837, -61.298851], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, de petites parcelles et des bois occupent les alentours du domaine.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1830."}, {"slug": "beauport", "nom": "Beauport, pays de la canne", "court": "Beauport", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V19l10-6v7l9-6v6l10-6v20M26 18l1-12h5l1 9M9 29v-5h5v5Zm9 0v-5h5v5Zm9 0v-5h4v5Z\"/></svg>", "point": [16.41667, -61.51586], "cote": "l", "zoom": 16.75, "quoi": "Dans les années 1950, l’usine est en activité. On distingue les halles, les maisons, les voies et les carrés de canne.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu dans les années 1950."}, {"slug": "trianon", "nom": "Habitation Roussel-Trianon", "court": "Roussel-Trianon", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M5 33V20h24v13M3 20l5-6h18l5 6M8 33v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6M30 16l1-11h4l1 28\"/></svg>", "point": [15.898509, -61.322739], "cote": "l", "zoom": 17, "quoi": "Dans les années 1950, les cultures entourent entièrement les bâtiments de l’ancienne sucrerie.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1865."}, {"slug": "fort-delgres", "nom": "Fort Delgrès", "court": "Fort Delgrès", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V13h4v4h4v-4h4v8h6v-8h4v4h4v-4h4v21M16 34v-6a4 4 0 0 1 8 0v6M20 20V5l8 3-8 3M10 24v4m20-4v4\"/></svg>", "point": [15.988678, -61.722999], "cote": "r", "zoom": 16.75, "quoi": "Les bastions se lisent nettement dans les années 1950, entre la ville de Basse-Terre et la mer.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu en mai 1802."}]
+addEventListener('DOMContentLoaded',()=>{
+ const q=s=>document.querySelector(s),atlas=q('#atlas'),chart=q('#chart'),pins=()=>[...document.querySelectorAll('#pins .pin')]
+ const lien=document.createElement('a');lien.id='filmlien';lien.href='/#vie';lien.textContent='Voir la vie à Beauport, en film';q('#go').after(lien)
+ if(!window.L)return
+ const choix=document.createElement('div');choix.id='fondchoix';choix.setAttribute('role','group');choix.setAttribute('aria-label','Fond de carte')
+ choix.innerHTML='<button aria-pressed="true">Satellite</button><button aria-pressed="false">Relief</button>'
+ const fond=document.createElement('div');fond.id='fond';const hors=document.createElement('div');hors.className='hors'
+ chart.append(fond,hors);hors.append(q('.compass'),q('.mapcontrols'),q('.credits'));atlas.append(choix);atlas.classList.add('sat')
+ for(const t of ['pointerdown','pointermove','wheel'])for(const n of [fond,hors])n.addEventListener(t,e=>{if(atlas.classList.contains('sat'))e.stopPropagation()})
+ const large=()=>innerWidth>850,carteW=()=>q('#card').getBoundingClientRect()
+ const carte=fondIGN(fond,{lieux:LIEUX,milieu:()=>large()?Math.min(84,(carteW().right+innerWidth)/2/innerWidth*100)-15:32,marge:()=>large()?{hg:[carteW().right+40,60],bd:[110,50]}:{hg:[30,60],bd:[30,24]},choix:i=>{pins()[i].click();carte.aller(i)}})
+ const sat=()=>atlas.classList.contains('sat'),[plus,moins,centre]=document.querySelectorAll('.mapcontrols button'),avant=[plus.onclick,moins.onclick,centre.onclick]
+ plus.onclick=()=>sat()?carte.carte.zoomIn():avant[0]();moins.onclick=()=>sat()?carte.carte.zoomOut():avant[1]();centre.onclick=()=>sat()?carte.archipel():avant[2]()
+ const actifs=()=>{if(sat())plus.disabled=moins.disabled=false};new MutationObserver(actifs).observe(plus,{attributes:true,attributeFilter:['disabled']})
+ const credit=q('.credits span:last-child'),relief=credit.innerHTML,satellite='© <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN, BD ORTHO et photographies aériennes 1950-1965</a>';credit.innerHTML=satellite
+ ;[...choix.children].forEach((b,i)=>b.onclick=()=>{atlas.classList.toggle('sat',!i);[...choix.children].forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)));credit.innerHTML=i?relief:satellite;if(!i)carte.carte.invalidateSize();else dispatchEvent(new Event('resize'))})
+ q('#maplink').addEventListener('click',()=>carte.archipel())
+ // Le lieu choisi ailleurs (liste, flèches, adresse) déplace aussi la vue
+ let prec=-1;const suivre=()=>{const i=pins().findIndex(p=>p.getAttribute('aria-pressed')==='true');if(i<0||i===prec)return;const premier=prec<0;prec=i;if(!premier||location.hash.length>1)carte.aller(i,premier)}
+ new MutationObserver(suivre).observe(q('#pins'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});suivre()
+})
+</script>
 </body></html>
