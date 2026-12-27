@@ -38,6 +38,10 @@ export function fort(scene,modele,passe){
       {float d=distance(cameraPosition,vMonde);vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb;
       vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.35);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
     m.customProgramCacheKey=()=>'sol-fort'}
+   // au loin, une brume bleutée plutôt que blanche
+   if(/^Loin_/.test(m.name)){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`#ifdef USE_FOG
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
+     #endif`)};m.customProgramCacheKey=()=>'loin-fort'}
   })
   racine.add(g)
   const place=(o,l)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i)})}

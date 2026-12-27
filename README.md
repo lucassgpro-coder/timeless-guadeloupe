@@ -1,27 +1,39 @@
 # Timeless Guadeloupe
 
-Le site du projet, construit autour de la carte interactive 3D des monuments de Guadeloupe, aujourd'hui et à leur époque.
+La carte interactive des monuments de Guadeloupe, aujourd'hui et à leur époque.
 
 En ligne : https://timeless-guadeloupe.lucassg-pro.workers.dev
 
 ## Ce qui est dans ce dépôt
 
-- `index.html` : la page du projet (carte d'ouverture, comparateur d'époques)
-- `carte.html` : l'entrée de la carte 3D, servie à l'adresse `/carte`
+- `index.html` : la page du projet (carte satellite, films de Beauport et du fort, comparateur)
+- `carte.html` : la carte 3D, servie à l'adresse `/carte`
+- `scripts/` : les fichiers de la carte V7 modifiés pour Beauport et le fort, plus trois nouveaux : `vie.js` (Beauport, années 1950), `fort.js` (le fort réel et sa garnison), `hauteurs.js` (altitudes et tracé des remparts)
+- `medias.json` : la liste des films et des modèles 3D, avec leur empreinte
 - `app.html`, `sw.js`, `manifest.webmanifest` : le prototype d'application
 
-Le Worker Cloudflare `timeless-guadeloupe` lit ces fichiers sur la branche `main`. Une modification ici est en ligne en 5 minutes environ.
+Le Worker Cloudflare `timeless-guadeloupe` lit ces fichiers sur la branche `main`. Une modification est en ligne en 5 minutes environ. La branche `essai` sert aux aperçus.
 
 ## Ce qui est dans Cloudflare
 
-Les maquettes, les images et le code de la carte V7 (84 fichiers, 148 Mo) sont stockés avec le Worker. Attention : envoyer un nouveau dossier sur ce Worker depuis le tableau de bord Cloudflare remplace tout le site, page comprise.
+Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Worker, les films et les nouveaux modèles dans son espace KV. Attention : envoyer un nouveau dossier sur ce Worker depuis le tableau de bord remplace tout le site.
 
-## Adresses utiles
+## Beauport, années 1950
 
-- `/#petit-canal/passe` : le comparateur, ouvert sur un lieu
-- `/carte#petit-canal/passe/3d` : la visite 3D
-- Lieux : `petit-canal`, `zevallos`, `murat`, `beauport`, `trianon`, `fort-delgres`
+- Plan : photographies aériennes IGN 1950-1965 et carte IGN de 1955
+- Travail : témoignage de Monique Ramsamy, Caribbean Boss Lady, 12 mars 2019
+- Locomotive : Brookville à moteur Caterpillar conservées sur le site, voie de 1,20 m
+- Supposé : hauteurs et façades des bâtiments, forme des wagons, détail des vêtements, place de chacun
+- Corps : MakeHuman / MPFB (CC0). Matières, ciels et arbres : Poly Haven (CC0)
 
-Relief © IGN. © Contributeurs OpenStreetMap.
+## Fort Delgrès, mai 1802
+
+- Relief et remparts : LiDAR HD de l'IGN. État actuel : orthophotographie de l'IGN
+- Pierre, tuile et herbe : photos du fort par Lucas Sousseing
+- État du fort en 1802 et sortie du 22 mai : Édouard Boulogne, Guadeloupe 2000 (lescrutateur.com, 2010)
+- Gestes des canonniers : dossier du musée national de la Marine, Révolution et Empire
+- Supposé : uniformes, élévation de la caserne, nombre de canons et de navires, place exacte de la poterne, activités de la cour, place de chacun
+
+Fonds de carte © IGN. © Contributeurs OpenStreetMap.
 
 © Lucas Sousseing · Jérôme Nadessin
