@@ -1,4 +1,4 @@
-import {masque} from './fort.js'
+import {masque,regard} from './fort.js'
 import * as T from './three.mjs'
 import {OrbitControls,GLTFLoader,MeshoptDecoder} from './three.mjs'
 import {outdoors,radius,ground} from './landscape.js'
@@ -7,14 +7,14 @@ import {cast} from './people.js'
 import {siege} from './siege.js'
 import {PIED,HAUTEUR} from './zevallos.js'
 const points={
- "p":[["Ensemble",[25,24,34],[0,4.9,0],39],["Cour",[3.24,1.02,0.55],[-2.8,2.42,2.57],69],["Cellules",[1,35,10],[0,0,0],46],["Entrée",[-7.3,1.73,17],[-1.6,2.36,7.3],49]],
+ "p":[["Ensemble",[27,21,40],[0,2.4,3],39],["Cour",[3.24,1.02,0.55],[-2.8,2.42,2.57],69],["Cellules",[1,35,10],[0,0,0],46],["Entrée",[-7.3,1.73,17],[-1.6,2.36,7.3],49]],
  "z":[["Ensemble",[20,15,37],[0,5.9,0],39],["Galeries",[-9,4.2,20],[-2,5.25,3],36],["Ferronnerie",[6.8,7.5,10],[3.4,6.42,4.95],36],["Toiture",[14,23,20],[0,8,0],48]],
- "m":[["Ensemble",[-14,15,34],[0,8.5,0],39],["Baie",[-7,3.8,15],[0,5.02,0],38],["Coiffe",[4.5,13,16],[0,11.3,0],42],["Tour",[11,23,-12],[0,6.6,0],45]]
+ "m":[["Ensemble",[34,34,92],[-24,4,-26],41],["Baie",[-7,3.8,15],[0,5.02,0],38],["Moulin à bêtes",[2,8,36],[-20,2,14],46],["Sucrerie",[-8,7.5,58],[-34,3,16],44],["Cases",[14,13,-142],[-44,6,-182],48],["Coiffe",[4.5,13,16],[0,11.3,0],42],["Tour",[11,23,-12],[0,6.6,0],45]]
 }
 
 Object.assign(points,{
  b:[['Ensemble',[52,59,103],[0,3,-2],40],['Voies',[19,4,22],[1,3,7],38],['Usine',[-24,22,32],[-3,6,-10],47],['Direction',[39,8,4],[30,4,-11],53]],
- t:[['Ensemble',[42,73,109],[0,2,0],39],['Moulin',[-40,9,24],[-20,6,-3],43],['Écuries',[-13,5,4],[4,2.4,20],39],['Halles',[-7,10,25],[11,4,-18],42]],
+ t:[['Ensemble',[92,58,112],[-4,2,6],39],['Moulin',[34,8,20],[13,6,-2],43],['Sucrerie',[30,9,12],[-2,4,50],46],['Écurie',[-62,4.5,-104],[-44,2.5,-82],44]],
  f:[['Ensemble',[-190,118,250],[-2,0,42],39],['Caserne',[-36,5.2,88],[-14,4.2,40],50],['Batteries',[-59.5,4.0,153.2],[-72,1.4,144.8],54],['Poterne',[44,7.2,101],[27.5,6.0,86.4],50]]
 })
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -135,7 +135,7 @@ export function visit(container,key,onLost,project){
  ctl.enableDamping=true;ctl.dampingFactor=.085;ctl.autoRotateSpeed=.9
  ctl.minDistance=.5;ctl.maxDistance=key==='z'?355:radius[key]*6.4;ctl.zoomToCursor=true;ctl.screenSpacePanning=true
  let epoch=0,split=false,cut=.5,closing=false,raf,last=0,dirty=true,view=0,width=0,height=0,turn=false,open=false,solo=false
- let showPeople=document.querySelector('#figures').getAttribute('aria-pressed')==='true',tick=0,sceneTime=0
+ let ombreM=0,showPeople=document.querySelector('#figures').getAttribute('aria-pressed')==='true',tick=0,sceneTime=0
  let stackData
  let versions=[null,null],inFlight=[null,null],abort=new AbortController()
  const mark=()=>{dirty=true}
@@ -268,14 +268,16 @@ export function visit(container,key,onLost,project){
     cam.lookAt(...aim)
     versions[1]?.story?.show(chapter,sec,cam);if(!reduced||dirty)mark()
   } else ctl.update(dt)
-  if(turn&&versions[1]&&(epoch===1||split)){versions[1].mixer?.update(dt);versions[1].shadow.needsUpdate=true;mark()}
+  if(turn&&versions[1]&&(epoch===1||split)){versions[1].mixer?.update(dt);if(now-ombreM>160){ombreM=now;versions[1].shadow.needsUpdate=true}mark()}
   if(!versions[epoch])return
-  const poseNow=showPeople&&chapter<0&&!solo&&!reduced&&!turn&&(now-tick>1000/25)
+  const poseNow=showPeople&&(chapter<0||key==='f')&&!solo&&!reduced&&!turn&&(now-tick>1000/25)
   if(poseNow||turn&&!reduced){sceneTime+=Math.min(.08,(now-tick)/1000);tick=now;mark()}
   if(!dirty)return
+  regard.copy(cam.position)
   const ombres=key==='f'&&innerWidth<760?4:10
   for(const i of split?[0,1]:[epoch]){
    const cast=versions[i]?.people
+   if(/[pmt]/.test(key))versions[i].scene.fog.density=.0011
    if(!cast)continue
    if(key==='z'){
     const {keyLight:light,shadow}=versions[i]
@@ -298,7 +300,7 @@ export function visit(container,key,onLost,project){
    if(cast.group.visible)cast.update(sceneTime)
    if(i===1&&chapter<0){
     versions[1].story?.show(-1,sceneTime,cam)
-    if(cast.group.visible&&(key==='b'||key==='m'))versions[1].shadow.needsUpdate=true
+    if(cast.group.visible&&key==='b')versions[1].shadow.needsUpdate=true
    }
   }
   dirty=false
