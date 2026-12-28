@@ -20,14 +20,14 @@ export function matieresSol(m,herbe,flou=1.5){
      s.vertexShader='varying vec3 vMonde,vPente;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;vPente=mat3(modelMatrix)*normal;')
      s.fragmentShader='varying vec3 vMonde,vPente;uniform sampler2D brin,terre,moellon;uniform float flou;\n'+s.fragmentShader.replace('#include <map_fragment>',`
       {float d=distance(cameraPosition,vMonde);vec3 c=mix(textureLod(map,vMapUv,flou).rgb,texture2D(map,vMapUv).rgb,smoothstep(25.,110.,d));
-      float vert=smoothstep(1.0,1.16,c.g/max(c.r,.004));
+      float vert=smoothstep(1.0,1.16,c.g/max(c.r,.004));c=mix(c,vec3(dot(c,vec3(.333)))*vec3(1.05,1.,.93),.55*(1.-vert)*(1.-smoothstep(60.,170.,d)));
       vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb,k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);
       float t=dot(texture2D(terre,vMonde.xz*.37).rgb,vec3(.333))*dot(texture2D(terre,vMonde.xz*.083+.37).rgb,vec3(.333))/0.0072;
       k=mix(vec3(t),k,vert);k=mix(k,vec3(1.),smoothstep(30.,170.,d));c*=mix(vec3(1.),clamp(k,.35,2.1),.74);
       vec3 n=normalize(vPente);float r=smoothstep(.70,.50,n.y)*(1.-vert);
       if(r>0.){vec2 q=n.xz*n.xz;q/=q.x+q.y+1e-4;c=mix(c,(texture2D(moellon,vMonde.zy/6.).rgb*q.x+texture2D(moellon,vMonde.xy/6.).rgb*q.y)*.95,r);}
       diffuseColor.rgb*=c;}`)}
-    m.customProgramCacheKey=()=>'sol-fort2'}
+    m.customProgramCacheKey=()=>'sol-fort3'}
    // au loin, une brume bleutée plutôt que blanche
    if(/^Loin_/.test(m.name))brume(m,'loin-fort')
 }
