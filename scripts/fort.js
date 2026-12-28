@@ -67,8 +67,8 @@ export function fort(scene,modele,passe){
  const racine=new T.Object3D(),monde=scene.getObjectByName('Terrain_REV')?.parent;racine.name='Fort_reel';(monde||scene).add(racine);const gens=new T.Object3D();gens.name='Garnison_1802';racine.add(gens)
  // L'enceinte schématique et son décor cèdent la place au relief relevé. Les deux sculptures numérisées restent.
  for(const o of [...modele.children]){
-  if(/Poing$/.test(o.name)&&/REV/.test(o.name))o.position.y+=POING
-  else if(/REV_Visage/.test(o.name))o.position.y+=VISAGE
+  if(/Poing$/.test(o.name)&&/REV/.test(o.name))o.position.y+=POING-.1
+  else if(/REV_Visage/.test(o.name))o.position.y+=VISAGE-.3
   else modele.remove(o)
  }
  if(monde)for(const o of [...monde.children]){
@@ -83,6 +83,7 @@ export function fort(scene,modele,passe){
   g.traverse(o=>{if(!o.isMesh)return
    const m=o.material;o.receiveShadow=true;o.castShadow=!/Relief/.test(o.name)&&!/Relief/.test(o.parent.name)
    if(m.map)m.map.anisotropy=8
+   if(/^Toit_/.test(m.name)){const c=m.color,g=(c.r+c.g+c.b)/3;c.setRGB(g+(c.r-g)*.6,g+(c.g-g)*.6,g+(c.b-g)*.35)}
    matieresSol(m,herbe)
   })
   racine.add(g);if(nappe)gazon(racine,nappe,champSol(),leger)
