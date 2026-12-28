@@ -84,7 +84,7 @@ export function createGuide({state,focus,reset,walk,jump,next}){
    <h3 id="cueName">${labelFor(selected)}</h3>
    <p id="caption3">${both?p.now+' '+p.then:era?p.then:p.now}</p>
    <p id="spoken" hidden></p>
-   ${key==='f'&&!p.life?`<div class="fieldBtns"><button id="seeField" type="button">${selected===0?'Gravure de 1762':'Photos du fort'} ↗</button>${selected===6?'<button id="see360" type="button">Vue 360° ↗</button>':''}</div>`:''}
+   ${key==='f'&&!p.life?`<div class="fieldBtns"><button id="seeField" type="button">${selected===0?'Gravure de 1762':'Photos du fort'} ↗</button></div>`:''}
    ${key==='z'&&selected===5&&!state().flat?'<div class="fieldBtns"><button id="domainView" type="button">Vue du domaine</button><button id="stackTop" type="button">Sommet</button></div>':''}
    <div id="guideLine"><span id="guideFill"></span></div>
    <div id="cueActions">
@@ -97,7 +97,7 @@ export function createGuide({state,focus,reset,walk,jump,next}){
     <label>Débit<select id="rate">${[.8,.96,1.1,1.25].map(x=>`<option value="${x}">${x.toLocaleString('fr')} ×</option>`).join('')}</select></label></div>
    <div class="moreCue"><button id="goWalk">Voir à pied ↗</button><button id="showScript" aria-expanded="false">Récit et sources</button></div>
    <details id="script"><summary>Récit et sources</summary><p>${p.story}</p>
-   ${key==='f'&&!p.life&&selected>=5?'<p>Capture REV · Sommet partiellement reconstitué. Écart entre les œuvres d’après OpenStreetMap. Relief d’après le LiDAR HD de l’IGN.</p>':''}
+   ${key==='f'&&!p.life&&selected>=5?'<p>Capture REV · Sommet partiellement reconstitué. Écart entre les œuvres d’après OpenStreetMap. Relief et orientation des œuvres d’après le LiDAR HD de l’IGN.</p>'+(selected===6?'<p><button id="see360" type="button">Panorama 360° photographié par REV ↗</button></p>':''):''}
    <div class="creditlinks">${sources.map(([name,url])=>`<a href="${url}" rel="noopener noreferrer" target="_blank">${name} ↗</a>`).join('')}</div></details>`
    story.hidden=false;story.scrollTop=0;settings()
    if($('#seeField'))$('#seeField').onclick=()=>{pause();photographs([5,4,4,4,2,1,0][selected])}
@@ -285,8 +285,8 @@ export function createGuide({state,focus,reset,walk,jump,next}){
   return false
  }
  // Reproject on each rendered frame. Try non-overlapping callouts before falling back to a compact number.
- const fixed=['.tourTitle','#modes','#battle','#guideTools','#back','.tourTools','#story','#planbox','#narrator','#pad','#feature button','#views','#handle','#leftLabel','#rightLabel']
- function project(to2D,W,H,pos,dir,target,manual){
+ const fixed=['.tourTitle','#modes','#battle','#guideTools','#back','.tourTools','#story','#planbox','#narrator','#pad','#feature button','#views','#handle','#leftLabel','#rightLabel','#cineprop']
+ function project(to2D,W,H,pos,dir,target,manual,masque){
   if(!ready||!items.length)return
   const {era,circuit,both}=state()
   if(!box.hidden){
@@ -316,6 +316,9 @@ export function createGuide({state,focus,reset,walk,jump,next}){
    }
    return {i,p,loc}
   })
+  // Un repère caché par un mur ou un toit passe en retrait. Une seule vérification par image.
+  if(masque){const e=entries.filter(e=>e.loc).sort((a,b)=>(hot[a.i].su||0)-(hot[b.i].su||0))[0],t=performance.now()
+   if(e&&t-(hot[e.i].su||0)>280){const q=hot[e.i];q.su=t;const m=masque(era&&e.p.oldAt?e.p.oldAt:e.p.at);if(m===q.cru)q.el.classList.toggle('retrait',m);q.cru=m}}
   for(const {i,p,loc} of entries){
     const {el,b,stem}=hot[i]
     if(key==='z'&&(i===0||i===5)){
@@ -331,19 +334,23 @@ export function createGuide({state,focus,reset,walk,jump,next}){
      el.hidden=false;el.classList.remove('mini')
      hot[i].w=b.offsetWidth;hot[i].h=b.offsetHeight
     }
-    const sign=x<W/2?-1:1, up=(i%2===0||y>H*.57)?-1:1
-    let best=null
-    for(let n=0;n<2&&!best;n++){
-     let w=n?32:hot[i].w,h=n?32:hot[i].h
-     const D=mobile?27:key==='z'&&selected===i&&!overview?94:38
-     for(const [dx,dy] of [[sign*D,up*D],[sign*D,-up*D],[-sign*D,up*D],[-sign*D,-up*D],[0,up*D*1.65],[0,-up*D*1.65],[sign*D*1.8,0],[-sign*D*1.8,0],[0,up*D*2.35],[0,-up*D*2.35]]){
-      const X=clamp(x+dx-(dx===0?w/2:dx<0?w:0),edge,W-edge-w)
-      const Y=clamp(y+dy-h/2,edge,bottom-h)
-      const endX=clamp(x,X+8,X+w-8),endY=clamp(y,Y+7,Y+h-7)
-      const d=Math.hypot(endX-x,endY-y)
-      if(d<15||d>Math.max(112,D*2.7)||intersects(X,Y,w,h)||entries.some(e=>e.i!==i&&e.loc&&selected<0&&e.loc[0]>X-4&&e.loc[0]<X+w+4&&e.loc[1]>Y-4&&e.loc[1]<Y+h+4))continue
-      best={X,Y,w,h,d,angle:Math.atan2(endY-y,endX-x),mini:n===1};break
-     }
+    // Une légende garde sa place tant qu'elle reste lisible. Elle n'en change qu'après un court délai, en glissant.
+    const D=mobile?27:key==='z'&&selected===i&&!overview?94:38,garde=hot[i].garde,t=performance.now()
+    const essai=([sx,sy,n],marge)=>{
+     const w=n?32:hot[i].w,h=n?32:hot[i].h,dx=sx*D,dy=sy*D
+     const X=clamp(x+dx-(dx===0?w/2:dx<0?w:0),edge,W-edge-w),Y=clamp(y+dy-h/2,edge,bottom-h)
+     const endX=clamp(x,X+8,X+w-8),endY=clamp(y,Y+7,Y+h-7),d=Math.hypot(endX-x,endY-y)
+     if(d<15-marge||d>Math.max(112,D*2.7)+marge*2||intersects(X+marge,Y+marge,w-2*marge,h-2*marge)||entries.some(e=>e.i!==i&&e.loc&&selected<0&&e.loc[0]>X-4+marge&&e.loc[0]<X+w+4-marge&&e.loc[1]>Y-4+marge&&e.loc[1]<Y+h+4-marge))return null
+     return {X,Y,w,h,d,angle:Math.atan2(endY-y,endX-x),mini:n===1}
+    }
+    let best=garde&&essai(garde.o,9)
+    if(best&&!(best.mini&&t-garde.t>700))garde.vu=t
+    else{
+     const sign=x<W/2?-1:1,up=(i%2===0||y>H*.57)?-1:1,places=[[sign,up],[sign,-up],[-sign,up],[-sign,-up],[0,up*1.65],[0,-up*1.65],[sign*1.8,0],[-sign*1.8,0],[0,up*2.35],[0,-up*2.35]]
+     const reste=best;best=null
+     for(let n=0;n<2&&!best;n++)for(const [a,b] of places){const e=essai([a,b,n],garde?-3:0);if(e){best=e;if(!garde||garde.o.join()!==[a,b,n].join()){if(garde){hot[i].el.classList.add('glisse');clearTimeout(hot[i].fin);hot[i].fin=setTimeout(()=>hot[i]?.el.classList.remove('glisse'),260)}hot[i].garde={o:[a,b,n],t,vu:t}};break}}
+     best??=reste
+     if(best?.mini&&hot[i].garde)hot[i].garde.t=t
     }
     if(!best){el.hidden=true;continue}
     const {X,Y,w,h,d,angle,mini}=best
