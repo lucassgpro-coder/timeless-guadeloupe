@@ -92,7 +92,7 @@ header .btn{min-height:42px;padding:0 17px;font-size:15px}
 .integre,.integre body{height:100%;overflow:hidden;background:#04151d}.integre body>:not(#lecteur){display:none!important}#lecteur video{display:block;width:100vw;height:100dvh;object-fit:contain}#lecteur a{position:fixed;top:12px;left:12px;background:#082632d9;color:#fffaf0;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:20px;border:1px solid #fff3}#lecteur b{color:var(--gold);font-weight:600}
 .partage{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}.partage .btn{min-height:44px;font-size:15px}
 .affiches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 20px;max-width:600px}.affiches button{position:relative;border-radius:12px;overflow:hidden;text-align:left;color:#fffaf0;aspect-ratio:4/3;border:1px solid #ffffff40}.affiches img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}.affiches button:hover img{transform:scale(1.05)}.affiches span{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(transparent,#04151de6);font-size:14px;line-height:1.3}.affiches b{display:block;font-weight:600;font-size:15.5px}.affiches button:after{content:'';position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230a232e'%3E%3Cpath d='M8 5v14l12-7z'/%3E%3C/svg%3E") center/19px no-repeat}
-@media(max-width:530px){.partage{display:grid;grid-template-columns:1fr 1fr}#partager{grid-column:1/-1;order:-1}.affiches{gap:7px}.affiches span{font-size:12.5px;padding:26px 8px 8px}.affiches b{font-size:13.5px}.affiches button:after{width:28px;height:28px;top:7px;right:7px;background-size:16px}}
+@media(max-width:530px){.partage{display:grid;grid-template-columns:1fr 1fr}.affiches{gap:7px}.affiches span{font-size:12.5px;padding:26px 8px 8px}.affiches b{font-size:13.5px}.affiches button:after{width:28px;height:28px;top:7px;right:7px;background-size:16px}}
 /* La vie du lieu, en film */
 #vie{padding-block:clamp(64px,8vw,120px)}
 #vie .intro{display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(30px,6vw,110px);align-items:end;margin-bottom:34px}
@@ -232,7 +232,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 </style>
 </head>
 <body>
-<script>/* Lecteur à intégrer ailleurs : /?film=fort-delgres */{const F={beauport:'Beauport, années 1950',zevallos:'Habitation Zévallos, vers 1875','fort-delgres':'Fort Saint-Charles, mai 1802'},f=new URLSearchParams(location.search).get('film');if(F[f]){document.documentElement.classList.add('integre');document.title=F[f]+' · Timeless Guadeloupe';document.write('<div id="lecteur"><video src="/films/'+f+'-film.mp4" poster="/films/'+f+'-film.jpg" controls autoplay muted playsinline loop aria-label="'+F[f]+', reconstitution 3D"></video><a href="/#vie-'+f.replace('-delgres','')+'" target="_blank" rel="noopener"><b>Timeless Guadeloupe</b> · Histoire et sources</a></div>')}}</script>
+<script>/* Lecteur à intégrer ailleurs : /?film=fort-delgres */{const F={beauport:'Beauport, années 1950',zevallos:'Habitation Zévallos, vers 1875','fort-delgres':'Fort Saint-Charles, mai 1802'},f=new URLSearchParams(location.search).get('film');if(F[f]){document.documentElement.classList.add('integre');document.title=F[f]+' · Timeless Guadeloupe';document.write('<div id="lecteur"><video src="/films/'+f+'-film.mp4" poster="/films/'+f+'-film.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" autoplay muted playsinline loop aria-label="'+F[f]+', reconstitution 3D"></video><a href="/#vie-'+f.replace('-delgres','')+'" target="_blank" rel="noopener"><b>Timeless Guadeloupe</b> · Histoire et sources</a></div>')}}</script>
 <header><div class="wrap">
  <a class="brand" href="/" aria-label="Timeless Guadeloupe, accueil"><img src="/assets/sceau.svg" alt=""><span>Timeless<small>Guadeloupe</small></span></a>
  <nav aria-label="Navigation principale"><a href="/carte">La carte 3D</a><a href="#lieux">Les lieux</a><a href="#visite">La visite</a><a href="#methode">La méthode</a><a href="#projet">Le projet</a><a href="#contact">Contact</a></nav>
@@ -268,8 +268,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
   <button role="tab" id="r-zevallos" aria-controls="recit-zevallos" aria-selected="false" tabindex="-1">Zévallos, vers 1875</button>
   <button role="tab" id="r-fort" aria-controls="recit-fort" aria-selected="false" tabindex="-1">Fort Saint-Charles, mai 1802</button>
  </div>
- <div class="film"><video muted loop playsinline preload="none" poster="/films/beauport-film.jpg" aria-label="Reconstitution animée"></video><button class="pause" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div>
- <div class="partage"><button class="btn line" id="grand">Plein écran</button><button class="btn line" id="partager">Partager ou intégrer ce film</button><a class="btn line" id="telecharger" download>Télécharger</a></div>
+ <div class="film"><video muted loop playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture preload="none" poster="/films/beauport-film.jpg" aria-label="Reconstitution animée"></video><button class="pause" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button></div>
+ <div class="partage"><button class="btn line" id="grand">Plein écran</button><button class="btn line" id="partager">Partager ou intégrer ce film</button></div>
  <div class="recit" id="recit-beauport">
  <div class="scenes" role="group" aria-label="Choisir une scène">
   <button aria-pressed="true" data-film="beauport-film"><strong>Le film</strong>Les trois scènes réunies, en 33 secondes, avec leurs légendes.</button>
@@ -494,9 +494,9 @@ addEventListener('DOMContentLoaded',()=>{
  const [plus,moins]=$$('.zoom button');plus.onclick=()=>carte.carte.zoomIn();moins.onclick=()=>carte.carte.zoomOut()
 })
 // Films : lecture seulement quand la section est visible
-const film=document.querySelector('.film video'),pause=document.querySelector('.pause'),scenes=$$('.scenes button'),recits=$$('.recit'),onglets=$$('.tabs.lieu button');lien=document.querySelector('#telecharger');let voulu=!calm,vu=false,scene=''
+const film=document.querySelector('.film video'),pause=document.querySelector('.pause'),scenes=$$('.scenes button'),recits=$$('.recit'),onglets=$$('.tabs.lieu button');film.oncontextmenu=e=>e.preventDefault();let voulu=!calm,vu=false,scene=''
 const icone=()=>{pause.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="'+(film.paused?'m7 4 13 8-13 8z':'M8 5v14m8-14v14')+'"/></svg>';pause.setAttribute('aria-label',film.paused?'Lire':'Mettre en pause')}
-function montrer(n){scene=n;scenes.forEach(b=>{if(b.dataset.film.split('-')[0]===n.split('-')[0])b.setAttribute('aria-pressed',String(b.dataset.film===n))});film.poster=`/films/${n}.jpg`;film.src=`/films/${n}.mp4`;lien.href=film.src;lien.download='timeless-guadeloupe-'+n+'.mp4';if(voulu&&vu)film.play().catch(()=>{})}
+function montrer(n){scene=n;scenes.forEach(b=>{if(b.dataset.film.split('-')[0]===n.split('-')[0])b.setAttribute('aria-pressed',String(b.dataset.film===n))});film.poster=`/films/${n}.jpg`;film.src=`/films/${n}.mp4`;if(voulu&&vu)film.play().catch(()=>{})}
 scenes.forEach(b=>b.onclick=()=>{voulu=true;vu=true;montrer(b.dataset.film)})
 function epoque(i,focus){onglets.forEach((o,n)=>{o.setAttribute('aria-selected',String(n===i));o.tabIndex=n===i?0:-1});recits.forEach((d,n)=>d.hidden=n!==i);montrer(recits[i].querySelector('[aria-pressed=true]').dataset.film);if(focus)onglets[i].focus()}
 onglets.forEach((o,i)=>{o.onclick=()=>epoque(i);o.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();epoque((i+(e.key==='ArrowRight'?1:-1)+onglets.length)%onglets.length,true)}}})
