@@ -91,7 +91,8 @@ $('#about').onclick=()=>dialog(`<div class="overline">REV · Reach Endless Visio
  ['Coordonnées · Moulin Murat','https://97.lavieduvillage.fr/Moulin.php?NumMoulin=I970002'],
  ['Crédits des logiciels et des polices','credits.txt']].map(source).join('')}</ul><p>Documentation consultée du 18 au 23 décembre 2026.</p>`)
 let index=0,era=0,visiting=false,current=sites[0],engine,seq=0,angle=0,spin=false,both=false,flat=false,options={}
-const url=(period,detail=false)=>current.k==='f'&&!detail?`films/fort-vue-${period}.jpg`:current.k==='z'&&period?`films/zevallos-${detail?2:3}.jpg`:`assets/${current.k}${period}${detail?'-detail':''}.webp`
+const VUES={f:['films/fort-vue-0.jpg','films/fort-vue-1.jpg',null,'films/fort-2.jpg'],z:['films/zevallos-vue-0.jpg','films/zevallos-vue-1.jpg',null,'films/zevallos-2.jpg'],b:[null,'films/beauport-2.jpg',null,'films/beauport-1.jpg']}
+const url=(period,detail=false)=>VUES[current.k]?.[+period+(detail?2:0)]??`assets/${current.k}${period}${detail?'-detail':''}.webp`
 $('#places').onclick=()=>{
  dialog(`<div class="overline">Archipel de la Guadeloupe</div><h2>Les six lieux</h2>`+sites.map((s,i)=>`<button class="entry" data-n="${i}"><img src="assets/${s.k}0-detail.webp" alt=""><span><strong>${s.name}</strong><small>${s.area}</small></span>${icon('right')}</button>`).join(''))
  all('.entry').forEach(el=>el.onclick=()=>{modal.close();center();navigate(+el.dataset.n,0,false)})
@@ -100,7 +101,7 @@ all('.read').forEach(el=>el.onclick=()=>dialog(`<div class="overline">${current.
 function compareImages(){
  dialog(`<div class="overline">Comparer les époques</div><h2>${current.name}</h2>
  <div id="pair"><img src="${url(0)}" alt="Vue contemporaine"><img src="${url(1)}" alt="Hypothèse historique"><span>Aujourd’hui</span><span>${current.period}</span><b></b><input type="range" min="0" max="100" value="50" aria-label="Part visible de l’état actuel"></div>
- <div id="caption"><span>${current.k==='z'?'Aujourd’hui, le relevé. Vers 1875, une image de la reconstitution.':'Faites glisser le curseur pour comparer les deux époques.'}</span><button>${icon('camera')}<span>Voir le détail</span></button></div>`,true)
+ <div id="caption"><span>${current.k==='z'?'Le même point de vue aujourd’hui et vers 1875.':'Faites glisser le curseur pour comparer les deux époques.'}</span><button>${icon('camera')}<span>Voir le détail</span></button></div>`,true)
  $('#pair input').oninput=e=>$('#pair').style.setProperty('--edge',e.target.value+'%')
  let detail=false
  $('#caption button').onclick=()=>{detail=!detail;all('#pair img').forEach((el,i)=>el.src=url(i,detail));$('#caption button span').textContent=detail?'Vue d’ensemble':'Voir le détail'}
