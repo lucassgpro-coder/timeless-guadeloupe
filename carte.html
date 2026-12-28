@@ -155,9 +155,14 @@ function fondIGN(el,o){
  // Au large, l'IGN renvoie des tuiles blanches dès le zoom 12 : elles sont retirées et laissent voir la mer du zoom 11.
  tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{maxNativeZoom:11-fin2}).addTo(carte)
  const toile=document.createElement('canvas').getContext('2d',{willReadFrequently:true});toile.canvas.width=toile.canvas.height=16
- const vides=(couche,vide,part)=>couche.on('tileload',e=>{try{toile.clearRect(0,0,16,16);toile.drawImage(e.tile,0,0,16,16);const d=toile.getImageData(0,0,16,16).data;let n=0;for(let i=0;i<1024;i+=4)if(vide(d[i],d[i+1],d[i+2]))n++;if(n>256*part)e.tile.style.visibility='hidden'}catch{}})
- vides(tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{minZoom:11.25,crossOrigin:true}),(r,v,b)=>r>248&&v>248&&b>248,.3).addTo(carte)
- const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:13,minNativeZoom:14-fin2,crossOrigin:true});vides(passe,(r,v,b)=>r+v+b<9,.6)
+ const lire=(t,n)=>{toile.canvas.width=toile.canvas.height=n;toile.drawImage(t,0,0,n,n);return toile.getImageData(0,0,n,n)}
+ const vides=(couche,vide,large)=>couche.on('tileload',e=>{try{
+  const d=lire(e.tile,16).data;let n=0;for(let i=0;i<1024;i+=4)if(d[i+3]>200&&vide(d[i],d[i+1],d[i+2]))n++
+  if(n>250)e.tile.style.visibility='hidden'
+  else if(n>14){const m=lire(e.tile,256),q=m.data;for(let i=0;i<q.length;i+=4)if(large(q[i],q[i+1],q[i+2]))q[i+3]=0;toile.putImageData(m,0,0);e.tile.src=toile.canvas.toDataURL()}
+ }catch{}})
+ vides(tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{minZoom:11.25,crossOrigin:true}),(r,v,b)=>Math.min(r,v,b)>248,(r,v,b)=>Math.min(r,v,b)>228).addTo(carte)
+ const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:13,minNativeZoom:14-fin2,crossOrigin:true});vides(passe,(r,v,b)=>r+v+b<9,(r,v,b)=>r+v+b<24)
  const volet=carte.getPane('passe'),lisiere=document.createElement('div')
  lisiere.className='lisiere';lisiere.hidden=true
  lisiere.innerHTML='<em>Aujourd’hui</em><em>Années 1950</em><button role="slider" aria-label="Séparation entre la vue satellite et la photo aérienne des années 1950" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></button>'
