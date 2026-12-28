@@ -46,7 +46,8 @@
 #tour[data-point=on] #cineprop,#tour:has(#planbox:not([hidden])) #cineprop,#tour:has(#narrator:not([hidden])) #cineprop,#tour:has(#load:not([hidden])) #cineprop{display:none}
 .spot{transition:opacity .25s}.spot.retrait{opacity:.42}.spot.retrait b{background:none}.spot.retrait:hover,.spot.retrait:focus-within{opacity:1}
 .spot.glisse button,.spot.glisse .stem{transition:transform .2s ease-out,width .2s ease-out}
-@media(max-width:850px){#cineprop{right:12px;bottom:auto;top:112px;width:232px}#propvoir{grid-template-columns:78px 1fr;gap:9px;padding-right:28px}#propvoir img{width:78px;height:58px}#propvoir i{left:25px;top:15px;width:28px;height:28px;background-size:16px}#propvoir b{font-size:13.5px}#propvoir small{font-size:12px}#propnon{width:28px;height:28px}#film{height:46px;margin-top:10px}}
+@media(max-width:850px){#cineprop{display:none}#film{height:46px;margin-top:10px}}
+@media(max-width:620px){#tour #modes #cine{position:absolute;left:calc(var(--buff) - 55px);top:97px;height:36px;min-height:36px;padding:0 13px}#tour[data-site=f] #modes #cine{left:-41px}#tour #modes #cine:not([hidden])~#battle{left:80px!important;height:36px}}
 @media(max-width:850px){#fond{position:absolute}#fondchoix{transform:translateX(-50%);top:10px}#fondchoix button{min-height:38px;padding:0 11px;font-size:13px}.repere span{height:31px;font-size:13px;padding:0 10px 0 6px;gap:5px}.repere svg{width:18px;height:18px}.repere a{gap:6px}.lisiere em{bottom:30px;font-size:12px;padding:7px 10px}}
 </style>
 <script src="/commun.js"></script>
