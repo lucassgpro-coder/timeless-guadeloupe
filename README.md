@@ -14,7 +14,7 @@ En ligne : https://timeless-guadeloupe.lucassg-pro.workers.dev
 
 ## Les films
 
-Chaque lieu a un film de 33 s et trois scènes. Lien à partager ou à intégrer dans une iframe : `/?film=fort-delgres`, `/?film=zevallos`, `/?film=beauport`. Fichiers MP4 : `/films/<lieu>-film.mp4`.
+Chaque lieu a un film de 33 s et trois scènes. Lien à partager ou à intégrer dans une iframe : `/?film=fort-delgres`, `/?film=zevallos`, `/?film=beauport`. Les lecteurs ne proposent pas de téléchargement.
 
 Le Worker Cloudflare `timeless-guadeloupe` lit ces fichiers sur la branche `main`. Une modification est en ligne en 5 minutes environ. La branche `essai` sert aux aperçus.
 
