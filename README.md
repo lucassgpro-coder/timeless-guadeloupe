@@ -6,9 +6,9 @@ En ligne : https://timeless-guadeloupe.lucassg-pro.workers.dev
 
 ## Ce qui est dans ce dépôt
 
-- `index.html` : la page du projet (carte satellite, films de Beauport et du fort, comparateur)
+- `index.html` : la page du projet (carte satellite, films de Beauport, de Zévallos et du fort, comparateur)
 - `carte.html` : la carte 3D, servie à l'adresse `/carte`
-- `scripts/` : les fichiers de la carte V7 modifiés pour Beauport et le fort, plus trois nouveaux : `vie.js` (Beauport, années 1950), `fort.js` (le fort réel et sa garnison), `hauteurs.js` (altitudes et tracé des remparts)
+- `scripts/` : les fichiers de la carte V7 modifiés pour Beauport, Zévallos et le fort, plus cinq nouveaux : `vie.js` (Beauport, années 1950), `zevallos.js` et `zevallos-sol.js` (Zévallos, vers 1875), `fort.js` (le fort réel et sa garnison), `hauteurs.js` (altitudes et tracé des remparts)
 - `medias.json` : la liste des films et des modèles 3D, avec leur empreinte
 - `app.html`, `sw.js`, `manifest.webmanifest` : le prototype d'application
 
@@ -26,13 +26,23 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 - Supposé : hauteurs et façades des bâtiments, forme des wagons, détail des vêtements, place de chacun
 - Corps : MakeHuman / MPFB (CC0). Matières, ciels et arbres : Poly Haven (CC0)
 
+## Zévallos, vers 1875
+
+- Maison et cheminée : relevés REV de Lucas Sousseing, textures d'origine
+- Terrain, hauteur de la cheminée (21,9 m), arbres et maisons d'aujourd'hui : LiDAR HD et orthophotographie de l'IGN
+- Usine de 1844 : Archives départementales de la Guadeloupe, 2022
+- Chemin de fer du 1er mars 1870, bascule, demande de 60 engagés indiens : Maisons Créoles
+- Vêtements et outils des engagés : arrêté du 16 novembre 1855, Revue coloniale, décembre 1856
+- Supposé : halles, voies, locomotive, wagons, charrette, champs, allée de palmiers, peinture de la maison, turbans et couleurs, place de chacun
+
 ## Fort Delgrès, mai 1802
 
 - Relief et remparts : LiDAR HD de l'IGN. État actuel : orthophotographie de l'IGN
+- Caserne, bâtiment au passage voûté, poudrière, pierres du mémorial : dimensions lues dans le LiDAR HD (surface moins terrain), comparées aux photos de Lucas Sousseing, décembre 2025
 - Pierre, tuile et herbe : photos du fort par Lucas Sousseing
 - État du fort en 1802 et sortie du 22 mai : Édouard Boulogne, Guadeloupe 2000 (lescrutateur.com, 2010)
 - Gestes des canonniers : dossier du musée national de la Marine, Révolution et Empire
-- Supposé : uniformes, élévation de la caserne, nombre de canons et de navires, place exacte de la poterne, activités de la cour, place de chacun
+- Supposé : uniformes, aspect des bâtiments en 1802, prolongement de la caserne au nord-est, nombre de canons et de navires, place exacte de la poterne, activités de la cour, place de chacun
 
 Fonds de carte © IGN. © Contributeurs OpenStreetMap.
 
