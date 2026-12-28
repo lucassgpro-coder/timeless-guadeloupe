@@ -1,27 +1,57 @@
 // Fort Delgrès réel : relief LiDAR HD de l'IGN, remparts et bâtiments, garnison de mai 1802 (Blender).
 import * as T from './three.mjs'
-import {GLTFLoader} from './three.mjs'
+import {GLTFLoader,MeshoptDecoder} from './three.mjs'
 import {workshop} from './landscape.js'
-import {sol,relief,arbres,etat} from './hauteurs.js'
+import {sol,relief,arbres,etat,champSol} from './hauteurs.js'
 export const POING=15.34,VISAGE=4.32
 const PI=Math.PI,cache={}
 export const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
-export const lire=d=>new Promise((ok,non)=>new GLTFLoader().parse(d.slice(0),'',ok,non))
+export const lire=d=>new Promise((ok,non)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(d.slice(0),'',ok,non))
 export function image(u,srgb=true){const t=new T.Texture(),i=new Image();if(srgb)t.colorSpace='srgb';t.wrapS=t.wrapT=1000;t.anisotropy=8;i.onload=()=>{t.image=i;t.needsUpdate=true};i.src=u;return t}
-// Herbe de près sur le sol peint, brume bleutée au loin.
+// De près, l'image aérienne ne donne plus que la teinte générale : herbe, terre et pierre viennent de textures photographiées. Brume bleutée au loin.
 const BRUME=`#ifdef USE_FOG
       gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
      #endif`
 export const brume=(m,cle,plat)=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',BRUME);if(plat)s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);')};m.customProgramCacheKey=()=>cle}
-export function matieresSol(m,herbe){
-   if(/^Sol_/.test(m.name)){m.onBeforeCompile=s=>{s.uniforms.brin={value:herbe}
-     s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
-     s.fragmentShader='varying vec3 vMonde;uniform sampler2D brin;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-      {float d=distance(cameraPosition,vMonde);vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb;
-      vec3 k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);k=mix(k,vec3(1.),smoothstep(30.,170.,d));diffuseColor.rgb*=mix(vec3(1.),clamp(k,.35,2.1),.72);}`)}
-    m.customProgramCacheKey=()=>'sol-fort'}
+let terre,moellon
+export function matieresSol(m,herbe,flou=1.5){
+   if(/^Sol_/.test(m.name)){terre??=image('/modeles/terre.jpg');moellon??=image('/modeles/moellon.jpg')
+    m.onBeforeCompile=s=>{Object.assign(s.uniforms,{brin:{value:herbe},terre:{value:terre},moellon:{value:moellon},flou:{value:flou}})
+     s.vertexShader='varying vec3 vMonde,vPente;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;vPente=mat3(modelMatrix)*normal;')
+     s.fragmentShader='varying vec3 vMonde,vPente;uniform sampler2D brin,terre,moellon;uniform float flou;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+      {float d=distance(cameraPosition,vMonde);vec3 c=mix(textureLod(map,vMapUv,flou).rgb,texture2D(map,vMapUv).rgb,smoothstep(25.,110.,d));
+      float vert=smoothstep(1.0,1.16,c.g/max(c.r,.004));
+      vec3 a=texture2D(brin,vMonde.xz*.42).rgb,b=texture2D(brin,vMonde.xz*.13+.3).rgb,k=a*b*18.;k=mix(vec3(dot(k,vec3(.33))),k,.22);
+      float t=dot(texture2D(terre,vMonde.xz*.37).rgb,vec3(.333))*dot(texture2D(terre,vMonde.xz*.083+.37).rgb,vec3(.333))/0.0072;
+      k=mix(vec3(t),k,vert);k=mix(k,vec3(1.),smoothstep(30.,170.,d));c*=mix(vec3(1.),clamp(k,.35,2.1),.74);
+      vec3 n=normalize(vPente);float r=smoothstep(.70,.50,n.y)*(1.-vert);
+      if(r>0.){vec2 q=n.xz*n.xz;q/=q.x+q.y+1e-4;c=mix(c,(texture2D(moellon,vMonde.zy/6.).rgb*q.x+texture2D(moellon,vMonde.xy/6.).rgb*q.y)*.95,r);}
+      diffuseColor.rgb*=c;}`)}
+    m.customProgramCacheKey=()=>'sol-fort2'}
    // au loin, une brume bleutée plutôt que blanche
    if(/^Loin_/.test(m.name))brume(m,'loin-fort')
+}
+// Herbe rase en volume autour du visiteur : les touffes suivent la caméra, posées sur le relief là où le sol est vert.
+export function gazon(racine,maille,champ,leger){
+ const {H,X0,Z0,PAS,NX,NZ}=champ,n=leger?4600:14000,C=leger?14:18,r=(s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296))(91)
+ const carte=new T.Texture;Object.assign(carte,{isDataTexture:true,image:{data:H,width:NX,height:NZ},format:1028,type:1015,minFilter:1003,magFilter:1003,generateMipmaps:false,flipY:false,unpackAlignment:1,needsUpdate:true})
+ // passage du sol à sa texture, déduit de trois sommets éloignés
+ const P=maille.geometry.attributes.position,U=maille.geometry.attributes.uv,q=new T.Vector3,S=[]
+ for(const [a,b] of [[-1,-1],[1,-1],[-1,1]]){let m=-1e9,k=0;for(let i=0;i<P.count;i++){const v=a*P.getX(i)+b*P.getZ(i);if(v>m){m=v;k=i}}q.fromBufferAttribute(P,k).applyMatrix4(maille.matrixWorld);S.push([q.x,q.z,U.getX(k),U.getY(k)])}
+ const [A,B,D]=S,x1=B[0]-A[0],z1=B[1]-A[1],x2=D[0]-A[0],z2=D[1]-A[1],d=x1*z2-x2*z1,co=k=>{const u=B[k]-A[k],v=D[k]-A[k],a=(u*z2-v*z1)/d,b=(x1*v-x2*u)/d;return new T.Vector3(a,b,A[k]-a*A[0]-b*A[1])}
+ const p=[],c=[];for(let i=0;i<n;i++){const cx=r()*C,cz=r()*C,h=.06+.12*r()*r();for(let b=0;b<5;b++){const a=r()*6.28,l=.005+.005*r(),e=.02+.07*r(),t=h*(.6+.6*r()),g=r()*6.28,ox=e*Math.cos(g),oz=e*Math.sin(g),ca=Math.cos(a),sa=Math.sin(a),f=t*(.25+.5*r())
+  for(const [u,y,w] of [[-l,0,0],[l,0,0],[0,t,f]]){p.push(ox+u*ca-w*sa,y,oz+u*sa+w*ca);c.push(cx,cz,y>0?1:0)}}}
+ const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(p.length).map((_,i)=>i%3===1?1:0),3));g.setAttribute('touffe',new T.BufferAttribute(new Float32Array(c),3))
+ const m=new T.MeshStandardMaterial({roughness:1,side:2});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{alt:{value:carte},peau:{value:maille.material.map},cu:{value:co(2)},cv:{value:co(3)}})
+  s.vertexShader=`attribute vec3 touffe;uniform sampler2D alt,peau;uniform vec3 cu,cv;varying vec3 vBrin;
+   float lu(ivec2 i){return texelFetch(alt,clamp(i,ivec2(0),ivec2(${NX-1},${NZ-1})),0).r;}
+`+s.vertexShader.replace('#include <begin_vertex>',`
+   vec2 o=mod(touffe.xy-cameraPosition.xz,${C}.)+cameraPosition.xz-${C/2}.,w=(o-vec2(${X0}.,${Z0}.))/${PAS},f=fract(w);ivec2 i=ivec2(floor(w));
+   vec4 e=vec4(lu(i),lu(i+ivec2(1,0)),lu(i+ivec2(0,1)),lu(i+ivec2(1,1)));float y=mix(mix(e.x,e.y,f.x),mix(e.z,e.w,f.x),f.y),ecart=max(max(e.x,e.y),max(e.z,e.w))-min(min(e.x,e.y),min(e.z,e.w));
+   vec3 t=textureLod(peau,vec2(dot(cu,vec3(o,1.)),dot(cv,vec3(o,1.))),1.).rgb;float k=smoothstep(1.04,1.2,t.g/max(t.r,.004))*(1.-smoothstep(${C*.34},${C*.49},distance(vec3(o.x,y,o.y),cameraPosition)))*step(ecart,.7);
+   vBrin=t*mix(vec3(.55,.6,.5),vec3(1.62,1.5,1.2),touffe.z);vec3 transformed=k<.04?vec3(o.x,y-50.,o.y):vec3(o.x+position.x*k,y-.012+position.y*k,o.y+position.z*k);`)
+  s.fragmentShader='varying vec3 vBrin;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb=vBrin;').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);')}
+ m.customProgramCacheKey=()=>'gazon'+NX+C;const o=new T.Mesh(g,m);o.name='Gazon';o.frustumCulled=false;o.receiveShadow=true;racine.add(o);return o
 }
 // Arbres en panneaux croisés : [x, y, z, hauteur]
 export function panneaux(liste,place){
@@ -48,14 +78,14 @@ export function fort(scene,modele,passe){
  const lecteurs=[],marcheurs=[],leger=innerWidth<760;let pret=false
  ;(async()=>{
   const g=(await lire(await charger('/modeles/fort-'+(passe?'1802':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg')
-  let canon;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&(o.name==='Relief_fort'||o.parent.name==='Relief_fort')&&/^Sol_/.test(o.material.name))relief(o)})
+  let canon,nappe;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&(o.name==='Relief_fort'||o.parent.name==='Relief_fort')&&/^Sol_/.test(o.material.name)){relief(o);nappe=o}})
   let fregate;for(const o of [...g.children]){if(o.name==='Fregate'){fregate=o;g.remove(o)}else if(/^wdg|_ball_/.test(o.name))g.remove(o);else if(o.name==='Canon'){canon=o;g.remove(o)}}
   g.traverse(o=>{if(!o.isMesh)return
    const m=o.material;o.receiveShadow=true;o.castShadow=!/Relief/.test(o.name)&&!/Relief/.test(o.parent.name)
    if(m.map)m.map.anisotropy=8
    matieresSol(m,herbe)
   })
-  racine.add(g)
+  racine.add(g);if(nappe)gazon(racine,nappe,champSol(),leger)
   const place=(o,l)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i)})}
   // les frégates remplacent les navires schématiques
   if(fregate){fregate.position.set(0,0,0);fregate.traverse(o=>{o.castShadow=false});for(let i=0;i<3;i++){const n=scene.getObjectByName('Navire_'+i);if(n){n.clear();n.add(fregate.clone())}}}
