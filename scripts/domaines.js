@@ -1,0 +1,70 @@
+// Petit-Canal vers 1845, Murat en 1839, Roussel-Trianon vers 1865 : relief LiDAR HD de l'IGN, bâtiments, champs et population (Blender).
+import * as T from './three.mjs'
+import {charger,lire,image,matieresSol,panneaux,brume,gazon} from './fort.js'
+import {foule} from './foule.js'
+import {fumees} from './fumee.js'
+import {LIEUX} from './domaines-lieux.js'
+const PI=Math.PI,PAS=1.6,N=301,H={},alea=s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
+const FICHIER={p:'pc',m:'mu',t:'rt'},NEUTRE={p:0,m:.9,t:0}
+// Altitudes lues dans la maille régulière du relief : x croissant, z décroissant dans Blender
+function relever(cle,o){
+ const [cx,cz]=LIEUX[cle].c,X0=cx-240,Z0=cz-240,h=new Float32Array(N*N).fill(-1e3),p=o.geometry.attributes.position
+ for(let i=0;i<p.count;i++){const a=Math.round((p.getX(i)-X0)/PAS),b=Math.round((p.getZ(i)-Z0)/PAS);if(a>=0&&b>=0&&a<N&&b<N)h[b*N+a]=p.getY(i)}
+ return {H:h,X0,Z0,PAS,NX:N,NZ:N}
+}
+let courant={}
+export function solD(k,x,z,passe){
+ const e=passe??courant[k]??1,c=H[k+e]??H[k+(1-e)];if(!c)return NEUTRE[k]
+ const u=(x-c.X0)/PAS,w=(z-c.Z0)/PAS,i=Math.max(0,Math.min(N-2,Math.floor(u))),j=Math.max(0,Math.min(N-2,Math.floor(w))),a=u-i,b=w-j,h=c.H,q=j*N+i
+ return (h[q]*(1-a)+h[q+1]*a)*(1-b)+(h[q+N]*(1-a)+h[q+N+1]*a)*b
+}
+// Marche libre sur le domaine, sans traverser les murs ; les portes sont ouvertes.
+export function libreD(k,x,z){
+ const L=LIEUX[k],[cx,cz]=L.c;if(Math.abs(x-cx)>150||Math.abs(z-cz)>150)return false
+ for(const [a,b,r] of L.ronds)if(Math.hypot(x-a,z-b)<r)return false
+ for(const [a,b,c,d] of L.murs){const l=(c-a)**2+(d-b)**2,t=l?Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l)):0;if(Math.hypot(x-a-t*(c-a),z-b-t*(d-b))<.62)return false}
+ return Math.hypot(solD(k,x+.7,z)-solD(k,x-.7,z),solD(k,x,z+.7)-solD(k,x,z-.7))<1.3
+}
+export function domaine(scene,modele,passe,cle){
+ const L=LIEUX[cle],s=FICHIER[cle],e=+passe,leger=innerWidth<760,sol=(x,z)=>solD(cle,x,z,e)
+ const monde=scene.getObjectByName('Terrain_REV')?.parent,racine=new T.Object3D,gens=new T.Object3D;racine.name='Domaine_reel';gens.name='Figures_'+s;(monde||scene).add(racine);racine.add(gens)
+ if(monde)for(const o of monde.children)if(o!==racine&&o.renderOrder!==-3000)o.visible=false
+ for(const o of modele.children)if(cle==='t'||/coupe/.test(o.name)&&/Sol|Assise/.test(o.name)||/(^|_)(Terre|Assise)/.test(o.name))o.visible=false
+ let troupe=null,brume_=null,bras=null,dernier=-9;const fini=o=>{o.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true;q.material.side=2;if(q.material.map)q.material.map.anisotropy=8}});return o}
+ const place=(o,l,ombre=true,dans=racine)=>{if(l.length){o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,k],n)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(k??1);r.updateMatrix();i.setMatrixAt(n,r.matrix)});i.castShadow=ombre;i.receiveShadow=true;i.frustumCulled=false;dans.add(i)})}}
+ ;(async()=>{
+  const g=(await lire(await charger('/modeles/'+s+'-'+(passe?'passe':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg');let nappe,cases=[]
+  g.updateMatrixWorld(true)
+  for(const o of [...g.children]){if(/^Relief_/.test(o.name)&&!/lointain/.test(o.name)){nappe=o;H[cle+e]=relever(cle,o)}if(/^Case_/.test(o.name)){cases.push(o);g.remove(o)}}
+  g.traverse(o=>{if(!o.isMesh)return;const so=/^Relief/.test(o.name);o.receiveShadow=true;o.castShadow=!so;if(o.material.map)o.material.map.anisotropy=8;if(!so)o.material.side=2;if(/^Eau_mare/.test(o.material.name)){o.material.roughness=.12;o.material.metalness=.25;o.castShadow=false}if(/^Tuiles/.test(o.material.name))o.material.color.set(0xd6cabd);if(/^(Calcaire|Pierre_taille|Badigeon|Dalles)/.test(o.material.name))o.material.color.set(0xe2eaf5);matieresSol(o.material,herbe,passe||cle==='p'?1.5:3)})
+  racine.add(g);gazon(racine,nappe,H[cle+e],leger);panneaux(L.arbres[passe?0:1].filter((_,i)=>!leger||i%2),place)
+  if(!passe)return
+  for(const o of cases){fini(o);place(o,L.cases)}
+  if(cle==='t'){          // coiffe et ailes au repos, d'après la carte V7 : la tour sert encore de repère, la vapeur l'a remplacée
+   const m=(await lire(await charger('/assets/m1.glb'))).scene,q=new T.Object3D;for(const o of [...m.children].concat([...(m.getObjectByName('Rotor_Murat')?.children||[])]))if(/Charpente|Bardeaux|Arbre|Vergues/.test(o.name))q.attach(o)
+   q.position.set(13.3,.98,-1.7);racine.add(fini(q))}
+  // canne sur pied
+  const r=alea(1839),libre=(x,z)=>L.gens.P.some(p=>Math.hypot(p[1]-x,p[3]-z)<5.5)||L.gens.V.some(v=>v[1].some(p=>Math.hypot(p[0]-x,p[2]-z)<4)),rang=[],bout=[]
+  for(const [x0,z0,x1,z1] of L.champs){for(let z=z0+1;z<z1;z+=leger?5.2:3.4)for(let x=x0+3;x<x1;x+=6)if(!libre(x,z))rang.push([x+(r()-.5),sol(x,z)-.05,z,(r()-.5)*.06+(r()<.5?PI:0),.94+r()*.12]);for(const x of [x0,x1])for(let z=z0+3;z<z1;z+=6)if(!libre(x,z))bout.push([x,sol(x,z)-.05,z,PI/2,1])}
+  {const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array([-3,0,0,3,0,0,3,3.28,0,-3,3.28,0]),3));b.setAttribute('normal',new T.BufferAttribute(new Float32Array([0,.8,.6,0,.8,.6,0,.8,.6,0,.8,.6]),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array([0,0,1,0,1,1,0,1]),2));b.setIndex([0,1,2,0,2,3])
+   const m=new T.MeshStandardMaterial({map:image('/modeles/canne.webp'),alphaTest:.4,side:2,roughness:1,color:0xf4f2dc});brume(m,'canne-brume',true);place(new T.Mesh(b,m),rang.concat(bout),false)}
+  {const p=[],u=[],q=[],c=[],G=6;for(const [x0,z0,x1,z1] of L.champs)for(let x=x0;x<x1;x+=G)for(let z=z0;z<z1;z+=G){const X1=Math.min(x1,x+G),Z1=Math.min(z1,z+G);if(libre((x+X1)/2,(z+Z1)/2))continue
+    const k=p.length/3;for(const [a,b] of [[x,z],[X1,z],[X1,Z1],[x,Z1]]){p.push(a,sol(a,b)+2.5+Math.sin(a*1.7+b*2.3)*.18,b);u.push(a*.21,b*.21);const t=.82+.3*Math.abs(Math.sin(a*.7+b*1.1));c.push(t,t,t*.9)}q.push(k,k+2,k+1,k,k+3,k+2)}
+   if(q.length){const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(u),2));b.setAttribute('color',new T.BufferAttribute(new Float32Array(c),3));b.setIndex(q);b.computeVertexNormals()
+   const m=new T.MeshStandardMaterial({map:herbe,vertexColors:true,color:0x9db15c,roughness:1,side:2});brume(m,'nappe-brume');const o=new T.Mesh(b,m);o.receiveShadow=true;racine.add(o)}}
+  if(L.z.bras){bras=new T.Object3D;const [x,z,y]=L.z.bras,m=new T.MeshStandardMaterial({color:0x5a4634,roughness:.9});bras.position.set(x,y,-z);for(let k=0;k<4;k++){const c=new T.Mesh(new T.BoxGeometry(.16,6.1,.16),m),a=k*PI/2;c.position.set(2.95*Math.cos(a),-.72,-2.95*Math.sin(a));c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(5.9*Math.cos(a),-1.45,-5.9*Math.sin(a)).normalize());c.castShadow=true;bras.add(c)}racine.add(bras)}
+  // population : mêmes places et mêmes gestes que dans les films
+  const F=await foule('/modeles/travail-foule.bin',gens,{leger,pres:leger?14:30}),l=[],G=L.gens
+  G.P.forEach(([n,x,y,z,a,p,c,v],i)=>{if(leger&&i%3===2)return;l.push({n:G.N[n],x,y,z,a,p,c,v,e:.95+r()*.1})})
+  for(const [n,P,s0,vit,cote,p,c] of G.V){const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][2]-P[i-1][2]));const D=S[S.length-1]
+   l.push({n:G.N[n],x:0,y:0,z:0,a:0,p,c,v:1,e:.95+r()*.1,bouge(g,t){const d=((s0+t*vit)%D+D)%D;let i=1;while(i<S.length-1&&S[i]<d)i++;const k=(d-S[i-1])/(S[i]-S[i-1]||1),A=P[i-1],B=P[i],E=P[Math.min(P.length-1,i+1)],Z=P[Math.max(0,i-2)],ux=E[0]-Z[0],uz=E[2]-Z[2],m=Math.hypot(ux,uz)||1;g.x=A[0]+(B[0]-A[0])*k+uz/m*cote;g.z=A[2]+(B[2]-A[2])*k-ux/m*cote;g.y=A[1]+(B[1]-A[1])*k;g.a=Math.atan2(ux,uz)}})}
+  F.ajouter(l);troupe=F
+  if(L.z.fumee)brume_=fumees(racine,leger?70:150)
+ })().catch(q=>console.warn('Domaine',q))
+ return {figures:gens,update(t,cam){
+  courant[cle]=e
+  if(bras)bras.rotation.y=2*PI*t/24
+  if(troupe&&cam)troupe.image(t,cam)
+  if(brume_&&cam){if(t<dernier)dernier=t-9;if(t-dernier>.30){dernier=t;const [x,z,y]=L.z.fumee;brume_.volute(t,x+(Math.random()-.5)*.4,y,-z,3.3,.32)}brume_.image(t,cam)}
+ }}
+}
