@@ -1,5 +1,5 @@
 {
- "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/b478e0d0-2bac-4ce4-a6ac-7392c912cf73.zip",
+ "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/850abb7d-e1ff-42d1-a7dd-2545c81672b5.zip",
  "scripts": {
   "people.js": "scripts/people.js",
   "stops.js": "scripts/stops.js",
@@ -13,7 +13,9 @@
   "siege.js": "scripts/siege.js",
   "plans.js": "scripts/plans.js",
   "atlas.js": "scripts/atlas.js",
-  "guide.js": "scripts/guide.js"
+  "guide.js": "scripts/guide.js",
+  "zevallos.js": "scripts/zevallos.js",
+  "zevallos-sol.js": "scripts/zevallos-sol.js"
  },
  "medias": {
   "modeles/arbres.webp": {
@@ -26,95 +28,200 @@
    "taille": 4866772,
    "sha1": "58649a007a60ed9b57076884630699d579c76418"
   },
+  "modeles/canne.webp": {
+   "de": 5067348,
+   "taille": 226882,
+   "sha1": "45895374d506086683055569407fd86a3d30f070"
+  },
   "modeles/fort-1802.glb": {
-   "de": 5067351,
-   "taille": 7084352,
-   "sha1": "a8993535f80b4e56a1fc3054034ded7a875bda24"
+   "de": 5294281,
+   "taille": 3883904,
+   "sha1": "35abf825263d29ba6d74f40c06ae8739fa32df8c"
   },
   "modeles/fort-actuel.glb": {
-   "de": 12151756,
-   "taille": 6131716,
-   "sha1": "240a196f0d896c9d0e8407fb84b8963dbdd8828d"
+   "de": 9178238,
+   "taille": 4964320,
+   "sha1": "aa2d77f3cf29c21e6b62c7c1780e6add6db38408"
   },
   "modeles/fort-vie.glb": {
-   "de": 18283522,
+   "de": 14142608,
    "taille": 5582664,
    "sha1": "a8bd65c6f570275a14d2c647b6863db126d635f8"
   },
   "modeles/herbe.jpg": {
-   "de": 23866233,
+   "de": 19725319,
    "taille": 87483,
    "sha1": "4ef131104d9f37bd744be5e5a0cf9d4a1b2f402e"
   },
+  "modeles/moellon.jpg": {
+   "de": 19812851,
+   "taille": 133547,
+   "sha1": "9bc8c555cceeef929b55f24c11694d6ceffa9cbd"
+  },
+  "modeles/terre.jpg": {
+   "de": 19946445,
+   "taille": 83178,
+   "sha1": "5d4daba1e6e5ee7976f463138957aa91d851d9f5"
+  },
+  "modeles/zevallos-1875.glb": {
+   "de": 20029678,
+   "taille": 8698652,
+   "sha1": "54cb2095e62e2977e98861c6e69661f24c7ba478"
+  },
+  "modeles/zevallos-actuel.glb": {
+   "de": 28728387,
+   "taille": 8421468,
+   "sha1": "538ea17dd291d2c1ec56ca6b2b23a007d7b27c47"
+  },
+  "modeles/zevallos-vie.glb": {
+   "de": 37149909,
+   "taille": 7742008,
+   "sha1": "149f572d4700bbec7f47aa8679cbc97c46782c9b"
+  },
   "films/beauport-1.jpg": {
-   "de": 23953766,
+   "de": 44891967,
    "taille": 257988,
    "sha1": "5c7a2fe9985993043a1bd1ae8341e41313e2c65f"
   },
   "films/beauport-1.mp4": {
-   "de": 24211804,
+   "de": 45150005,
    "taille": 2033257,
    "sha1": "804be16584f6c8ca0cef44a491ea389dfca48bd4"
   },
+  "films/beauport-1950.webp": {
+   "de": 47183316,
+   "taille": 628812,
+   "sha1": "007b93eb3f58b6a5501b6dbb51bffbb27b8e1ddb"
+  },
   "films/beauport-2.jpg": {
-   "de": 26245111,
+   "de": 47812178,
    "taille": 247180,
    "sha1": "a10debea87f7df43b035e23141c4b50d492e63e8"
   },
   "films/beauport-2.mp4": {
-   "de": 26492341,
+   "de": 48059408,
    "taille": 1748917,
    "sha1": "179d6e9d1361c977ca1aeb77608ea1214bf361ed"
   },
   "films/beauport-3.jpg": {
-   "de": 28241308,
+   "de": 49808375,
    "taille": 206796,
    "sha1": "2b7e4ed7ccfd4f7e39cfb6f63cab411ac558a8e0"
   },
   "films/beauport-3.mp4": {
-   "de": 28448154,
+   "de": 50015221,
    "taille": 2389436,
    "sha1": "dd047f294bdb852804f99d9650e9c75a92790a80"
   },
   "films/fort-1.jpg": {
-   "de": 30837636,
+   "de": 52404703,
    "taille": 142945,
    "sha1": "04ebb3112e0eadda2386f8e3479f1089b33e5e66"
   },
   "films/fort-1.mp4": {
-   "de": 30980627,
+   "de": 52547694,
    "taille": 509451,
    "sha1": "08dfda68cb6cce531d8c8b53abc0cda0159988ec"
   },
   "films/fort-2.jpg": {
-   "de": 31490124,
+   "de": 53057191,
    "taille": 171621,
    "sha1": "2a8e878abe371ce22c8ec181e434d937984f4d0e"
   },
   "films/fort-2.mp4": {
-   "de": 31661791,
+   "de": 53228858,
    "taille": 935136,
    "sha1": "3bea23af65b81f97f28e05ba28deac329a14a207"
   },
   "films/fort-3.jpg": {
-   "de": 32596973,
+   "de": 54164040,
    "taille": 118220,
    "sha1": "ca446c9041f2c7c9eee5815658848fce2b1ad984"
   },
   "films/fort-3.mp4": {
-   "de": 32715239,
+   "de": 54282306,
    "taille": 1686768,
    "sha1": "33ba2eb37b4be94989090ca48562692abbad12d8"
   },
+  "films/fort-delgres-1950.webp": {
+   "de": 55969132,
+   "taille": 608168,
+   "sha1": "f421de6e1a685dd48eeb9b32155a727045b6c3de"
+  },
   "films/fort-vue-0.jpg": {
-   "de": 34402057,
-   "taille": 294671,
-   "sha1": "8d024ed4b56124a4c06dec1038a5e57bd49147b8"
+   "de": 56577350,
+   "taille": 213890,
+   "sha1": "d075fc0e07785655e54bdc4b8c153d4f0d334672"
   },
   "films/fort-vue-1.jpg": {
-   "de": 34696778,
-   "taille": 186211,
-   "sha1": "3f7c1348759043a527dcdd0249dea53919c92d58"
+   "de": 56791290,
+   "taille": 141538,
+   "sha1": "dbe1cafac4f0757b9bf83ab10d87b848e98e892d"
+  },
+  "films/fort-vue-2.jpg": {
+   "de": 56932878,
+   "taille": 201264,
+   "sha1": "4d68968a32bb405dbad47ed6d1648dcf221b11ac"
+  },
+  "films/murat-1950.webp": {
+   "de": 57134193,
+   "taille": 721378,
+   "sha1": "21e2eeae7177b7eab32b7315be971f8218d04e0f"
+  },
+  "films/petit-canal-1950.webp": {
+   "de": 57855628,
+   "taille": 878040,
+   "sha1": "12305e6ffe160667ce7b0b1722c28d190a327d74"
+  },
+  "films/trianon-1950.webp": {
+   "de": 58733721,
+   "taille": 667928,
+   "sha1": "b4d8c7d65a54fff597c53496af31fa9b0554d4ae"
+  },
+  "films/zevallos-1.jpg": {
+   "de": 59401699,
+   "taille": 228576,
+   "sha1": "a2376ab83ce701f498e9f621fc7d5aea377d8394"
+  },
+  "films/zevallos-1.mp4": {
+   "de": 59630325,
+   "taille": 2111912,
+   "sha1": "19d3dc236285891d15a8c84b5f45314f3c842e01"
+  },
+  "films/zevallos-1950.webp": {
+   "de": 61742291,
+   "taille": 959462,
+   "sha1": "94e68269d04a5953cda5f7ee783241e52515e9f8"
+  },
+  "films/zevallos-2.jpg": {
+   "de": 62701803,
+   "taille": 149333,
+   "sha1": "9e6d690430d2b0374902cb17ade89550da0b79e2"
+  },
+  "films/zevallos-2.mp4": {
+   "de": 62851186,
+   "taille": 805406,
+   "sha1": "5bfcc4892221b3cdf3ad2db00b3a1d49139e14d3"
+  },
+  "films/zevallos-3.jpg": {
+   "de": 63656642,
+   "taille": 231189,
+   "sha1": "731bc0de5d1609de7e0791f9c8e93bf3a087d7c0"
+  },
+  "films/zevallos-3.mp4": {
+   "de": 63887881,
+   "taille": 1467045,
+   "sha1": "aff6bae1f07761a50da5efb185761d5d4178f88c"
+  },
+  "films/zevallos-vue-0.jpg": {
+   "de": 65354980,
+   "taille": 302795,
+   "sha1": "412b48d642d0ae70e5ed6596b996cdc073768c36"
+  },
+  "films/zevallos-vue-1.jpg": {
+   "de": 65657829,
+   "taille": 301669,
+   "sha1": "939a4978ba2573d5bfbcd57def819db8799bdaef"
   }
  }
 }
