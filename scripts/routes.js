@@ -51,7 +51,11 @@ export const areas={
  b:[[-43,42,5,7.3],[19,21,-34,32]],
  f:[[-76,78,-6,9],[-42,26,-13,19],[19,26,10,40],[39,43,-35,31],[-50,-43,-32,29]]
 }
+// Emprises bâties : on ne traverse pas les murs.
+const bati=[[[-35.3,57.4],[-21.7,54.3],[18.6,11.2],[9.7,2.9],[-28.0,43.2],[-38.0,45.5]],[[22.0,41.5],[31.3,47.4],[36.6,39.2],[27.3,33.2]],[[33.3,48.7],[46.0,56.9],[51.3,48.6],[38.6,40.5]],[[50.6,-36.5],[69.0,-34.8],[70.6,-51.3],[52.2,-53.1]]]
+const dansBati=(x,z)=>bati.some(q=>{let r=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const [a,b]=q[i],[c,d]=q[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)r=!r}return r})
 export function walkable(k,stop,x,z){
+ if(k==='f'&&dansBati(x,z))return false
  if(k==='f'&&stop===5){
   const r=Math.hypot(x+54,z-25.2)
   return (r>=1.94&&r<3.65)||(Math.abs(x+54)<1.42&&z>19.6&&z<=23.2)

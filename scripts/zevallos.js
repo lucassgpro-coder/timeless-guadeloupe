@@ -1,8 +1,8 @@
 // Zévallos : relief LiDAR HD de l'IGN, usine et travail vers 1875, voisinage d'aujourd'hui (Blender). Maison et cheminée : relevés REV.
 import * as T from './three.mjs'
-import {charger,lire,image,matieresSol,panneaux,brume} from './fort.js'
+import {charger,lire,image,matieresSol,panneaux,brume,gazon} from './fort.js'
 import {fagot} from './vie.js'
-import {solz,releverSol,champ,versChamp,parcelles,arbresz} from './zevallos-sol.js'
+import {solz,releverSol,champ,versChamp,parcelles,arbresz,champSol} from './zevallos-sol.js'
 // Le LiDAR HD de l'IGN mesure la cheminée à 21,9 m au-dessus du sol. Le relevé avait été mis à l'échelle sur 17 m.
 export const PIED=-3.68,HAUTEUR=21.9
 const PI=Math.PI,alea=s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296),vers=(x,z,a,b)=>Math.atan2(a-x,b-z)
@@ -15,10 +15,10 @@ export function zevallos(scene,modele,passe){
  const lecteurs=[],marcheurs=[],leger=innerWidth<760,train=new T.Object3D();racine.add(train);let pret=false
  ;(async()=>{
   const g=(await lire(await charger('/modeles/zevallos-'+(passe?'1875':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg'),gab={}
-  g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&o.name==='Relief_zev')releverSol(o)})
+  let nappe;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&o.name==='Relief_zev'){releverSol(o);nappe=o}})
   for(const o of [...g.children])if(/^(Wagon|Palmier|Cabrouet)/.test(o.name)){gab[o.name]=o;g.remove(o)}
-  g.traverse(o=>{if(!o.isMesh)return;const sol=/^Relief/.test(o.name);o.receiveShadow=true;o.castShadow=!sol;if(o.material.map)o.material.map.anisotropy=8;if(!sol){o.material.side=2;if(/^Tuiles/.test(o.material.name))o.material.color.set(0xa08a82)}matieresSol(o.material,herbe)})
-  racine.add(g)
+  g.traverse(o=>{if(!o.isMesh)return;const sol=/^Relief/.test(o.name);o.receiveShadow=true;o.castShadow=!sol;if(o.material.map)o.material.map.anisotropy=8;if(!sol){o.material.side=2;if(/^Tuiles/.test(o.material.name))o.material.color.set(0xa08a82)}matieresSol(o.material,herbe,passe?1.5:3)})
+  racine.add(g);if(nappe)gazon(racine,nappe,champSol(),leger)
   const place=(o,l,ombre=true,dans=racine)=>{if(l.length)o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e??1);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=ombre;i.receiveShadow=true;i.frustumCulled=false;dans.add(i)})}
   panneaux(arbresz[passe?'passe':'actuel'].filter((_,i)=>!leger||i%2),place)
   if(!passe){pret=true;return}

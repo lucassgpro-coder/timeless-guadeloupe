@@ -16,6 +16,7 @@ export function releverSol(maille){
  }
  H=t
 }
+export const champSol=()=>({H,X0,Z0,PAS,NX,NZ})
 const v=(i,j)=>H[Math.max(0,Math.min(NZ-1,j))*NX+Math.max(0,Math.min(NX-1,i))]
 export function solz(x,z){
  if(!H){let m=1e9,y=0;for(const [a,b,c] of reperes){const d=Math.hypot(a-x,b-z);if(d<m){m=d;y=c}}return y}
