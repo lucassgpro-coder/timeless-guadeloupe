@@ -48,7 +48,7 @@ export function gazon(racine,maille,champ,leger){
 `+s.vertexShader.replace('#include <begin_vertex>',`
    vec2 o=mod(touffe.xy-cameraPosition.xz,${C}.)+cameraPosition.xz-${C/2}.,w=(o-vec2(${X0}.,${Z0}.))/${PAS},f=fract(w);ivec2 i=ivec2(floor(w));
    vec4 e=vec4(lu(i),lu(i+ivec2(1,0)),lu(i+ivec2(0,1)),lu(i+ivec2(1,1)));float y=mix(mix(e.x,e.y,f.x),mix(e.z,e.w,f.x),f.y),ecart=max(max(e.x,e.y),max(e.z,e.w))-min(min(e.x,e.y),min(e.z,e.w));
-   vec3 t=textureLod(peau,vec2(dot(cu,vec3(o,1.)),dot(cv,vec3(o,1.))),1.).rgb;float k=smoothstep(1.04,1.2,t.g/max(t.r,.004))*(1.-smoothstep(${C*.34},${C*.49},distance(vec3(o.x,y,o.y),cameraPosition)))*step(ecart,.7);
+   vec3 t=textureLod(peau,vec2(dot(cu,vec3(o,1.)),dot(cv,vec3(o,1.))),1.).rgb;float k=smoothstep(.97,1.07,t.g/max(t.r,.004))*(1.-smoothstep(${C*.34},${C*.49},distance(vec3(o.x,y,o.y),cameraPosition)))*step(ecart,.7);
    vBrin=t*mix(vec3(.55,.6,.5),vec3(1.62,1.5,1.2),touffe.z);vec3 transformed=k<.04?vec3(o.x,y-50.,o.y):vec3(o.x+position.x*k,y-.012+position.y*k,o.y+position.z*k);`)
   s.fragmentShader='varying vec3 vBrin;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb=vBrin;').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);')}
  m.customProgramCacheKey=()=>'gazon'+NX+C;const o=new T.Mesh(g,m);o.name='Gazon';o.frustumCulled=false;o.receiveShadow=true;racine.add(o);return o
