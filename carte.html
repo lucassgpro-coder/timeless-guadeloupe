@@ -150,9 +150,12 @@
 function fondIGN(el,o){
  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(pointer: coarse)').matches,fin2=devicePixelRatio>1?1:0
  const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:19,maxNativeZoom:18-fin2,...(fin2?{tileSize:128,zoomOffset:1}:{}),...q})
- const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:8}).setView([16.18,-61.4],9)
+ const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:innerWidth>700?9:8}).setView([16.18,-61.4],9)
  carte.createPane('passe').style.zIndex=250
- tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg').addTo(carte)
+ // Au large, l'IGN renvoie des tuiles blanches dès le zoom 12 : elles sont retirées et laissent voir la mer du zoom 11.
+ tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{maxNativeZoom:11-fin2}).addTo(carte)
+ const toile=document.createElement('canvas').getContext('2d',{willReadFrequently:true});toile.canvas.width=toile.canvas.height=4
+ tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{minZoom:11.25,crossOrigin:true}).on('tileload',e=>{try{toile.drawImage(e.tile,0,0,4,4);const d=toile.getImageData(0,0,4,4).data;let b=true;for(let i=0;i<64;i++)if(d[i]<250)b=false;if(b)e.tile.style.visibility='hidden'}catch{}}).addTo(carte)
  const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:13,minNativeZoom:14-fin2})
  const volet=carte.getPane('passe'),lisiere=document.createElement('div')
  lisiere.className='lisiere';lisiere.hidden=true
@@ -190,7 +193,7 @@ function fondIGN(el,o){
  let actif=-1
  const api={carte,comparer,
   archipel(vite){actif=-1;comparer(false);reperes.forEach(m=>m.getElement().classList.remove('actif'));if(tactile&&o.page)carte.dragging.disable()
-   carte[vite||calme?'fitBounds':'flyToBounds']([[15.83,-61.82],[16.52,-61.0]],{...marge(),duration:1.6})},
+   carte[vite||calme?'fitBounds':'flyToBounds']([[15.83,-61.82],[16.52,-61.0]],{...marge(),duration:1.6,...(vite||calme?{animate:false}:{})})},
   aller(i,vite){
    if(i===actif)return;actif=i;const s=o.lieux[i];reperes.forEach((m,n)=>m.getElement().classList.toggle('actif',n===i))
    carte.dragging.enable();comparer(false)

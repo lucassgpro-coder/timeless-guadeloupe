@@ -91,10 +91,10 @@ $('#about').onclick=()=>dialog(`<div class="overline">REV · Reach Endless Visio
  ['Coordonnées · Moulin Murat','https://97.lavieduvillage.fr/Moulin.php?NumMoulin=I970002'],
  ['Crédits des logiciels et des polices','credits.txt']].map(source).join('')}</ul><p>Documentation consultée du 18 au 23 décembre 2026.</p>`)
 let index=0,era=0,visiting=false,current=sites[0],engine,seq=0,angle=0,spin=false,both=false,flat=false,options={}
-const VUES={f:['films/fort-vue-0.jpg','films/fort-vue-1.jpg',null,'films/fort-2.jpg'],z:['films/zevallos-vue-0.jpg','films/zevallos-vue-1.jpg',null,'films/zevallos-2.jpg'],b:[null,'films/beauport-2.jpg',null,'films/beauport-1.jpg']}
+const VUES={f:['films/fort-vue-0.jpg','films/fort-vue-1.jpg','films/fort-vue-2.jpg','films/fort-2.jpg'],z:['films/zevallos-vue-0.jpg','films/zevallos-vue-1.jpg',null,'films/zevallos-2.jpg'],b:[null,'films/beauport-2.jpg',null,'films/beauport-1.jpg']}
 const url=(period,detail=false)=>VUES[current.k]?.[+period+(detail?2:0)]??`assets/${current.k}${period}${detail?'-detail':''}.webp`
 $('#places').onclick=()=>{
- dialog(`<div class="overline">Archipel de la Guadeloupe</div><h2>Les six lieux</h2>`+sites.map((s,i)=>`<button class="entry" data-n="${i}"><img src="assets/${s.k}0-detail.webp" alt=""><span><strong>${s.name}</strong><small>${s.area}</small></span>${icon('right')}</button>`).join(''))
+ dialog(`<div class="overline">Archipel de la Guadeloupe</div><h2>Les six lieux</h2>`+sites.map((s,i)=>`<button class="entry" data-n="${i}"><img src="${VUES[s.k]?.[2]??`assets/${s.k}0-detail.webp`}" alt=""><span><strong>${s.name}</strong><small>${s.area}</small></span>${icon('right')}</button>`).join(''))
  all('.entry').forEach(el=>el.onclick=()=>{modal.close();center();navigate(+el.dataset.n,0,false)})
 }
 all('.read').forEach(el=>el.onclick=()=>dialog(`<div class="overline">${current.area}</div><h2>${current.name}</h2><p>${current.story}</p><h3>${additions.includes(current)?current.k==='f'?'Sculptures numérisées · Relief du fort par LiDAR':'Maquette documentaire · sans scan':'Le relevé de REV'}</h3><p>${current.now}</p><h3>La restitution · ${current.period}</h3><p>${current.past}</p><h3>Sources</h3><ul>${current.refs.map(source).join('')}</ul><p>Documentation consultée du 18 au 23 décembre 2026.</p>`))
