@@ -89,6 +89,7 @@ header .btn{min-height:42px;padding:0 17px;font-size:15px}
 .lisiere em+em{background:#ecca90;color:#0a232e;transform:translateX(14px)}
 
 
+.integre,.integre body{height:100%;overflow:hidden;background:#04151d}.integre body>:not(#lecteur){display:none!important}#lecteur video{display:block;width:100vw;height:100dvh;object-fit:contain}#lecteur a{position:fixed;top:12px;left:12px;background:#082632d9;color:#fffaf0;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:20px;border:1px solid #fff3}#lecteur b{color:var(--gold);font-weight:600}
 .partage{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}.partage .btn{min-height:44px;font-size:15px}
 .affiches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 20px;max-width:600px}.affiches button{position:relative;border-radius:12px;overflow:hidden;text-align:left;color:#fffaf0;aspect-ratio:4/3;border:1px solid #ffffff40}.affiches img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}.affiches button:hover img{transform:scale(1.05)}.affiches span{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(transparent,#04151de6);font-size:14px;line-height:1.3}.affiches b{display:block;font-weight:600;font-size:15.5px}.affiches button:after{content:'';position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230a232e'%3E%3Cpath d='M8 5v14l12-7z'/%3E%3C/svg%3E") center/19px no-repeat}
 @media(max-width:530px){.partage{display:grid;grid-template-columns:1fr 1fr}#partager{grid-column:1/-1;order:-1}.affiches{gap:7px}.affiches span{font-size:12.5px;padding:26px 8px 8px}.affiches b{font-size:13.5px}.affiches button:after{width:28px;height:28px;top:7px;right:7px;background-size:16px}}
@@ -231,7 +232,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 </style>
 </head>
 <body>
-<script>/* Lecteur à intégrer ailleurs : /?film=fort-delgres */{const F={beauport:'Beauport, années 1950',zevallos:'Habitation Zévallos, vers 1875','fort-delgres':'Fort Saint-Charles, mai 1802'},f=new URLSearchParams(location.search).get('film');if(F[f]){window.stop();document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+F[f]+' · Timeless Guadeloupe</title><style>*{margin:0;box-sizing:border-box}html,body{height:100%;background:#04151d;font:500 15px/1.3 Arial,sans-serif;color:#fffaf0}video{display:block;width:100%;height:100%;object-fit:contain}a{position:fixed;top:12px;left:12px;background:#082632d9;color:#fffaf0;text-decoration:none;padding:10px 14px;border-radius:20px;border:1px solid #fff3}a b{color:#ecca90}</style></head><body><video src="/films/'+f+'-film.mp4" poster="/films/'+f+'-film.jpg" controls autoplay muted playsinline loop aria-label="'+F[f]+', reconstitution 3D"></video><a href="/#vie-'+{beauport:'beauport',zevallos:'zevallos','fort-delgres':'fort'}[f]+'" target="_blank" rel="noopener"><b>Timeless Guadeloupe</b> · Histoire et sources</a></body>'}}</script>
+<script>/* Lecteur à intégrer ailleurs : /?film=fort-delgres */{const F={beauport:'Beauport, années 1950',zevallos:'Habitation Zévallos, vers 1875','fort-delgres':'Fort Saint-Charles, mai 1802'},f=new URLSearchParams(location.search).get('film');if(F[f]){document.documentElement.classList.add('integre');document.title=F[f]+' · Timeless Guadeloupe';document.write('<div id="lecteur"><video src="/films/'+f+'-film.mp4" poster="/films/'+f+'-film.jpg" controls autoplay muted playsinline loop aria-label="'+F[f]+', reconstitution 3D"></video><a href="/#vie-'+f.replace('-delgres','')+'" target="_blank" rel="noopener"><b>Timeless Guadeloupe</b> · Histoire et sources</a></div>')}}</script>
 <header><div class="wrap">
  <a class="brand" href="/" aria-label="Timeless Guadeloupe, accueil"><img src="/assets/sceau.svg" alt=""><span>Timeless<small>Guadeloupe</small></span></a>
  <nav aria-label="Navigation principale"><a href="/carte">La carte 3D</a><a href="#lieux">Les lieux</a><a href="#visite">La visite</a><a href="#methode">La méthode</a><a href="#projet">Le projet</a><a href="#contact">Contact</a></nav>
@@ -444,7 +445,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 </div></section>
 </main>
 <script src="/commun.js"></script>
-<script>
+<script>if(!document.documentElement.classList.contains("integre")){
 const $$=(s,e=document)=>[...e.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 const tabs=$$('#lieux .tabs button'),places=$$('.place'),slugs=tabs.map(t=>t.dataset.slug)
 function cut(p,v){const d=p.querySelector('.duo'),r=d.querySelector('input');if(r){d.style.setProperty('--cut',v+'%');r.value=v}else era(p,v<50)}
@@ -507,6 +508,6 @@ document.querySelector('#partager').onclick=()=>{film.pause();cinema(...ici())}
 pause.onclick=()=>{if(!scene)montrer('beauport-film');if(film.paused){voulu=true;film.play().catch(()=>{})}else{voulu=false;film.pause()}}
 film.onplay=film.onpause=icone;icone()
 new IntersectionObserver(([e])=>{vu=e.isIntersecting;if(vu){if(!scene)montrer('beauport-film');if(voulu)film.play().catch(()=>{})}else film.pause()},{threshold:.35}).observe(film)
-</script>
+}</script>
 </body>
 </html>
