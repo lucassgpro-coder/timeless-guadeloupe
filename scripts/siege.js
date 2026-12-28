@@ -1,8 +1,7 @@
 import * as T from './three.mjs'
-import {sol,etat} from './hauteurs.js'
+import {etat} from './hauteurs.js'
 export function siege(scene){
  const group=new T.Group();scene.add(group);group.visible=false
- const box=new T.BoxGeometry(1,1,1)
  // Coques effilées, ponts, haubans et voiles gonflées. Gabarits illustratifs.
  function shipModel(rigging){
   const pos=[],rgb=[],idx=[]
@@ -53,36 +52,12 @@ export function siege(scene){
   ship.rotation.y=.23-i*.37
   ship.name='Navire_'+i;ships.push(ship);group.add(ship)
  }
- const smoke=[]
- const cv=document.createElement('canvas');cv.width=cv.height=128;const ctx=cv.getContext('2d')
- for(let j=0;j<90;j++){
-  const x=64+(Math.random()-.5)*56,y=64+(Math.random()-.5)*56,g=ctx.createRadialGradient(x,y,0,x,y,32)
-  g.addColorStop(0,'rgba(255,255,255,.21)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128)
- }
- const tex=new T.CanvasTexture(cv)
- for(let j=0;j<30;j++){
-  const ob=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex,color:j%2?0xa9a294:0xd9d3c4,depthWrite:false,transparent:true}))
-  smoke.push(ob);group.add(ob)
- }
- const light=new T.MeshBasicMaterial({color:0xffbb5c})
- const path=Array.from({length:43},(_,i)=>{
-  const marker=new T.Mesh(box,light);group.add(marker);return marker
- })
  return {show(j,tm,cam){
   group.visible=true;etat.sortie=j===2
   ships.forEach((s,i)=>{s.visible=j<2;s.rotation.x=.018*Math.sin(i+tm);s.position.z=[60,-90,150][i]+Math.sin(tm*.13+i)*4})
-  smoke.forEach((s,i)=>{
-   s.visible=j>=0&&j<2
-   if(!s.visible)return
-   const age=(i/30+tm*.22)%1
-   const [x,y,z]=j===0?(i%2?[-80,2.2,131]:[-81,2.2,145]):[[-70,5,120],[-20,4,60],[-60,4,140]][i%3]
-   s.position.set(x+(j?10:-17)*age,y+age*(j?20:8),z+Math.sin(i*28)*age*8);s.scale.setScalar(3+17*age);s.material.opacity=.61*(1-age);s.quaternion.copy(cam.quaternion)
-  })
-  path.forEach((obj,i)=>{
-   obj.visible=j===2
-   const a=(i/43+tm*.086)%1
-   const x=30+a*34,z=88+a*22+Math.sin(a*5)*3;obj.position.set(x,sol(x,z)+.08,z)
-   obj.scale.setScalar(.14)
-  })
+  // cadence du feu, bordées des navires le 10 mai, nuit tombante le 22
+  etat.cadence=j===0?1.5:j===1?1.1:0
+  etat.navires=j===0?ships.map(s=>[s.position.x,s.position.y+6,s.position.z]):null
+  document.querySelector('#canvas')?.classList.toggle('soir',j===2)
  }}
 }
