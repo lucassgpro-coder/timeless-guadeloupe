@@ -8,9 +8,13 @@ En ligne : https://timeless-guadeloupe.lucassg-pro.workers.dev
 
 - `index.html` : la page du projet (carte satellite, films de Beauport, de Zévallos et du fort, comparateur)
 - `carte.html` : la carte 3D, servie à l'adresse `/carte`
-- `scripts/` : les fichiers de la carte V7 modifiés pour Beauport, Zévallos et le fort, plus cinq nouveaux : `vie.js` (Beauport, années 1950), `zevallos.js` et `zevallos-sol.js` (Zévallos, vers 1875), `fort.js` (le fort réel et sa garnison), `hauteurs.js` (altitudes et tracé des remparts)
+- `scripts/` : les fichiers de la carte V7 modifiés pour Beauport, Zévallos et le fort, plus cinq nouveaux : `vie.js` (Beauport, années 1950), `zevallos.js` et `zevallos-sol.js` (Zévallos, vers 1875), `fort.js` (le fort réel et sa garnison), `hauteurs.js` (altitudes et tracé des remparts), et `commun.js` (lecteur de films et fond de carte, partagé par les deux pages)
 - `medias.json` : la liste des films et des modèles 3D, avec leur empreinte
 - `app.html`, `sw.js`, `manifest.webmanifest` : le prototype d'application
+
+## Les films
+
+Chaque lieu a un film de 33 s et trois scènes. Lien à partager ou à intégrer dans une iframe : `/?film=fort-delgres`, `/?film=zevallos`, `/?film=beauport`. Fichiers MP4 : `/films/<lieu>-film.mp4`.
 
 Le Worker Cloudflare `timeless-guadeloupe` lit ces fichiers sur la branche `main`. Une modification est en ligne en 5 minutes environ. La branche `essai` sert aux aperçus.
 
@@ -38,10 +42,12 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 ## Fort Delgrès, mai 1802
 
 - Relief et remparts : LiDAR HD de l'IGN. État actuel : orthophotographie de l'IGN
+- Caserne, bâtiment au passage voûté, poudrière, pierres du mémorial : dimensions lues dans le LiDAR HD (surface moins terrain), comparées aux photos de Lucas Sousseing, décembre 2025
+- Visage de Delgrès : hauteur (2,40 m), place et orientation (vers le sud-ouest) recalées sur 160 points du nuage LiDAR HD de l'IGN, dalle LHD_GLP_0636_1769
 - Pierre, tuile et herbe : photos du fort par Lucas Sousseing
 - État du fort en 1802 et sortie du 22 mai : Édouard Boulogne, Guadeloupe 2000 (lescrutateur.com, 2010)
 - Gestes des canonniers : dossier du musée national de la Marine, Révolution et Empire
-- Supposé : uniformes, élévation de la caserne, nombre de canons et de navires, place exacte de la poterne, activités de la cour, place de chacun
+- Supposé : uniformes, aspect des bâtiments en 1802, prolongement de la caserne au nord-est, nombre de canons et de navires, place exacte de la poterne, activités de la cour, place de chacun
 
 Fonds de carte © IGN. © Contributeurs OpenStreetMap.
 
