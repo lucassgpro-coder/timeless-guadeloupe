@@ -6,6 +6,8 @@ import {vie} from './vie.js'
 import {fort,POING,VISAGE} from './fort.js'
 import {zevallos} from './zevallos.js'
 import {sol} from './hauteurs.js'
+import {domaine} from './domaines.js'
+import {regard} from './fort.js'
 const {cos,sin,PI,abs}=Math
 function joint(parent,x,y,z){
  const o=new T.Group();o.position.set(x,y,z);parent.add(o);return o
@@ -354,8 +356,8 @@ function dress(group,key){
 
 export function cast(scene,key,past,model){
  // Beauport : personnages, gestes et train issus de la reconstitution des années 1950.
- const relief=key==='f'?fort(scene,model,past):key==='z'?zevallos(scene,model,past):null
- if(past&&relief)return {group:relief.figures,update:relief.update}
+ const relief=key==='f'?fort(scene,model,past):key==='z'?zevallos(scene,model,past):/[pmt]/.test(key)?domaine(scene,model,past,key):null
+ if(relief&&(past||key==='t'))return {group:relief.figures,update:t=>relief.update(t,regard)}
  if(past&&key==='b'){const v=vie(scene,model);v.update(0);return {group:v.groupe,update:v.update}}
  const group=joint(scene,0,0,0),people=[]
  group.name='Figures_interprétées'
