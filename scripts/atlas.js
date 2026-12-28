@@ -175,12 +175,20 @@ function update(){
  $('#card').dataset.site=current.k;$('#card').dataset.period=era
  $('#atlas').hidden=visiting;$('#tour').hidden=!visiting
  $('#maplink').classList.toggle('active',!visiting)
+ // films du lieu : bouton principal de la fiche, bouton et proposition dans la 3D
+ const f=typeof CINEMA==='undefined'?null:CINEMA[current.slug]
+ $('#film').hidden=!f;$('#cine').hidden=!f||flat&&!visiting;$('#cineprop').hidden=!f||!visiting||propose.has(current.slug)
+ if(f){$('#film span').textContent='Voir le film, '+f.date.toLowerCase();$('#propvoir img').src='films/'+f.scenes[2][0]+'.jpg';$('#propvoir b').textContent='Voir la vie ici, '+f.date.toLowerCase();$('#propvoir small').textContent='Film de 33 s et 3 scènes'}
  if(visiting){
    $('#tourlocation').textContent=current.area;$('#tourname').textContent=current.name
    $('#rightLabel').textContent=current.k==='p'?'Après 1844':current.period
    refresh()
  }else plot()
 }
+const propose=new Set
+$('#film').onclick=()=>cinema(current.slug)
+$('#cine').onclick=$('#propvoir').onclick=()=>{guide.pause();propose.add(current.slug);$('#cineprop').hidden=true;cinema(current.slug,0,true)}
+$('#propnon').onclick=()=>{propose.add(current.slug);$('#cineprop').hidden=true}
 function rotate(on){spin=on;engine?.rotate(on);$('#auto').setAttribute('aria-pressed',on)}
 function menu(open){
  views.hidden=!open;$('#angle').setAttribute('aria-expanded',open)
@@ -314,7 +322,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#angle,#views'
 $('#near').onclick=()=>engine?.zoom(.8);$('#far').onclick=()=>engine?.zoom(1.25)
 $('#auto').onclick=()=>rotate(!spin)
 $('#home').onclick=()=>{options={};camera(0)}
-window.addEventListener('keydown',e=>{if(modal.open||$('#fort360')?.open||$('#fieldbook')?.open)return
+window.addEventListener('keydown',e=>{if(modal.open||document.querySelector('#cinema')?.open||$('#fort360')?.open||$('#fieldbook')?.open)return
  if(e.key==='Escape'&&visiting){
   if(guide.escape())return
   if(circuit)stopTour()
@@ -340,6 +348,7 @@ function controls(){
  const detailed=additions.includes(current)
  $('#tour').dataset.guided=circuit||''
  $('#tour').dataset.site=current.k
+ $('#cine').hidden=typeof CINEMA==='undefined'||!CINEMA[current.slug]||!!circuit
  stroll.hidden=flat||!visiting||!!circuit
  battle.hidden=flat||current.k!=='f'||!visiting||!!circuit||both
  special.hidden=both||flat||detailed||!!circuit
