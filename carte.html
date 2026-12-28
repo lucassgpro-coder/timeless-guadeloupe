@@ -36,7 +36,7 @@
 #fondchoix button{min-height:40px;padding:0 15px;border-radius:8px;font-weight:500;color:#dfe9e6}
 #fondchoix button[aria-pressed=true]{background:#ecca90;color:#0a232e}
 .filmlien{display:none;margin-top:10px;min-height:44px;align-items:center;justify-content:center;font-weight:600;color:#88442f;text-underline-offset:4px}
-#card[data-site=b] .filmlien.b,#card[data-site=f] .filmlien.f{display:flex}
+#card[data-site=b] .filmlien.b,#card[data-site=f] .filmlien.f,#card[data-site=z] .filmlien.z{display:flex}
 @media(max-width:850px){#fond{position:absolute}#fondchoix{transform:translateX(-50%);top:10px}#fondchoix button{min-height:38px;padding:0 11px;font-size:13px}.repere span{height:31px;font-size:13px;padding:0 10px 0 6px;gap:5px}.repere svg{width:18px;height:18px}.repere a{gap:6px}.lisiere em{bottom:30px;font-size:12px;padding:7px 10px}}
 </style>
 <script>/* Le logo ramène à la page du projet. */addEventListener('click',e=>{if(e.target.closest?.('.brand'))e.stopPropagation()},true)</script>
@@ -148,31 +148,45 @@
 </dialog>
 <script>/* Fond de carte IGN : satellite d'aujourd'hui et photographies aériennes de 1950-1965, avec séparation glissante. */
 function fondIGN(el,o){
- const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(pointer: coarse)').matches
- const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:19,maxNativeZoom:18,...q})
- const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:8}).setView([16.18,-61.4],9)
+ const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(pointer: coarse)').matches,fin2=devicePixelRatio>1?1:0
+ const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:18.25,maxNativeZoom:18-fin2,...(fin2?{tileSize:128,zoomOffset:1}:{}),...q})
+ const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:innerWidth>700?9:8,maxZoom:18.25}).setView([16.18,-61.4],9)
  carte.createPane('passe').style.zIndex=250
- tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg').addTo(carte)
- const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:14})
+ // Au large, l'IGN renvoie des tuiles blanches dès le zoom 12 : elles sont retirées et laissent voir la mer du zoom 11.
+ tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{maxNativeZoom:11-fin2}).addTo(carte)
+ const toile=document.createElement('canvas').getContext('2d',{willReadFrequently:true});toile.canvas.width=toile.canvas.height=16
+ const lire=(t,n)=>{toile.canvas.width=toile.canvas.height=n;toile.drawImage(t,0,0,n,n);return toile.getImageData(0,0,n,n)}
+ const vides=(couche,vide,large)=>couche.on('tileload',e=>{try{
+  const d=lire(e.tile,16).data;let n=0;for(let i=0;i<1024;i+=4)if(d[i+3]>200&&vide(d[i],d[i+1],d[i+2]))n++
+  if(n>250)e.tile.style.visibility='hidden'
+  else if(n>14){const m=lire(e.tile,256),q=m.data;for(let i=0;i<q.length;i+=4)if(large(q[i],q[i+1],q[i+2]))q[i+3]=0;toile.putImageData(m,0,0);e.tile.src=toile.canvas.toDataURL()}
+ }catch{}})
+ vides(tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{minZoom:11.25,crossOrigin:true}),(r,v,b)=>Math.min(r,v,b)>248,(r,v,b)=>Math.min(r,v,b)>228).addTo(carte)
+ const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:13,minNativeZoom:14-fin2,crossOrigin:true});vides(passe,(r,v,b)=>r+v+b<9,(r,v,b)=>r+v+b<24)
  const volet=carte.getPane('passe'),lisiere=document.createElement('div')
  lisiere.className='lisiere';lisiere.hidden=true
  lisiere.innerHTML='<em>Aujourd’hui</em><em>Années 1950</em><button role="slider" aria-label="Séparation entre la vue satellite et la photo aérienne des années 1950" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></button>'
  el.append(lisiere);L.DomEvent.disableClickPropagation(lisiere);L.DomEvent.disableScrollPropagation(lisiere)
- const poignee=lisiere.querySelector('button');let coupe=100,ouvert=false,anim
+ const poignee=lisiere.querySelector('button');let coupe=100,ouvert=false,anim,agrandi=null
  function rogner(){
   const t=carte.getSize(),a=carte.containerPointToLayerPoint([0,0]),b=carte.containerPointToLayerPoint(t),x=a.x+t.x*coupe/100
   volet.style.clip=`rect(${a.y}px,${b.x}px,${b.y}px,${x}px)`;lisiere.style.setProperty('--x',coupe+'%');poignee.setAttribute('aria-valuenow',Math.round(coupe))
  }
  carte.on('move zoom resize viewreset zoomend',rogner)
+ // La photo de 1950 n'existe qu'en vue rapprochée : plus haut, ni séparation ni étiquettes.
+ const montrer=()=>{const oui=ouvert&&carte.getZoom()>=13;lisiere.hidden=!oui;el.classList.toggle('compare',oui)}
+ carte.on('zoom zoomend',montrer)
  function couper(v){coupe=Math.max(2,Math.min(98,v));rogner()}
  function glisser(de,vers,ms=1300){
   cancelAnimationFrame(anim);if(calme)return couper(vers)
   const t0=performance.now();(function pas(t){const u=Math.min(1,(t-t0)/ms),e=u*u*(3-2*u);couper(de+(vers-de)*e);if(u<1)anim=requestAnimationFrame(pas)})(t0)
  }
  function comparer(oui){
-  if(oui===ouvert)return;ouvert=oui;lisiere.hidden=!oui
-  if(oui){passe.addTo(carte);glisser(98,o.milieu?o.milieu():50)}else{cancelAnimationFrame(anim);passe.remove()}
-  el.classList.toggle('compare',oui)
+  if(oui===ouvert)return;ouvert=oui;montrer()
+  if(oui){passe.addTo(carte);const s=o.lieux[actif]
+   // tirage nettoyé et agrandi autour du lieu, par-dessus les tuiles d'origine
+   if(s?.cadre)agrandi=L.imageOverlay('/films/'+s.slug+'-1950.webp',s.cadre,{pane:'passe'}).addTo(carte)
+   glisser(98,o.milieu?o.milieu():50)}else{cancelAnimationFrame(anim);passe.remove();agrandi?.remove();agrandi=null}
  }
  poignee.onpointerdown=e=>{e.preventDefault();e.stopPropagation();cancelAnimationFrame(anim);poignee.setPointerCapture(e.pointerId)}
  poignee.onpointermove=e=>{if(poignee.hasPointerCapture(e.pointerId)){const r=el.getBoundingClientRect();couper((e.clientX-r.left)/r.width*100)}}
@@ -185,7 +199,7 @@ function fondIGN(el,o){
  let actif=-1
  const api={carte,comparer,
   archipel(vite){actif=-1;comparer(false);reperes.forEach(m=>m.getElement().classList.remove('actif'));if(tactile&&o.page)carte.dragging.disable()
-   carte[vite||calme?'fitBounds':'flyToBounds']([[15.83,-61.82],[16.52,-61.0]],{...marge(),duration:1.6})},
+   carte[vite||calme?'fitBounds':'flyToBounds']([[15.83,-61.82],[16.52,-61.0]],{...marge(),duration:1.6,...(vite||calme?{animate:false}:{})})},
   aller(i,vite){
    if(i===actif)return;actif=i;const s=o.lieux[i];reperes.forEach((m,n)=>m.getElement().classList.toggle('actif',n===i))
    carte.dragging.enable();comparer(false)
@@ -196,10 +210,10 @@ function fondIGN(el,o){
  api.archipel(true);new ResizeObserver(()=>{carte.invalidateSize({pan:false});if(actif<0)api.archipel(true);else rogner()}).observe(el)
  return api
 }
-const LIEUX=[{"slug": "petit-canal", "nom": "Prison de Petit-Canal", "court": "Petit-Canal", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V15l9-6 9 6v19M23 18h12v16M3 16l11-8 11 8M10 34V24a4 4 0 0 1 8 0v10m-5-13v13m3-13v13M12 15h4m11 7h4v6h-4z\"/></svg>", "point": [16.38009, -61.49226], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, le bourg est bien plus petit et la végétation l’entoure. Un nuage cache une partie de la photo d’époque.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu après 1844."}, {"slug": "zevallos", "nom": "Habitation Zévallos", "court": "Zévallos", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M6 33V17H4l8-9h16l8 9H6m28 0v16M5 25h30M10 17v16m10-16v16m10-16v16M6 22h28M6 30h28M15 17v5m10-5v5m-10 3v5m10-5v5M14 13h3m6 0h3\"/></svg>", "point": [16.305412, -61.302109], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, l’usine est fermée depuis longtemps. Les champs bordent la route, presque sans maisons.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1890."}, {"slug": "murat", "nom": "Moulin Murat", "court": "Moulin Murat", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 36h24m-21 0 3-18 6-7 6 7 3 18M14 18h12M17 36v-5a3 3 0 1 1 6 0v5M7 6l26 22M7 28 33 6M16 14l-7-5 3-4 6 7m6 8 7 5-3 4-6-7m1-8 5-8 5 4-8 6m-8 4-5 8-5-4 8-6\"/></svg>", "point": [15.87837, -61.298851], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, de petites parcelles et des bois occupent les alentours du domaine.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1830."}, {"slug": "beauport", "nom": "Beauport, pays de la canne", "court": "Beauport", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V19l10-6v7l9-6v6l10-6v20M26 18l1-12h5l1 9M9 29v-5h5v5Zm9 0v-5h5v5Zm9 0v-5h4v5Z\"/></svg>", "point": [16.41667, -61.51586], "cote": "l", "zoom": 16.75, "quoi": "Dans les années 1950, l’usine est en activité. On distingue les halles, les maisons, les voies et les carrés de canne.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu dans les années 1950."}, {"slug": "trianon", "nom": "Habitation Roussel-Trianon", "court": "Roussel-Trianon", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M5 33V20h24v13M3 20l5-6h18l5 6M8 33v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6M30 16l1-11h4l1 28\"/></svg>", "point": [15.898509, -61.322739], "cote": "l", "zoom": 17, "quoi": "Dans les années 1950, les cultures entourent entièrement les bâtiments de l’ancienne sucrerie.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1865."}, {"slug": "fort-delgres", "nom": "Fort Delgrès", "court": "Fort Delgrès", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V13h4v4h4v-4h4v8h6v-8h4v4h4v-4h4v21M16 34v-6a4 4 0 0 1 8 0v6M20 20V5l8 3-8 3M10 24v4m20-4v4\"/></svg>", "point": [15.988678, -61.722999], "cote": "r", "zoom": 16.75, "quoi": "Les bastions se lisent nettement dans les années 1950, entre la ville de Basse-Terre et la mer.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu en mai 1802."}]
+const LIEUX=[{"slug": "petit-canal", "nom": "Prison de Petit-Canal", "court": "Petit-Canal", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V15l9-6 9 6v19M23 18h12v16M3 16l11-8 11 8M10 34V24a4 4 0 0 1 8 0v10m-5-13v13m3-13v13M12 15h4m11 7h4v6h-4z\"/></svg>", "point": [16.38009, -61.49226], "cadre": [[16.3760475, -61.4983461], [16.3841324, -61.4861739]], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, le bourg est bien plus petit et la végétation l’entoure. Un nuage cache une partie de la photo d’époque.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu après 1844."}, {"slug": "zevallos", "nom": "Habitation Zévallos", "court": "Zévallos", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M6 33V17H4l8-9h16l8 9H6m28 0v16M5 25h30M10 17v16m10-16v16m10-16v16M6 22h28M6 30h28M15 17v5m10-5v5m-10 3v5m10-5v5M14 13h3m6 0h3\"/></svg>", "point": [16.305412, -61.302109], "cadre": [[16.3013695, -61.3081927], [16.3094544, -61.2960253]], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, l’usine est fermée depuis longtemps. Les champs bordent la route, presque sans maisons.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1875."}, {"slug": "murat", "nom": "Moulin Murat", "court": "Moulin Murat", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 36h24m-21 0 3-18 6-7 6 7 3 18M14 18h12M17 36v-5a3 3 0 1 1 6 0v5M7 6l26 22M7 28 33 6M16 14l-7-5 3-4 6 7m6 8 7 5-3 4-6-7m1-8 5-8 5 4-8 6m-8 4-5 8-5-4 8-6\"/></svg>", "point": [15.87837, -61.298851], "cadre": [[15.8743275, -61.3049217], [15.8824124, -61.2927803]], "cote": "r", "zoom": 17, "quoi": "Dans les années 1950, de petites parcelles et des bois occupent les alentours du domaine.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1830."}, {"slug": "beauport", "nom": "Beauport, pays de la canne", "court": "Beauport", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V19l10-6v7l9-6v6l10-6v20M26 18l1-12h5l1 9M9 29v-5h5v5Zm9 0v-5h5v5Zm9 0v-5h4v5Z\"/></svg>", "point": [16.41667, -61.51586], "cadre": [[16.4126275, -61.5219472], [16.4207124, -61.5097728]], "cote": "l", "zoom": 16.75, "quoi": "Dans les années 1950, l’usine est en activité. On distingue les halles, les maisons, les voies et les carrés de canne.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu dans les années 1950."}, {"slug": "trianon", "nom": "Habitation Roussel-Trianon", "court": "Roussel-Trianon", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 33h34M5 33V20h24v13M3 20l5-6h18l5 6M8 33v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6m3 0v-6a2 2 0 0 1 4 0v6M30 16l1-11h4l1 28\"/></svg>", "point": [15.898509, -61.322739], "cadre": [[15.8944665, -61.3288103], [15.9025514, -61.3166677]], "cote": "l", "zoom": 17, "quoi": "Dans les années 1950, les cultures entourent entièrement les bâtiments de l’ancienne sucrerie.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu vers 1865."}, {"slug": "fort-delgres", "nom": "Fort Delgrès", "court": "Fort Delgrès", "signe": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M3 34h34M5 34V13h4v4h4v-4h4v8h6v-8h4v4h4v-4h4v21M16 34v-6a4 4 0 0 1 8 0v6M20 20V5l8 3-8 3M10 24v4m20-4v4\"/></svg>", "point": [15.988678, -61.722999], "cadre": [[15.9846355, -61.729073], [15.9927204, -61.716925]], "cote": "r", "zoom": 16.75, "quoi": "Les bastions se lisent nettement dans les années 1950, entre la ville de Basse-Terre et la mer.", "cle": "À gauche, la vue satellite. À droite, la photo aérienne des années 1950. La maquette 3D montre le lieu en mai 1802."}]
 addEventListener('DOMContentLoaded',()=>{
  const q=s=>document.querySelector(s),atlas=q('#atlas'),chart=q('#chart'),pins=()=>[...document.querySelectorAll('#pins .pin')]
- for(const [k,h,t] of [['b','beauport','Voir la vie à Beauport, en film'],['f','fort','Voir le fort en mai 1802, en film']]){const lien=document.createElement('a');lien.className='filmlien '+k;lien.href='/#vie-'+h;lien.textContent=t;q('#go').after(lien)}
+ for(const [k,h,t] of [['b','beauport','Voir la vie à Beauport, en film'],['z','zevallos','Voir Zévallos vers 1875, en film'],['f','fort','Voir le fort en mai 1802, en film']]){const lien=document.createElement('a');lien.className='filmlien '+k;lien.href='/#vie-'+h;lien.textContent=t;q('#go').after(lien)}
  if(!window.L)return
  const choix=document.createElement('div');choix.id='fondchoix';choix.setAttribute('role','group');choix.setAttribute('aria-label','Fond de carte')
  choix.innerHTML='<button aria-pressed="true">Satellite</button><button aria-pressed="false">Relief</button>'

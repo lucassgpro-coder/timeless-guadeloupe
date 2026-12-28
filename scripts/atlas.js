@@ -33,12 +33,12 @@ const sites=[
   now:'Le relevé partiel de REV montre les racines, le bas du tronc et plusieurs murs. La couronne du figuier, une partie des façades et les abords complètent la capture. Le modèle présente les vestiges avant restauration.',
   past:'La période choisie suit la décision de reconstruction de 1844. La distribution s’appuie sur les murs et les percements visibles. Les deux salles collectives et le cachot restent une hypothèse. La charpente, les tuiles et les menuiseries sont interprétées.',
   refs:[['Mémento, d’après l’Inrap · 14 décembre 2026','https://www.memento.fr/article_14-12-2026-l-inrap-fouille-l-ancienne-prison-de-petit-canal-avant-sa-restauration'],['Séverine Laborie · Bibliothèque numérique de la Grande-Terre','https://appbngt.cangt.fr/petit-canal-ra/petit-canal-lancienne-prison-communale/'],['Ministère de la Culture · Mérimée, 24 juillet 2026','https://pop.culture.gouv.fr/notice/merimee/PA00105886'],['Fondation du patrimoine · Ancienne prison de Petit-Canal','https://www.fondation-patrimoine.org/les-projets/ancienne-prison-de-petit-canal/102694']]},
- {k:'z',slug:'zevallos',name:'Habitation Zévallos',area:'Le Moule · Grande-Terre',point:[16.305412,-61.302109],period:'Vers 1890',
+ {k:'z',slug:'zevallos',name:'Habitation Zévallos',area:'Le Moule · Grande-Terre',point:[16.305412,-61.302109],period:'Vers 1875',
   sign:'M3 33h34M6 33V17H4l8-9h16l8 9H6m28 0v16M5 25h30M10 17v16m10-16v16m10-16v16M6 22h28M6 30h28M15 17v5m10-5v5m-10 3v5m10-5v5M14 13h3m6 0h3',
-  short:['La double galerie de la maison du directeur donne sur le jardin. À environ 150 m de là, la cheminée en brique marque le site de la sucrerie.','Vers 1890, l’usine est en activité. Dans le jardin, deux personnes examinent des cannes et un registre. Cette scène évoque le travail sur le domaine.'],
+  short:['La double galerie de la maison du directeur donne sur le jardin. À environ 150 m de là, la cheminée en brique marque le site de la sucrerie.','Vers 1875, l’usine reçoit les cannes de plusieurs habitations. Des travailleurs indiens et créoles coupent, chargent et pèsent la canne.'],
   story:'L’usine centrale de Zévallos est construite en 1844. L’histoire du domaine est liée à l’esclavage puis à l’engagisme, notamment indien. La maison du directeur, composée d’éléments métalliques préfabriqués avec remplissage de briques, remonte au XIXᵉ siècle. Les Archives départementales datent l’adjudication du domaine du 19 décembre 1901. Christian Schnakenbourg situe la fermeture de l’usine en 1907.',
-  now:'Les travées du scan guident la restitution des garde-corps et des menuiseries. Les barreaux, les volutes, les lames des persiennes et les petits-bois sont remodelés. Le détail de la fonte reste interprété. Le relevé conserve les surfaces de brique, les consoles et la frise. Les planchers et la tôle sont complétés. Le massif à gauche des marches reprend du feuillage du côté opposé. Des lacunes subsistent dans les décors fins et les abords. La cheminée provient d’un second scan REV. Son emplacement à environ 150 m de la maison est estimé sur l’orthophoto IGN. « Isoler le relevé » affiche les deux captures, avec les abords de la cheminée recoupés.',
-  past:'En 1890, l’usine est encore en activité. La notice Mérimée atteste la structure en métal, les briques et les deux galeries. Les façades reprennent le scan actuel, y compris sa patine. Les documents consultés ne confirment ni l’état de chaque volet à cette date ni la position des champs de canne. La cheminée reprend le relevé actuel, y compris les consolidations visibles. Les rails évoquent l’aiguillage mentionné aux Archives. L’implantation des halles, la scène de livraison et les clôtures sont hypothétiques. Les champs ne sont pas délimités.',
+  now:'Les travées du scan guident la restitution des garde-corps et des menuiseries. Les barreaux, les volutes, les lames des persiennes et les petits-bois sont remodelés. Le détail de la fonte reste interprété. Le relevé conserve les surfaces de brique, les consoles et la frise. Les planchers et la tôle sont complétés. Le massif à gauche des marches reprend du feuillage du côté opposé. Des lacunes subsistent dans les décors fins et les abords. La cheminée provient d’un second scan REV. Son emplacement à environ 150 m de la maison et sa hauteur, près de 22 m, viennent de l’orthophoto et du LiDAR HD de l’IGN. « Isoler le relevé » affiche les deux captures, avec les abords de la cheminée recoupés.',
+  past:'Vers 1875, l’usine est en activité et son chemin de fer vient d’ouvrir, le 1er mars 1870. La notice Mérimée atteste la structure en métal, les briques et les deux galeries. Les façades reprennent le scan actuel, y compris sa patine. Les menuiseries et les fers ont été repeints dans une teinte supposée. La cheminée reprend le relevé, y compris les consolidations visibles. Les sites touristiques la donnent à 17, 18 ou 25 m. Le LiDAR HD de l’IGN la mesure à près de 22 m. Le relief vient du LiDAR HD de l’IGN. La forme et la place des halles, les voies, l’allée de palmiers, les pavillons et les limites des champs sont des hypothèses. L’arrêté du gouverneur du 16 novembre 1855 fixe les vêtements dus aux engagés : pour un homme, deux chemises, deux pantalons et une veste de coton par an, pour une femme, deux chemises, deux robes et deux mouchoirs de tête. Les turbans, les couleurs et la place de chacun sont interprétés.',
   refs:[['Ministère de la Culture · Mérimée, 4 mars 2026','https://pop.culture.gouv.fr/notice/merimee/PA00105862'],['Archives départementales de la Guadeloupe · Vente de Zévallos, 7 janvier 2022','https://www.archivesguadeloupe.fr/2022/01/07/1901-vente-aux-encheres-de-lhabitation-zevallos/'],['Fondation du patrimoine · Habitation Zévallos au Moule','https://www.fondation-patrimoine.org/les-projets/habitation-zevallos-au-moule/70806']]},
  {k:'m',slug:'murat',name:'Moulin Murat',area:'Grand-Bourg · Marie-Galante',point:[15.87837,-61.298851],period:'Vers 1830',
   sign:'M8 36h24m-21 0 3-18 6-7 6 7 3 18M14 18h12M17 36v-5a3 3 0 1 1 6 0v5M7 6l26 22M7 28 33 6M16 14l-7-5 3-4 6 7m6 8 7 5-3 4-6-7m1-8 5-8 5 4-8 6m-8 4-5 8-5-4 8-6',
@@ -61,6 +61,9 @@ sites.find(s=>s.k==='f').refs.push(['OpenStreetMap · Mémorial, point 912784509
 sites.find(s=>s.k==='z').refs.push(['Christian Schnakenbourg · La création des usines en Guadeloupe (1843–1884) · Bulletin de la Société d’histoire de la Guadeloupe, 124–125, 2000, note 151','https://www.erudit.org/fr/revues/bshg/2000-n124-125-bshg03402/1043188ar.pdf#page=24'])
 sites.find(s=>s.k==='z').refs.push(
  ['Habitation Zévallos · Visites, cheminée de 17 m · sans date','https://habitationzevallos.com/'],
+ ['Maisons Créoles · Zévallos, son usine et sa maison coloniale','https://maisonscreoles.net/patrimoine/patrimoine-guadeloupe/zevallos-son-usine-et-sa-maison-coloniale'],
+ ['Revue coloniale, décembre 1856 · Arrêté du 16 novembre 1855 sur les engagés, Guadeloupe','https://www.zananas-martinique.com/immigration-indienne/1-coulis-indiens-colonies.html'],
+ ['IGN · LiDAR HD, terrain et surface · Géoplateforme','https://geoservices.ign.fr/lidarhd'],
  ['IGN · Orthophotographie du domaine · Géoplateforme, consultée le 24 décembre 2026','https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX=16.3050,-61.30295,16.3071,-61.3015&WIDTH=738&HEIGHT=1110&FORMAT=image/jpeg'])
 const source=([name,url])=>`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a></li>`
 const modal=$('#modal'),content=$('#content')
@@ -88,16 +91,17 @@ $('#about').onclick=()=>dialog(`<div class="overline">REV · Reach Endless Visio
  ['Coordonnées · Moulin Murat','https://97.lavieduvillage.fr/Moulin.php?NumMoulin=I970002'],
  ['Crédits des logiciels et des polices','credits.txt']].map(source).join('')}</ul><p>Documentation consultée du 18 au 23 décembre 2026.</p>`)
 let index=0,era=0,visiting=false,current=sites[0],engine,seq=0,angle=0,spin=false,both=false,flat=false,options={}
-const url=(period,detail=false)=>current.k==='f'&&!detail?`films/fort-vue-${period}.jpg`:`assets/${current.k}${period}${detail?'-detail':''}.webp`
+const VUES={f:['films/fort-vue-0.jpg','films/fort-vue-1.jpg','films/fort-vue-2.jpg','films/fort-2.jpg'],z:['films/zevallos-vue-0.jpg','films/zevallos-vue-1.jpg',null,'films/zevallos-2.jpg'],b:[null,'films/beauport-2.jpg',null,'films/beauport-1.jpg']}
+const url=(period,detail=false)=>VUES[current.k]?.[+period+(detail?2:0)]??`assets/${current.k}${period}${detail?'-detail':''}.webp`
 $('#places').onclick=()=>{
- dialog(`<div class="overline">Archipel de la Guadeloupe</div><h2>Les six lieux</h2>`+sites.map((s,i)=>`<button class="entry" data-n="${i}"><img src="assets/${s.k}0-detail.webp" alt=""><span><strong>${s.name}</strong><small>${s.area}</small></span>${icon('right')}</button>`).join(''))
+ dialog(`<div class="overline">Archipel de la Guadeloupe</div><h2>Les six lieux</h2>`+sites.map((s,i)=>`<button class="entry" data-n="${i}"><img src="${VUES[s.k]?.[2]??`assets/${s.k}0-detail.webp`}" alt=""><span><strong>${s.name}</strong><small>${s.area}</small></span>${icon('right')}</button>`).join(''))
  all('.entry').forEach(el=>el.onclick=()=>{modal.close();center();navigate(+el.dataset.n,0,false)})
 }
 all('.read').forEach(el=>el.onclick=()=>dialog(`<div class="overline">${current.area}</div><h2>${current.name}</h2><p>${current.story}</p><h3>${additions.includes(current)?current.k==='f'?'Sculptures numérisées · Relief du fort par LiDAR':'Maquette documentaire · sans scan':'Le relevé de REV'}</h3><p>${current.now}</p><h3>La restitution · ${current.period}</h3><p>${current.past}</p><h3>Sources</h3><ul>${current.refs.map(source).join('')}</ul><p>Documentation consultée du 18 au 23 décembre 2026.</p>`))
 function compareImages(){
  dialog(`<div class="overline">Comparer les époques</div><h2>${current.name}</h2>
  <div id="pair"><img src="${url(0)}" alt="Vue contemporaine"><img src="${url(1)}" alt="Hypothèse historique"><span>Aujourd’hui</span><span>${current.period}</span><b></b><input type="range" min="0" max="100" value="50" aria-label="Part visible de l’état actuel"></div>
- <div id="caption"><span>${current.k==='z'?'La façade est celle du relevé actuel dans les deux scènes.':'Faites glisser le curseur pour comparer les deux époques.'}</span><button>${icon('camera')}<span>Voir le détail</span></button></div>`,true)
+ <div id="caption"><span>${current.k==='z'?'Le même point de vue aujourd’hui et vers 1875.':'Faites glisser le curseur pour comparer les deux époques.'}</span><button>${icon('camera')}<span>Voir le détail</span></button></div>`,true)
  $('#pair input').oninput=e=>$('#pair').style.setProperty('--edge',e.target.value+'%')
  let detail=false
  $('#caption button').onclick=()=>{detail=!detail;all('#pair img').forEach((el,i)=>el.src=url(i,detail));$('#caption button span').textContent=detail?'Vue d’ensemble':'Voir le détail'}
@@ -153,7 +157,7 @@ all('.eras').forEach(eras=>{
 const angles={p:['Vue d’ensemble','Dans la cour','Plan des cellules','Depuis la rue'],z:['Vue d’ensemble','Double galerie','Ferronneries','Toiture et lucarnes','Auvent du perron','La grande cheminée'],m:['Vue d’ensemble','Baie principale','Sommet de la tour','Vue arrière']}
 Object.assign(angles,{b:['Vue d’ensemble','Le chemin de fer','La sucrerie','La direction'],t:['Vue d’ensemble','Le moulin','Les écuries','Les halles'],f:['Vue d’ensemble','La caserne','Les batteries','La poterne']})
 const views=$('#views'),special=$('#special'),divider=$('#divider'),handle=$('#handle')
-const byKey={p:'XIXᵉ siècle, après 1844',m:'Vers 1830',z:'Vers 1890'}
+const byKey={p:'XIXᵉ siècle, après 1844',m:'Vers 1830',z:'Vers 1875'}
 function update(){
  $('#card').dataset.study=String(additions.includes(current));$('#name').classList.toggle('long',current.name.length>21)
  document.title=current.name+' · Timeless Guadeloupe'
@@ -199,7 +203,7 @@ function refresh(){
  special.setAttribute('aria-pressed',!!active)
  $('#type').textContent=both?'Relevé et restitution hypothétique':options.isolate?'Photogrammétrie REV · Relevé seul':era?'Restitution hypothétique · '+byKey[k]:k==='p'?'Relevé nettoyé avant restauration · REV':k==='z'?'Maison et cheminée · Relevés REV':'Relevé nettoyé · Photogrammétrie REV'
  if(additions.includes(current))$('#type').textContent=both?'Comparaison · Maquettes documentaires':era?'Restitution hypothétique · '+current.period:'Maquette documentaire · Sans relevé 3D'
- if(k==='z'&&(era||both))$('#type').textContent=both?'Maison et cheminée · Deux mises en scène':'Vers 1890 · Relevés actuels et restitution'
+ if(k==='z'&&(era||both))$('#type').textContent=both?'Maison et cheminée · Deux mises en scène':'Vers 1875 · Relevés actuels et restitution'
  const monuments=k==='f'&&!era&&!both
  if(k==='z'&&(!era||both)&&!flat&&!options.isolate)$('#type').textContent+=' · Sol © IGN'
  if(monuments)$('#type').textContent='Sculptures REV · Relief LiDAR HD de l’IGN'
