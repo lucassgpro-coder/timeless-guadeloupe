@@ -1,11 +1,10 @@
+import {masque} from './fort.js'
 import * as T from './three.mjs'
 import {OrbitControls,GLTFLoader,MeshoptDecoder} from './three.mjs'
 import {outdoors,radius,ground} from './landscape.js'
 import {trail,eye,walkable,sequence} from './routes.js'
 import {cast} from './people.js'
-import {lookout} from './lookout.js'
 import {siege} from './siege.js'
-import {POING} from './fort.js'
 import {PIED,HAUTEUR} from './zevallos.js'
 const points={
  "p":[["Ensemble",[25,24,34],[0,4.9,0],39],["Cour",[3.24,1.02,0.55],[-2.8,2.42,2.57],69],["Cellules",[1,35,10],[0,0,0],46],["Entrée",[-7.3,1.73,17],[-1.6,2.36,7.3],49]],
@@ -116,13 +115,12 @@ function build(glb,key,past,refresh){
  const people=cast(scene,key,past,group)
  world.finish(group)
  world.finish(people.group)
- const closeup=key==='f'&&!past?lookout(scene,group,world,keyLight,refresh):null
  const story=key==='f'&&past?siege(scene):null
  let mixer=null
  if(glb.animations.length){
   mixer=new T.AnimationMixer(group);mixer.clipAction(glb.animations[0]).play()
  }
- return {keyLight,scene,group,world,story,people,closeup,shadow,mixer,roof:group.getObjectByName('Toitures_PetitCanal'),scan:group.getObjectByName('Scan_REV')}
+ return {keyLight,scene,group,world,story,people,shadow,mixer,roof:group.getObjectByName('Toitures_PetitCanal'),scan:group.getObjectByName('Scan_REV')}
 }
 export function visit(container,key,onLost,project){
  let render=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})
@@ -137,7 +135,7 @@ export function visit(container,key,onLost,project){
  ctl.enableDamping=true;ctl.dampingFactor=.085;ctl.autoRotateSpeed=.9
  ctl.minDistance=.5;ctl.maxDistance=key==='z'?355:radius[key]*6.4;ctl.zoomToCursor=true;ctl.screenSpacePanning=true
  let epoch=0,split=false,cut=.5,closing=false,raf,last=0,dirty=true,view=0,width=0,height=0,turn=false,open=false,solo=false
- let showPeople=document.querySelector('#figures').getAttribute('aria-pressed')==='true',tick=0,sceneTime=0,detail=false
+ let showPeople=document.querySelector('#figures').getAttribute('aria-pressed')==='true',tick=0,sceneTime=0
  let stackData
  let versions=[null,null],inFlight=[null,null],abort=new AbortController()
  const mark=()=>{dirty=true}
@@ -275,12 +273,6 @@ export function visit(container,key,onLost,project){
   const poseNow=showPeople&&chapter<0&&!solo&&!reduced&&!turn&&(now-tick>1000/25)
   if(poseNow||turn&&!reduced){sceneTime+=Math.min(.08,(now-tick)/1000);tick=now;mark()}
   if(!dirty)return
-  if(versions[0]?.closeup){
-   const d=Math.hypot(cam.position.x-78.452,cam.position.z-28.6636,cam.position.y-POING-1.6)
-   detail=!epoch&&!split&&(walking===6||walking<0&&chapter<0&&
-     Math.hypot(ctl.target.x-78.452,ctl.target.z-28.6636)<5&&d<(detail?14:12.3)&&cam.position.y<POING+6.4)
-   versions[0].closeup.set(detail,showPeople)
-  }
   const ombres=key==='f'&&innerWidth<760?4:10
   for(const i of split?[0,1]:[epoch]){
    const cast=versions[i]?.people
@@ -303,7 +295,7 @@ export function visit(container,key,onLost,project){
     versions[i].shadow.needsUpdate=true;versions[i].shadowFrame=Math.floor(sceneTime*ombres)
    }
    cast.group.visible=showing
-   if(cast.group.visible)cast.update(sceneTime,detail&&i===0)
+   if(cast.group.visible)cast.update(sceneTime)
    if(i===1&&chapter<0){
     versions[1].story?.show(-1,sceneTime,cam)
     if(cast.group.visible&&(key==='b'||key==='m'))versions[1].shadow.needsUpdate=true
@@ -317,7 +309,7 @@ export function visit(container,key,onLost,project){
     const v=new T.Vector3(...a).project(cam)
     if(v.z>1||v.z< -1||Math.abs(v.x)>1||Math.abs(v.y)>1)return null
     return [(v.x+1)*width*.5,(1-v.y)*height*.5]
-   },width,height,cam.position,dir,ctl.target,walking>=0||chapter>=0)
+   },width,height,cam.position,dir,ctl.target,walking>=0||chapter>=0,key==='f'?a=>masque(epoch,cam.position,a):null)
   }
   if(split&&versions[0]&&versions[1]){
     let x=Math.round(width*cut)
@@ -405,6 +397,6 @@ export function visit(container,key,onLost,project){
    zoom(f){stopFlight();cam.position.sub(ctl.target).multiplyScalar(f).add(ctl.target);ctl.update();mark()},
    rotate(yes){if(yes)stopFlight();ctl.autoRotate=yes;mark()}, reset,
    dispose(){if(closing)return;closing=true;abort.abort();ro.disconnect()
-    cancelAnimationFrame(raf);ctl.dispose();overlay?.remove();versions.forEach(v=>{v?.closeup?.dispose();v?.world.dispose();v?.mixer?.stopAllAction();clear(v?.scene)});dom.removeEventListener('webglcontextlost',onLost);render.dispose();render.forceContextLoss();dom.remove()}
+    cancelAnimationFrame(raf);ctl.dispose();overlay?.remove();versions.forEach(v=>{v?.world.dispose();v?.mixer?.stopAllAction();clear(v?.scene)});dom.removeEventListener('webglcontextlost',onLost);render.dispose();render.forceContextLoss();dom.remove()}
  }
 }

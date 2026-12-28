@@ -2,8 +2,10 @@
 import * as T from './three.mjs'
 import {GLTFLoader,MeshoptDecoder} from './three.mjs'
 import {workshop} from './landscape.js'
+import {abords} from './lookout.js'
 import {sol,relief,arbres,etat,champSol} from './hauteurs.js'
-export const POING=15.34,VISAGE=4.32
+// Altitude du sol au pied des deux sculptures
+export const POING=15.28,VISAGE=4.35
 const PI=Math.PI,cache={}
 export const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
 export const lire=d=>new Promise((ok,non)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(d.slice(0),'',ok,non))
@@ -59,6 +61,21 @@ export function panneaux(liste,place){
    const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));b.setAttribute('normal',new T.BufferAttribute(new Float32Array(n),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(u),2));b.setIndex(q)
    const m=new T.MeshStandardMaterial({map:image('/modeles/arbres.webp'),alphaTest:.42,side:2,roughness:1,color:0xe8efcf});brume(m,'arbres-brume',true);const o=new T.Mesh(b,m);place(o,liste.map(([x,y,z,h],i)=>[x,y,z,i*1.7,h]))}
 }
+// Un repère est-il derrière un mur, un toit ou le relief ? Calcul direct sur les triangles des murs et des bâtiments.
+const obstacles=[null,null]
+function relever(g,passe){const v=[],p=new T.Vector3;g.traverse(o=>{if(!o.isMesh||!/^(Remparts|Batiments)/.test(o.name)&&!/^(Remparts|Batiments)/.test(o.parent.name))return;const a=o.geometry.attributes.position,k=o.geometry.index,n=k?k.count:a.count;for(let i=0;i<n;i++){p.fromBufferAttribute(a,k?k.getX(i):i).applyMatrix4(o.matrixWorld);v.push(p.x,p.y,p.z)}});obstacles[+passe]=new Float32Array(v)}
+export function masque(epoque,c,[x,y,z]){
+ const t=obstacles[epoque];if(!t)return false
+ const ox=c.x,oy=c.y,oz=c.z,dx=x-ox,dy=y-oy,dz=z-oz,L=Math.hypot(dx,dy,dz),fin=1-1.6/L
+ for(let i=1;i<40;i++){const k=i/40;if(k>fin)break;if(sol(ox+dx*k,oz+dz*k)>oy+dy*k+.4)return true}
+ for(let i=0;i<t.length;i+=9){
+  const ax=t[i],ay=t[i+1],az=t[i+2],ex=t[i+3]-ax,ey=t[i+4]-ay,ez=t[i+5]-az,fx=t[i+6]-ax,fy=t[i+7]-ay,fz=t[i+8]-az
+  const px=dy*fz-dz*fy,py=dz*fx-dx*fz,pz=dx*fy-dy*fx,d=ex*px+ey*py+ez*pz;if(d>-1e-9&&d<1e-9)continue
+  const sx=ox-ax,sy=oy-ay,sz=oz-az,u=(sx*px+sy*py+sz*pz)/d;if(u<0||u>1)continue
+  const qx=sy*ez-sz*ey,qy=sz*ex-sx*ez,qz=sx*ey-sy*ex,w=(dx*qx+dy*qy+dz*qz)/d;if(w<0||u+w>1)continue
+  const k=(fx*qx+fy*qy+fz*qz)/d;if(k>.002&&k<fin)return true}
+ return false
+}
 // Batterie : s le long du parapet, d vers l'intérieur
 const F0=[-95,-119],l0=Math.hypot(5,41),FU=[5/l0,41/l0],FN=[FU[1],-FU[0]]
 const lieu=(s,d)=>[F0[0]+FU[0]*s+FN[0]*d+15.3,37.6-(F0[1]+FU[1]*s+FN[1]*d)]
@@ -67,8 +84,8 @@ export function fort(scene,modele,passe){
  const racine=new T.Object3D(),monde=scene.getObjectByName('Terrain_REV')?.parent;racine.name='Fort_reel';(monde||scene).add(racine);const gens=new T.Object3D();gens.name='Garnison_1802';racine.add(gens)
  // L'enceinte schématique et son décor cèdent la place au relief relevé. Les deux sculptures numérisées restent.
  for(const o of [...modele.children]){
-  if(/Poing$/.test(o.name)&&/REV/.test(o.name))o.position.y+=POING-.1
-  else if(/REV_Visage/.test(o.name))o.position.y+=VISAGE-.3
+  if(/Poing$/.test(o.name)&&/REV/.test(o.name)){o.position.set(77.48,15.5,29.15);o.rotation.set(0,-.30,0)}
+  else if(/REV_Visage/.test(o.name)){/* place, taille (2,40 m) et orientation recalées sur 160 points du LiDAR HD : le visage regarde le sud-ouest, vers la mer */o.position.set(-54.07,4.2,26.36);o.rotation.set(0,288.1*PI/180,0);o.scale.setScalar(.83)}
   else modele.remove(o)
  }
  if(monde)for(const o of [...monde.children]){
@@ -86,7 +103,7 @@ export function fort(scene,modele,passe){
    if(/^Toit_/.test(m.name)){const c=m.color,g=(c.r+c.g+c.b)/3;c.setRGB(g+(c.r-g)*.6,g+(c.g-g)*.6,g+(c.b-g)*.35)}
    matieresSol(m,herbe)
   })
-  racine.add(g);if(nappe)gazon(racine,nappe,champSol(),leger)
+  relever(g,passe);racine.add(g);if(nappe)gazon(racine,nappe,champSol(),leger);if(!passe)abords(racine)
   const place=(o,l)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i)})}
   // les frégates remplacent les navires schématiques
   if(fregate){fregate.position.set(0,0,0);fregate.traverse(o=>{o.castShadow=false});for(let i=0;i<3;i++){const n=scene.getObjectByName('Navire_'+i);if(n){n.clear();n.add(fregate.clone())}}}
