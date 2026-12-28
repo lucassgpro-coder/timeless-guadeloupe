@@ -27,11 +27,11 @@ export const trail={
  f:[
  ['La cour de la garnison',[-36,1.65,86],[-14,4.2,44],'La grande caserne longeait la cour. Les incendies du XIXᵉ puis du XXᵉ siècle l’ont profondément modifiée. À droite s’élève la partie la plus ancienne du fort.'],
  ['Les batteries',[-60,2.7,151],[-73,1.8,143],'Ce bastion regarde la rade et la ville. Le 10 mai 1802, les canons du fort visent les navires de Richepance.'],
- ['Au pied du cavalier',[52,15.6,22],[63,14.5,8],'Cette plate-forme domine la rivière du Galion. Un creux rectangulaire se lit dans le relief. Rien ne confirme ici qu’il s’agisse d’une citerne.'],
+ ['L’entrée voûtée',[55.5,15.6,24.4],[66,11.6,27.2],'Sous la pelouse, au pied du poing, une voûte d’andesite s’enfonce dans le sol. Lucas Sousseing l’a photographiée en décembre 2025. Nous ne savons pas encore où elle mène.'],
  ['La poterne',[34.6,6.1,91.8],[27.5,6.1,86.4],'Une poterne ouvrait sur le Galion. Elle a permis la sortie des résistants, le 22 mai 1802. Sa place exacte sur ce mur est interprétée.']]
 }
 trail.b.push(['Les ateliers',[-25,1.67,6],[-21,3.8,-12],'Les machines et les voies nécessitaient un entretien régulier. Le plan de Beauport situe les ateliers près de la sucrerie.'])
-trail.f.push(['La poudrière',[50,15.2,-26],[62,14.6,-41],'La grande poudrière servait au stockage de la poudre. En 1976, elle a accueilli des scientifiques pendant la crise de la Soufrière.'])
+trail.f.push(['La poudrière',[48.5,15.2,-17],[62,15.4,-43],'La grande poudrière servait au stockage de la poudre. En 1976, elle a accueilli des scientifiques pendant la crise de la Soufrière.'])
 trail.t.push(['La cheminée',[29,1.67,6],[35,9,-12],'Au-dessus du soubassement en pierre, le conduit de briques évacuait les fumées de la sucrerie à vapeur.'])
 trail.z.push(['Les lucarnes',[3,2.1,18],[1,11,3.45],'Depuis le jardin, levez les yeux au-dessus de la galerie haute. Les lucarnes percent le versant du toit de tuiles.'])
 trail.z.push(['Au pied de la cheminée',[-12,-2.03,-141],[-19,-.2,-149.5],'La corniche marque le passage du socle carré au conduit circulaire. Contournez la base pour repérer les deux ouvertures.'])
@@ -52,7 +52,7 @@ export const areas={
  f:[[-76,78,-6,9],[-42,26,-13,19],[19,26,10,40],[39,43,-35,31],[-50,-43,-32,29]]
 }
 // Emprises bâties : on ne traverse pas les murs.
-const bati=[[[-35.3,57.4],[-21.7,54.3],[18.6,11.2],[9.7,2.9],[-28.0,43.2],[-38.0,45.5]],[[22.0,41.5],[31.3,47.4],[36.6,39.2],[27.3,33.2]],[[33.3,48.7],[46.0,56.9],[51.3,48.6],[38.6,40.5]],[[50.6,-36.5],[69.0,-34.8],[70.6,-51.3],[52.2,-53.1]]]
+export const bati=[[[-35.3,57.4],[-21.7,54.3],[18.6,11.2],[9.7,2.9],[-28.0,43.2],[-38.0,45.5]],[[22.0,41.5],[31.3,47.4],[36.6,39.2],[27.3,33.2]],[[33.3,48.7],[46.0,56.9],[51.3,48.6],[38.6,40.5]],[[50.6,-36.5],[69.0,-34.8],[70.6,-51.3],[52.2,-53.1]]]
 const dansBati=(x,z)=>bati.some(q=>{let r=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const [a,b]=q[i],[c,d]=q[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)r=!r}return r})
 export function walkable(k,stop,x,z){
  if(k==='f'&&dansBati(x,z))return false

@@ -1,4 +1,5 @@
 import {murs,enceinte} from './hauteurs.js'
+import {bati} from './routes.js'
 // Architectural guide drawings, measured in the local X/Z frame of the GLBs.
 const rect=(x,z,w,h,fill='#dbc6a0',line='#425953',s=.48)=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" fill="${fill}" stroke="${line}" stroke-width="${s}"/>`
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -15,7 +16,7 @@ function fort(old){
  return `<path fill="#9dbdb5" d="M-160,150 L-120,170 -60,186 H-160Z"/><path fill="none" stroke="#8aa7a3" stroke-width="3" d="M150,-70 Q118,10 92,60 T62,186"/>
  <polygon points="${trace(enceinte)}" fill="#e1dfbc"/>
  ${murs.map(m=>`<polyline points="${trace(m)}" fill="none" stroke="#435951" stroke-width="3.4" stroke-linejoin="round"/><polyline points="${trace(m)}" fill="none" stroke="#fff4dd" stroke-width=".8"/>`).join('')}
- <g transform="rotate(-40.3 -10 30)">${old?building(-49,24,77,11):building(-49,24,36,10)}</g><g transform="rotate(-10 63 -42)">${building(54,-48,17,13)}</g>
+ ${[old?bati[0]:[[-35.3,57.1],[-21.8,54.0],[-6.2,37.3],[-14.7,29.4],[-27.9,43.5],[-37.9,45.8]],...bati.slice(1)].map(q=>`<polygon points="${trace(q)}" fill="#c58b63" stroke="#634939" stroke-width=".6"/>`).join('')}
  ${old?repeat(5,i=>rect(-82,122+7.2*i,8,2,'#395c59')):'<circle cx="78.452" cy="28.6636" r="5.8" fill="#bac39c" stroke="#435951" stroke-width="1.2"/><circle cx="-54" cy="25.2" r="6" fill="#f3edda" stroke="#9e9179" stroke-width="1.6"/>'}`
 }
 function mill(old){
