@@ -465,14 +465,15 @@ addEventListener('hashchange',route)
 /* Fond de carte IGN : satellite d'aujourd'hui et photographies aériennes de 1950-1965, avec séparation glissante. */
 function fondIGN(el,o){
  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(pointer: coarse)').matches,fin2=devicePixelRatio>1?1:0
- const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:19,maxNativeZoom:18-fin2,...(fin2?{tileSize:128,zoomOffset:1}:{}),...q})
- const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:innerWidth>700?9:8}).setView([16.18,-61.4],9)
+ const tuile=(couche,f,q)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+couche+'&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/'+f+'&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:8,maxZoom:18.25,maxNativeZoom:18-fin2,...(fin2?{tileSize:128,zoomOffset:1}:{}),...q})
+ const carte=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:o.molette!==false,dragging:!(tactile&&o.page),zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,maxBounds:[[15.3,-62.6],[17,-60.2]],maxBoundsViscosity:.8,minZoom:innerWidth>700?9:8,maxZoom:18.25}).setView([16.18,-61.4],9)
  carte.createPane('passe').style.zIndex=250
  // Au large, l'IGN renvoie des tuiles blanches dès le zoom 12 : elles sont retirées et laissent voir la mer du zoom 11.
  tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{maxNativeZoom:11-fin2}).addTo(carte)
- const toile=document.createElement('canvas').getContext('2d',{willReadFrequently:true});toile.canvas.width=toile.canvas.height=4
- tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{minZoom:11.25,crossOrigin:true}).on('tileload',e=>{try{toile.drawImage(e.tile,0,0,4,4);const d=toile.getImageData(0,0,4,4).data;let b=true;for(let i=0;i<64;i++)if(d[i]<250)b=false;if(b)e.tile.style.visibility='hidden'}catch{}}).addTo(carte)
- const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:13,minNativeZoom:14-fin2})
+ const toile=document.createElement('canvas').getContext('2d',{willReadFrequently:true});toile.canvas.width=toile.canvas.height=16
+ const vides=(couche,vide,part)=>couche.on('tileload',e=>{try{toile.clearRect(0,0,16,16);toile.drawImage(e.tile,0,0,16,16);const d=toile.getImageData(0,0,16,16).data;let n=0;for(let i=0;i<1024;i+=4)if(vide(d[i],d[i+1],d[i+2]))n++;if(n>256*part)e.tile.style.visibility='hidden'}catch{}})
+ vides(tuile('ORTHOIMAGERY.ORTHOPHOTOS','jpeg',{minZoom:11.25,crossOrigin:true}),(r,v,b)=>r>248&&v>248&&b>248,.3).addTo(carte)
+ const passe=tuile('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','png',{pane:'passe',minZoom:13,minNativeZoom:14-fin2,crossOrigin:true});vides(passe,(r,v,b)=>r+v+b<9,.6)
  const volet=carte.getPane('passe'),lisiere=document.createElement('div')
  lisiere.className='lisiere';lisiere.hidden=true
  lisiere.innerHTML='<em>Aujourd’hui</em><em>Années 1950</em><button role="slider" aria-label="Séparation entre la vue satellite et la photo aérienne des années 1950" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></button>'
