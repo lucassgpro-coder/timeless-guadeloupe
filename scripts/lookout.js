@@ -3,14 +3,15 @@ import {geom} from './landscape.js'
 import {sol} from './hauteurs.js'
 // Abords du poing, d'après les photos de Lucas Sousseing (18 décembre 2025) : palissade sombre le long du parapet,
 // vers de Paul Éluard en lettres d'or, chaîne au-dessus de l'entrée voûtée. Tout reste posé sur le relief LiDAR.
-const ANGLE=[74.3,40.6],BOUTS=[[89.3,27.6],[62.3,34.6]],POING=[77.48,29.15],RECUL=.95,HAUT=1.35
+const ANGLE=[74.3,40.6],BOUTS=[[89.3,27.6],[62.3,34.6]],POING=[77.48,29.15],RECUL=.95,HAUT=1.55
 export function abords(racine){
  const pan=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/L,(b[1]-a[1])/L];let n=[-d[1],d[0]];if((POING[0]-a[0])*n[0]+(POING[1]-a[1])*n[1]<0)n=[-n[0],-n[1]];return {L,d,n,p:(s,o)=>[a[0]+d[0]*s+n[0]*o,a[1]+d[1]*s+n[1]*o]}}
  const sombre=new T.MeshStandardMaterial({color:0x10141b,roughness:.55,metalness:.25,side:2}),v=[]
  const quad=(a,b,c,d)=>v.push(...a,...b,...c,...a,...c,...d)
  const S=pan(ANGLE,BOUTS[0]),O=pan(ANGLE,BOUTS[1])
  // le dessus de la palissade est droit, le pied suit la pelouse
- for(const p of [S,O]){const cote=[];for(let s=0;s<=p.L;s+=1)cote.push(sol(...p.p(s,RECUL+.5)));const h=cote.sort((a,b)=>a-b)[cote.length>>1]+HAUT;p.haut=h
+ const cote=[];for(const p of [S,O])for(let s=1;s<p.L;s+=1)cote.push(sol(...p.p(s,RECUL+.5)));const h=S.haut=cote.sort((a,b)=>a-b)[Math.floor(cote.length*.7)]+HAUT
+ for(const p of [S,O]){
   const debut=RECUL*.9
   for(let s=debut;s<p.L-.6;s+=1.2){const e=Math.min(p.L-.6,s+1.2),[ax,az]=p.p(s,RECUL),[bx,bz]=p.p(e,RECUL),[cx,cz]=p.p(s,RECUL-.07),[dx,dz]=p.p(e,RECUL-.07),a=sol(...p.p(s,RECUL+.3))-.5,b=sol(...p.p(e,RECUL+.3))-.5
    quad([ax,a,az],[bx,b,bz],[bx,h,bz],[ax,h,az]);quad([cx,a,cz],[dx,b,dz],[dx,h,dz],[cx,h,cz]);quad([ax,h,az],[bx,h,bz],[dx,h,dz],[cx,h,cz])}}
@@ -18,7 +19,7 @@ export function abords(racine){
  // le vers, centré derrière le poing vu depuis l'entrée voûtée
  const c=document.createElement('canvas');c.width=2048;c.height=160;const x=c.getContext('2d');x.font='italic 600 104px "Cormorant Garamond", Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#b99a4b';x.fillText('Tu rêvais d’être libre et je te continue…',1024,82,1990)
  const t=new T.CanvasTexture(c);t.colorSpace='srgb';t.anisotropy=8
- const long=9.6,s0=7.4,pt=(s,y)=>{const [a,b]=S.p(s,RECUL+.02);return [a,y,b]},y0=S.haut-1.02,y1=y0+long*160/2048
+ const long=9.6,s0=7.4,pt=(s,y)=>{const [a,b]=S.p(s,RECUL+.02);return [a,y,b]},y0=S.haut-.98,y1=y0+long*160/2048
  const gauche=s0-long/2,q=[pt(gauche,y0),pt(gauche+long,y0),pt(gauche+long,y1),pt(gauche,y1)]
  // sens de lecture vu depuis la pelouse
  const lu=S.d[0]*S.n[1]-S.d[1]*S.n[0]>0?[0,0,1,0,1,1,0,1]:[1,0,0,0,0,1,1,1]
