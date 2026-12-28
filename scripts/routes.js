@@ -56,14 +56,8 @@ export const bati=[[[-35.3,57.4],[-21.7,54.3],[18.6,11.2],[9.7,2.9],[-28.0,43.2]
 const dansBati=(x,z)=>bati.some(q=>{let r=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const [a,b]=q[i],[c,d]=q[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)r=!r}return r})
 export function walkable(k,stop,x,z){
  if(k==='f'&&dansBati(x,z))return false
- if(k==='f'&&stop===5){
-  const r=Math.hypot(x+54,z-25.2)
-  return (r>=1.94&&r<3.65)||(Math.abs(x+54)<1.42&&z>19.6&&z<=23.2)
- }
- if(k==='f'&&stop===6){
-  const r=Math.hypot(x-78.452,z-28.6636)
-  return r>=1.13&&r<5.13
- }
+ // autour des sculptures : libre, sans entrer dans l'œuvre
+ if(k==='f'&&(Math.hypot(x+54.07,z-26.36)<1.7||Math.hypot(x-77.48,z-29.15)<1.2))return false
  if(k==='z'&&stop===5){
   const u=Math.abs(x+19),v=Math.abs(z+149.5)
   return Math.max(u,v)>3.85&&Math.hypot(u,v)<14
@@ -79,13 +73,13 @@ export function eye(k,stop,x,z,period){
  if(k==='z'&&stop>=5)return solz(x,z)+1.65
  if(k==='m')return 2.44+Math.max(0,1-Math.hypot(x,z)/6)*.58
  if(k==='p')return z>10?1.65:1.99
- if(k==='f'&&stop!==6)return sol(x,z)+(stop===5?1.71:1.65)
+ if(k==='f')return sol(x,z)+1.65
  return trail[k][stop][1][1]
 }
 
 trail.f.push(
- ['Le mémorial',[-54.5,1.71+4.32,21.78],[-54,1.58+4.32,25.2],'En 2002, Roger Arékian donne un visage au souvenir de Louis Delgrès. Faites quelques pas sur le côté pour découvrir le profil du portrait.'],
- ['Le poing levé',[75.5643,1.65+15.34,25.4664],[78.452,1.58+15.34,28.6636],'Le poing mesure 3 m. La caméra est à 1,65 m du sol. Le paysage reprend le panorama de REV. Depuis le mémorial, le poing se trouve à environ 132 m à vol d’oiseau vers l’est.'])
+ ['Le mémorial',[-58.2,5.97,28.6],[-54.07,5.5,26.36],'En 2002, Roger Arékian donne un visage au souvenir de Louis Delgrès. Il regarde vers la mer. Faites quelques pas sur le côté pour découvrir le profil du portrait.'],
+ ['Le poing levé',[72.6,16.6,23.9],[77.48,16.9,29.15],'Le poing mesure 3 m. Derrière lui, le vers de Paul Éluard court sur la palissade, le long du parapet. Depuis le mémorial, le poing se trouve à environ 132 m à vol d’oiseau vers l’est.'])
 trail.z.push(['La cour à cannes',[17.2,-.27,-106.9],[5,.0,-121.6],'Les wagons passent à la bascule avant le moulin. Le local de pesée est conservé. Les halles, les rails et le wagon sont restitués.'],
  ['Dans la canne',[118,1.3,-52],[110.9,1.35,-61.7],'Vers 1870, le propriétaire demande soixante travailleurs indiens. Ils coupent aux côtés des ouvriers créoles. La place du carré est supposée, d’après le tracé visible sur la photo aérienne des années 1950.'])
 export const visitTrail=(k,era,both)=>k==='z'&&(!era||both)?trail.z.slice(0,-2):k==='f'&&(era||both)?trail.f.slice(0,5):trail[k]

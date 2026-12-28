@@ -17,7 +17,7 @@ function fort(old){
  <polygon points="${trace(enceinte)}" fill="#e1dfbc"/>
  ${murs.map(m=>`<polyline points="${trace(m)}" fill="none" stroke="#435951" stroke-width="3.4" stroke-linejoin="round"/><polyline points="${trace(m)}" fill="none" stroke="#fff4dd" stroke-width=".8"/>`).join('')}
  ${[old?bati[0]:[[-35.3,57.1],[-21.8,54.0],[-6.2,37.3],[-14.7,29.4],[-27.9,43.5],[-37.9,45.8]],...bati.slice(1)].map(q=>`<polygon points="${trace(q)}" fill="#c58b63" stroke="#634939" stroke-width=".6"/>`).join('')}
- ${old?repeat(5,i=>rect(-82,122+7.2*i,8,2,'#395c59')):'<circle cx="78.452" cy="28.6636" r="5.8" fill="#bac39c" stroke="#435951" stroke-width="1.2"/><circle cx="-54" cy="25.2" r="6" fill="#f3edda" stroke="#9e9179" stroke-width="1.6"/>'}`
+ ${old?repeat(5,i=>rect(-82,122+7.2*i,8,2,'#395c59')):'<circle cx="77.48" cy="29.15" r="5.8" fill="#bac39c" stroke="#435951" stroke-width="1.2"/><circle cx="-54.07" cy="26.36" r="6" fill="#f3edda" stroke="#9e9179" stroke-width="1.6"/>'}`
 }
 function mill(old){
  return `<g stroke-width=".25">
