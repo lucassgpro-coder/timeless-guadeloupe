@@ -4,6 +4,7 @@ import * as T from './three.mjs'
 import {workshop} from './landscape.js'
 import {vie} from './vie.js'
 import {fort,POING,VISAGE} from './fort.js'
+import {zevallos} from './zevallos.js'
 import {sol} from './hauteurs.js'
 const {cos,sin,PI,abs}=Math
 function joint(parent,x,y,z){
@@ -353,7 +354,7 @@ function dress(group,key){
 
 export function cast(scene,key,past,model){
  // Beauport : personnages, gestes et train issus de la reconstitution des années 1950.
- const relief=key==='f'?fort(scene,model,past):null
+ const relief=key==='f'?fort(scene,model,past):key==='z'?zevallos(scene,model,past):null
  if(past&&relief)return {group:relief.figures,update:relief.update}
  if(past&&key==='b'){const v=vie(scene,model);v.update(0);return {group:v.groupe,update:v.update}}
  const group=joint(scene,0,0,0),people=[]

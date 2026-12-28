@@ -105,7 +105,7 @@ export function createGuide({state,focus,reset,walk,jump,next}){
    if($('#domainView'))$('#domainView').onclick=()=>{
     focus({from:[144,102,7],at:[-11,4,-68]})
    }
-   if($('#stackTop'))$('#stackTop').onclick=()=>focus({from:[-15.15,21.9,-145.9],at:[-19,16.58,-149.5]})
+   if($('#stackTop'))$('#stackTop').onclick=()=>focus({from:[-14.05,23.8,-144.9],at:[-19,17,-149.5]})
    if(state().flat&&key==='z'){
     if(selected===5)$('#fallback').src='assets/cheminee.webp'
     else $('#fallback').src='assets/z'+era+(selected===4||selected===2?'-detail':'')+'.webp'
