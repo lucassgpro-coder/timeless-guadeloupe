@@ -111,9 +111,9 @@ export function fort(scene,modele,passe){
     const inn=[[w,0]],out=[[w+.34,0]];for(let i=0;i<=n;i++){inn.push(arc(w,w*.85,i));out.push(arc(w+.34,w*.85+.36,i))}inn.push([-w,0]);out.push([-w-.34,0])
     const pan=(faces,m)=>{const a=[],t=[];for(const q of faces)for(const i of [0,1,2,0,2,3]){a.push(...p(...q[i]));t.push((q[i][0]+q[i][1])*.5,q[i][2]*.5)}const b=new T.BufferGeometry;b.setAttribute('position',new T.BufferAttribute(new Float32Array(a),3));b.setAttribute('uv',new T.BufferAttribute(new Float32Array(t),2));b.computeVertexNormals();const o=new T.Mesh(b,m);o.castShadow=o.receiveShadow=true;racine.add(o)}
     const pierre=and?and.clone():new T.MeshStandardMaterial({color:0x5b5851});pierre.side=2;const F=[],N=[]
-    for(let i=0;i<inn.length-1;i++){const [a,b]=inn[i],[c,d]=inn[i+1],[e,h]=out[i],[k,l]=out[i+1];F.push([[a,1.66,b],[e,1.66,h],[k,1.66,l],[c,1.66,d]],[[a,1.66,b],[c,1.66,d],[c,1.3,d],[a,1.3,b]],[[e,1.66,h],[k,1.66,l],[k,.8,l],[e,.8,h]]);N.push([[0,1.40,0],[a,1.40,b],[c,1.40,d],[0,1.40,0]])}
+    for(let i=0;i<inn.length-1;i++){const [a,b]=inn[i],[c,d]=inn[i+1],[e,h]=out[i],[k,l]=out[i+1];F.push([[a,2.2,b],[e,2.2,h],[k,2.2,l],[c,2.2,d]],[[a,2.2,b],[c,2.2,d],[c,1.9,d],[a,1.9,b]],[[e,2.2,h],[k,2.2,l],[k,1.2,l],[e,1.2,h]]);N.push([[0,1.98,0],[a,1.98,b],[c,1.98,d],[0,1.98,0]])}
     pan(F,pierre);pan(N,new T.MeshBasicMaterial({color:0x0b0a08,side:2}))
-    pan([[[w,1.7,0],[w+.95,2.35,0],[w+.95,2.35,2.35],[w,1.7,2.35]]],new T.MeshStandardMaterial({color:0x33241a,roughness:.95,side:2}))
+    pan([[[w,2.24,0],[w+.95,2.8,0],[w+.95,2.8,2.35],[w,2.24,2.35]]],new T.MeshStandardMaterial({color:0x33241a,roughness:.95,side:2}))
    }
    const X={Chargeur:0,Servant:4,Chef:8,Officier:12,Garde:16,Cuisiniere:20,Cartouches:24,Marcheur:28,Porteuse:32},data=await charger('/modeles/fort-vie.glb')
    for(const [decal,P] of [[0,{Chargeur:[...lieu(12.51,5.55),cap(0,1)],Servant:[...lieu(10.85,9.5),cap(.85,-.35)],Chef:[...lieu(12.25,11.15),cap(0,-1)],Officier:[...lieu(16.2,5.15),cap(.18,-1)],Garde:[-62,90.5,2.4],Cuisiniere:[-23.0,80.05,.75],Cartouches:[-18.1,75.55,.1],Marcheur:'a',Porteuse:'b'}],[2.6,{Chargeur:[...lieu(26.9,3.9),cap(0,1)],Servant:[...lieu(28.2,6.8),cap(-.8,-.3)],Chef:[...lieu(19.45,8.2),cap(0,-1)],Garde:[...lieu(30.4,9.4),cap(-.4,-.8)],Cartouches:[-16.8,75.55,-.1],Marcheur:'c',Porteuse:'d'}],[1.3,{Marcheur:'e',Porteuse:'f'}],[3.9,{Marcheur:'g',Porteuse:'h'}]]){
@@ -130,7 +130,7 @@ export function fort(scene,modele,passe){
  })().catch(e=>console.warn('Fort',e))
  // rondes dans la cour : aller, demi-tour, retour
  const R={a:[[-38,66],[-8,44],1.2,0],c:[[-38,66],[-8,44],1.2,1.5],b:[[-30,94],[-14,70],1.05,0],d:[[-46,92],[-30,72],1.05,8],
-  e:[[28.8,87.1],[64,110],.95,6.4,1],f:[[28.8,87.1],[64,110],.95,4.1,1],g:[[28.8,87.1],[64,110],.95,1.9,1],h:[[28.8,87.1],[64,110],.95,11,1]}
+  e:[[29.9,87.5],[64,110],.95,6.4,1],f:[[29.9,87.5],[64,110],.95,4.1,1],g:[[29.9,87.5],[64,110],.95,1.9,1],h:[[29.9,87.5],[64,110],.95,11,1]}
  return {figures:gens,update(t){
   if(!pret)return
   for(const o of gens.children)o.visible=!!o.userData.sortie===etat.sortie
