@@ -3,7 +3,10 @@ import * as T from './three.mjs'
 import {GLTFLoader,MeshoptDecoder} from './three.mjs'
 import {workshop} from './landscape.js'
 import {abords} from './lookout.js'
+import {garnison,CANONS} from './garnison.js'
 import {sol,relief,arbres,etat,champSol} from './hauteurs.js'
+// Position de la caméra, tenue à jour par la visionneuse
+export const regard=new T.Vector3
 // Altitude du sol au pied des deux sculptures
 export const POING=15.28,VISAGE=4.35
 const PI=Math.PI,cache={}
@@ -92,7 +95,7 @@ export function fort(scene,modele,passe){
   if(o.name==='Terrain_REV'||/Abords_interpret/.test(o.name)||o.position.y===-20)o.visible=false
   else if(o.position.y===-19.5){o.position.set(-2800,-36.55,900);o.scale.set(9,6,1)}
  }
- const lecteurs=[],marcheurs=[],leger=innerWidth<760;let pret=false
+ const lecteurs=[],marcheurs=[],leger=innerWidth<760;let pret=false,troupe=null
  ;(async()=>{
   const g=(await lire(await charger('/modeles/fort-'+(passe?'1802':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg')
   let canon,nappe;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&(o.name==='Relief_fort'||o.parent.name==='Relief_fort')&&/^Sol_/.test(o.material.name)){relief(o);nappe=o}})
@@ -104,10 +107,11 @@ export function fort(scene,modele,passe){
    matieresSol(m,herbe)
   })
   relever(g,passe);racine.add(g);if(nappe)gazon(racine,nappe,champSol(),leger);if(!passe)abords(racine)
-  const place=(o,l)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i)})}
+  const place=(o,l,garde)=>{o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=i.receiveShadow=true;i.frustumCulled=false;racine.add(i);garde?.push(i)})}
   // les frégates remplacent les navires schématiques
   if(fregate){fregate.position.set(0,0,0);fregate.traverse(o=>{o.castShadow=false});for(let i=0;i<3;i++){const n=scene.getObjectByName('Navire_'+i);if(n){n.clear();n.add(fregate.clone())}}}
-  if(canon){canon.position.set(0,0,0);place(canon,[5,12.2,19.4,26.6,33.8].map((s,i)=>{const [x,z]=lieu(s,i===1?9.25:5.85);return [x,1.05,z,cap(0,-1),1.6]}))}
+  const pieces=[5,12.2,19.4,26.6,33.8].map((s,i)=>{const [x,z]=lieu(s,i===1?9.25:5.85);return [x,1.05,z,cap(0,-1),i%2?0:1]}),corps=[]
+  if(canon){for(const [x,z,a,t] of CANONS)pieces.push([x,sol(x,z)+.02,z,a,t]);canon.position.set(0,0,0);place(canon,pieces.map(([x,y,z,a])=>[x,y,z,a,1.6]),corps)}
   // arbres en panneaux croisés
   panneaux(arbres[passe?'passe':'actuel'].filter((_,i)=>!leger||i%2),place)
   if(passe){
@@ -144,6 +148,8 @@ export function fort(scene,modele,passe){
     const c=glb.animations[0];c.tracks=c.tracks.filter(t=>noms.has(t.name.slice(0,t.name.lastIndexOf('.'))));const m=new T.AnimationMixer(b);m.clipAction(c).play();lecteurs.push([m,decal,b]);b.userData.sortie=P.Marcheur>'d';gens.add(b)
    }
   }
+  if(passe){const m=new T.Object3D,reculer=(i,d)=>{const [x,y,z,a]=pieces[i];m.position.set(x-Math.sin(a)*d,y,z-Math.cos(a)*d);m.rotation.set(0,a,0);m.scale.setScalar(1.6);m.updateMatrix();for(const c of corps){c.setMatrixAt(i,m.matrix);c.instanceMatrix.needsUpdate=true}}
+   const f=new T.Object3D;f.name='Foule_1802';f.userData.foule=true;gens.add(f);troupe=await garnison(f,gens,pieces,reculer,leger)}
   pret=true
  })().catch(e=>console.warn('Fort',e))
  // rondes dans la cour : aller, demi-tour, retour
@@ -151,7 +157,8 @@ export function fort(scene,modele,passe){
   e:[[29.9,87.5],[64,110],.95,6.4,1],f:[[29.9,87.5],[64,110],.95,4.1,1],g:[[29.9,87.5],[64,110],.95,1.9,1],h:[[29.9,87.5],[64,110],.95,11,1]}
  return {figures:gens,update(t){
   if(!pret)return
-  for(const o of gens.children)o.visible=!!o.userData.sortie===etat.sortie
+  for(const o of gens.children)if(!o.isMesh)o.visible=o.userData.foule||!!o.userData.sortie===etat.sortie
+  troupe?.image(t,regard)
   for(const [m,d,b] of lecteurs)if(b.visible)m.setTime((t+d)%6)
   for(const [q,k,d] of marcheurs){const [[a,b],[c,e],v,s,seul]=R[k];if(!!seul!==etat.sortie)continue;const L=Math.hypot(c-a,e-b);let u=(t*v+s)%(seul?L:2*L);const r=u>L;if(r)u=2*L-u;const x=a+(c-a)*u/L,z=b+(e-b)*u/L;q.position.set(x,sol(x,z)+.03,z);q.rotation.y=Math.atan2(c-a,e-b)+(r?PI:0)}
  }}
