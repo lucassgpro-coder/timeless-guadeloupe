@@ -62,6 +62,13 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 - Vêtements et outils des engagés : arrêté du 16 novembre 1855, Revue coloniale, décembre 1856
 - Supposé : halles, voies, locomotive, wagons, charrette, champs, allée de palmiers, peinture de la maison, turbans et couleurs, place de chacun
 
+## Trains de la canne
+
+- Tracés : relevés sur la carte IGN Guadeloupe 1955 (service EDUGEO) et, hors de son emprise (nord d'Anse-Bertrand, abords de Gardel), sur les photographies aériennes IGN 1950-1965
+- Contrôle : 39,8 km relevés pour Beauport, contre 41 km de voies principales en octobre 1947
+- Dates, longueurs, écartements : Thomas Kautzor, The Railways of Guadeloupe, International Steam, 2013 et 2014. Zévallos, 1er mars 1870 : Maisons Créoles
+- Non trouvé : tracé de Zévallos, dates des lignes de Blanchet et de Gardel, étapes de construction de Beauport entre 1866 et 1928. Ces lignes sont en tirets aux époques concernées
+
 ## Fort Delgrès, mai 1802
 
 - Relief et remparts : LiDAR HD de l'IGN. État actuel : orthophotographie de l'IGN

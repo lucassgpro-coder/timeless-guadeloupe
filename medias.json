@@ -1,5 +1,5 @@
 {
- "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/976eb7ae-8a76-4c2d-82d9-67a7c5d28ac3.zip",
+ "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/1e2591e6-989a-42fd-bd12-7e85adbfed31.zip",
  "scripts": {
   "garnison.js": "scripts/garnison.js",
   "foule.js": "scripts/foule.js",
@@ -174,156 +174,276 @@
   },
   "films/fort-1.jpg": {
    "de": 128727320,
-   "taille": 142945,
-   "sha1": "04ebb3112e0eadda2386f8e3479f1089b33e5e66"
+   "taille": 135360,
+   "sha1": "1e899bbcc04215b2d0d56390f0d3fc253c3fe7cb"
   },
   "films/fort-1.mp4": {
-   "de": 128870311,
-   "taille": 509451,
-   "sha1": "08dfda68cb6cce531d8c8b53abc0cda0159988ec"
+   "de": 128862726,
+   "taille": 622780,
+   "sha1": "de6ad60fe2d8122998f76c0ec4d66f7220192266"
   },
   "films/fort-2.jpg": {
-   "de": 129379808,
+   "de": 129485552,
    "taille": 187804,
    "sha1": "f83e58aca2ac8309d7dc920f6329659e62f3f3ce"
   },
   "films/fort-2.mp4": {
-   "de": 129567658,
+   "de": 129673402,
    "taille": 1829065,
    "sha1": "f978cf29eecfc648c83a673ac314d8a8e08c3c8b"
   },
   "films/fort-3.jpg": {
-   "de": 131396769,
-   "taille": 118220,
-   "sha1": "ca446c9041f2c7c9eee5815658848fce2b1ad984"
+   "de": 131502513,
+   "taille": 134561,
+   "sha1": "cb4ae431d37277d66ff5486f0491e892bdef8c00"
   },
   "films/fort-3.mp4": {
-   "de": 131515035,
-   "taille": 1686768,
-   "sha1": "33ba2eb37b4be94989090ca48562692abbad12d8"
+   "de": 131637120,
+   "taille": 1182785,
+   "sha1": "d7bf19764cab9c2e8dc7809b6b536ba244052a53"
   },
   "films/fort-delgres-1950.webp": {
-   "de": 133201861,
+   "de": 132819963,
    "taille": 608168,
    "sha1": "f421de6e1a685dd48eeb9b32155a727045b6c3de"
   },
   "films/fort-delgres-film.jpg": {
-   "de": 133810086,
-   "taille": 98708,
-   "sha1": "7467fddbb289de1bb75ad13958ba3f47962aab3c"
+   "de": 133428188,
+   "taille": 102520,
+   "sha1": "9447cca49610560833679d418a03911ae413298a"
   },
   "films/fort-delgres-film.mp4": {
-   "de": 133908851,
-   "taille": 4367805,
-   "sha1": "8b2621cf5ef146e7085262dbca85c9103dfee002"
+   "de": 133530765,
+   "taille": 5409261,
+   "sha1": "c12196413d7e6ee25484f58eef677024e2db8549"
   },
   "films/fort-vue-0.jpg": {
-   "de": 138276706,
+   "de": 138940076,
    "taille": 253000,
    "sha1": "f9cafd51984cf845a1e67a3adafdf2bfa692e3b3"
   },
   "films/fort-vue-1.jpg": {
-   "de": 138529756,
+   "de": 139193126,
    "taille": 256644,
    "sha1": "448f7e3f85ca3e92938b88b4219002471026d287"
   },
   "films/fort-vue-2.jpg": {
-   "de": 138786450,
+   "de": 139449820,
    "taille": 227630,
    "sha1": "ffc143a4b83befa2f608d6662e32049eb681038c"
   },
+  "films/murat-1.jpg": {
+   "de": 139677497,
+   "taille": 133289,
+   "sha1": "e1383916ecf42c2610672eae649fb1449e289513"
+  },
+  "films/murat-1.mp4": {
+   "de": 139810833,
+   "taille": 1379526,
+   "sha1": "80f31f36b000fa6c0d2e4fdb5ce49669596511d4"
+  },
   "films/murat-1950.webp": {
-   "de": 139014131,
+   "de": 141190410,
    "taille": 721378,
    "sha1": "21e2eeae7177b7eab32b7315be971f8218d04e0f"
   },
+  "films/murat-2.jpg": {
+   "de": 141911835,
+   "taille": 167846,
+   "sha1": "49991fa4822f6beae565fccdde499e9865883e6c"
+  },
+  "films/murat-2.mp4": {
+   "de": 142079728,
+   "taille": 685776,
+   "sha1": "359bbd9ec9df3a9c31e188b2632d7ac12e61a1ce"
+  },
+  "films/murat-3.jpg": {
+   "de": 142765551,
+   "taille": 150639,
+   "sha1": "e10e6e91dbbc5324f4ad4f33be16b002baaa0168"
+  },
+  "films/murat-3.mp4": {
+   "de": 142916237,
+   "taille": 841876,
+   "sha1": "3d60d4337554e7e10e744e1f266ed8cca3214834"
+  },
+  "films/murat-film.jpg": {
+   "de": 143758163,
+   "taille": 90604,
+   "sha1": "c0f3a9c06d26d844d733c11f33497746c1404c84"
+  },
+  "films/murat-film.mp4": {
+   "de": 143848817,
+   "taille": 4701451,
+   "sha1": "912af2ba2ca74291b9915980cfd121dabd4bb8dd"
+  },
   "films/murat-vue-0.jpg": {
-   "de": 139735560,
+   "de": 148550319,
    "taille": 222836,
    "sha1": "a197f7e0dc2d8e51293a509f4b7c8d168c8f730e"
   },
   "films/murat-vue-1.jpg": {
-   "de": 139958447,
+   "de": 148773206,
    "taille": 260880,
    "sha1": "b14bb9fa684fcf4f774748e01598a0455e886694"
   },
+  "films/petit-canal-1.jpg": {
+   "de": 149034139,
+   "taille": 143984,
+   "sha1": "b6db15e81a4e4a54a400f0ef6dc3209fc2bf9943"
+  },
+  "films/petit-canal-1.mp4": {
+   "de": 149178176,
+   "taille": 728308,
+   "sha1": "b765cbc1e4124dea49154a978aa99f5b21e6cf01"
+  },
   "films/petit-canal-1950.webp": {
-   "de": 140219384,
+   "de": 149906541,
    "taille": 878040,
    "sha1": "12305e6ffe160667ce7b0b1722c28d190a327d74"
   },
+  "films/petit-canal-2.jpg": {
+   "de": 150784634,
+   "taille": 141588,
+   "sha1": "9a6db6ad14664db12fbc0bdf25dd2e7e9a2f7271"
+  },
+  "films/petit-canal-2.mp4": {
+   "de": 150926275,
+   "taille": 362295,
+   "sha1": "90657b9cbd47506e1bd9770bea59914c29a405bf"
+  },
+  "films/petit-canal-3.jpg": {
+   "de": 151288623,
+   "taille": 147644,
+   "sha1": "0154bf3b3cf10db76872d97645deda612edd8032"
+  },
+  "films/petit-canal-3.mp4": {
+   "de": 151436320,
+   "taille": 297311,
+   "sha1": "7fc4c5c039582fc9b3e1264603894a04b9481fdd"
+  },
+  "films/petit-canal-film.jpg": {
+   "de": 151733687,
+   "taille": 142960,
+   "sha1": "396f01d3a6a3606517419754c5da06f23c7f78ae"
+  },
+  "films/petit-canal-film.mp4": {
+   "de": 151876703,
+   "taille": 3393940,
+   "sha1": "01e035227075a491a4785e08826e05c17032a947"
+  },
   "films/petit-canal-vue-1.jpg": {
-   "de": 141097481,
+   "de": 155270700,
    "taille": 283567,
    "sha1": "ab3958f67eccdb811a88f0d0506ceb75338125d7"
   },
+  "films/trianon-1.jpg": {
+   "de": 155554316,
+   "taille": 151702,
+   "sha1": "d8532f1bd1569c9a2ed9bf188d349e3a6357882e"
+  },
+  "films/trianon-1.mp4": {
+   "de": 155706067,
+   "taille": 600135,
+   "sha1": "9e36b4eaa29edc12e7c126e62944cc907a320a1c"
+  },
   "films/trianon-1950.webp": {
-   "de": 141381101,
+   "de": 156306255,
    "taille": 667928,
    "sha1": "b4d8c7d65a54fff597c53496af31fa9b0554d4ae"
   },
+  "films/trianon-2.jpg": {
+   "de": 156974232,
+   "taille": 162123,
+   "sha1": "806e0ab007b5395acbe51189fbfb8845ca90c949"
+  },
+  "films/trianon-2.mp4": {
+   "de": 157136404,
+   "taille": 517680,
+   "sha1": "3d9c64b5d8314c27f67ece4cfe38509e5635ad24"
+  },
+  "films/trianon-3.jpg": {
+   "de": 157654133,
+   "taille": 142678,
+   "sha1": "a6c552602ccf04cc657b90d25126a9f25250b8e1"
+  },
+  "films/trianon-3.mp4": {
+   "de": 157796860,
+   "taille": 775724,
+   "sha1": "b5b92f698818c305e73d715cb7ef3ac17989770b"
+  },
+  "films/trianon-film.jpg": {
+   "de": 158572636,
+   "taille": 94542,
+   "sha1": "226290037b2e16227a82ce1219df3ad1dd4ce8f2"
+  },
+  "films/trianon-film.mp4": {
+   "de": 158667230,
+   "taille": 3588013,
+   "sha1": "0eee97821b98add9d54f62446377114707a4622d"
+  },
   "films/trianon-vue-0.jpg": {
-   "de": 142049082,
+   "de": 162255296,
    "taille": 235208,
    "sha1": "d76922eafc8c29c306327343d1deea02a1ccdd5a"
   },
   "films/trianon-vue-1.jpg": {
-   "de": 142284343,
+   "de": 162490557,
    "taille": 263187,
    "sha1": "be8cfaaab0654beec428ede61ea96f3260f1a46b"
   },
   "films/zevallos-1.jpg": {
-   "de": 142547580,
+   "de": 162753794,
    "taille": 228576,
    "sha1": "a2376ab83ce701f498e9f621fc7d5aea377d8394"
   },
   "films/zevallos-1.mp4": {
-   "de": 142776206,
+   "de": 162982420,
    "taille": 2111912,
    "sha1": "19d3dc236285891d15a8c84b5f45314f3c842e01"
   },
   "films/zevallos-1950.webp": {
-   "de": 144888172,
+   "de": 165094386,
    "taille": 959462,
    "sha1": "94e68269d04a5953cda5f7ee783241e52515e9f8"
   },
   "films/zevallos-2.jpg": {
-   "de": 145847684,
+   "de": 166053898,
    "taille": 149333,
    "sha1": "9e6d690430d2b0374902cb17ade89550da0b79e2"
   },
   "films/zevallos-2.mp4": {
-   "de": 145997067,
+   "de": 166203281,
    "taille": 805406,
    "sha1": "5bfcc4892221b3cdf3ad2db00b3a1d49139e14d3"
   },
   "films/zevallos-3.jpg": {
-   "de": 146802523,
+   "de": 167008737,
    "taille": 231189,
    "sha1": "731bc0de5d1609de7e0791f9c8e93bf3a087d7c0"
   },
   "films/zevallos-3.mp4": {
-   "de": 147033762,
+   "de": 167239976,
    "taille": 1467045,
    "sha1": "aff6bae1f07761a50da5efb185761d5d4178f88c"
   },
   "films/zevallos-film.jpg": {
-   "de": 148500860,
+   "de": 168707074,
    "taille": 182383,
    "sha1": "c9550856797c915300b9ee871f5dc11403c914a9"
   },
   "films/zevallos-film.mp4": {
-   "de": 148683296,
+   "de": 168889510,
    "taille": 7087928,
    "sha1": "cf6b58cfb369abfba18dd43d1b622e2dca755f57"
   },
   "films/zevallos-vue-0.jpg": {
-   "de": 155771278,
+   "de": 175977492,
    "taille": 302795,
    "sha1": "412b48d642d0ae70e5ed6596b996cdc073768c36"
   },
   "films/zevallos-vue-1.jpg": {
-   "de": 156074127,
+   "de": 176280341,
    "taille": 301669,
    "sha1": "939a4978ba2573d5bfbcd57def819db8799bdaef"
   }
