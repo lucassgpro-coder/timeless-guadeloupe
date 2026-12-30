@@ -87,6 +87,26 @@ header .btn{min-height:42px;padding:0 17px;font-size:15px}
 .lisiere button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lisiere em{position:absolute;bottom:58px;left:var(--x);font:500 14px/1 DM,sans-serif;background:#082632ef;color:#fff;padding:9px 14px;border-radius:20px;transform:translateX(calc(-100% - 14px));white-space:nowrap}
 .lisiere em+em{background:#ecca90;color:#0a232e;transform:translateX(14px)}
+.railsb{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 11px;border-radius:11px;border:1px solid #fff4;background:#082632f0;color:#f7f4ec;font:500 15px/1 DM,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.railsb svg{width:22px;height:22px;fill:none;stroke:#ecca90;stroke-width:1.8;stroke-linecap:round;flex:none}
+.railsb:hover,.railsb[aria-pressed=true]{background:#ecca90;color:#0a232e}.railsb:hover svg,.railsb[aria-pressed=true] svg{stroke:#0a232e}
+.rails{position:absolute;z-index:700;right:24px;top:80px;width:372px;max-height:calc(100% - 250px);overflow:auto;background:#082632f7;color:#f3f0e6;border:1px solid #fff3;border-radius:14px;padding:15px 17px 14px;font:400 15px/1.5 DM,Arial,sans-serif;box-shadow:0 8px 34px #04131a70;text-align:left}
+.rails[hidden]{display:none}
+.rails header{position:static;display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;padding:0;height:auto;min-height:0;background:none;border:0;backdrop-filter:none}.rails h3{margin:0;font:600 18px/1.2 DM,Arial,sans-serif;color:#fff}
+.rails header button{width:40px;height:40px;margin:-8px -9px -8px 0;border:0;background:none;color:#d3dfdb;font-size:23px;cursor:pointer;border-radius:50%}
+.rails .ep{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 11px}
+.rails .ep button{min-height:36px;padding:0 10px;border:1px solid #fff3;border-radius:9px;background:none;color:#e6ebe6;font:500 14px/1 DM,Arial,sans-serif;cursor:pointer}
+.rails .ep button:hover{background:#ffffff1c}.rails .ep button[aria-pressed=true]{background:#ecca90;color:#0a232e;border-color:#ecca90}
+.rails p{margin:0 0 10px;color:inherit;font-size:15px;line-height:1.5}
+.rails ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 15px;margin:0 0 8px;padding:0;font-size:14px}.rails li{display:flex;align-items:center;gap:7px;margin:0}.rails li.off{opacity:.38}
+.rails li i{width:13px;height:13px;border-radius:3px;background:var(--c)}
+.rails .cle{display:flex;flex-wrap:wrap;gap:4px 17px;font-size:13.5px;color:#c9d6d2;margin:0 0 6px}.rails .cle span{display:flex;align-items:center;gap:7px}.rails .cle i{width:26px;height:0;border-top:3px solid #f3f0e6}.rails .cle i.inc{border-top-style:dashed}
+.rails details{font-size:14px;border-top:1px solid #fff2;padding-top:8px}.rails summary{cursor:pointer;color:#ecca90;min-height:26px}.rails details p{font-size:14px;margin:7px 0 0}.rails a{color:#ecca90}
+.leaflet-tooltip.railinfo{background:#082632;color:#f3f0e6;border:1px solid #fff4;border-radius:9px;font:400 14px/1.4 DM,Arial,sans-serif;padding:8px 11px;white-space:normal;width:max-content;max-width:250px;box-shadow:0 4px 18px #04131a80}.railinfo:before{display:none}.railinfo b{display:block;color:#ecca90}
+.railu i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:var(--c);border:2px solid #071e27;border-radius:2px}
+.railu span{display:none;position:absolute;left:11px;top:-11px;font:500 13px/1.6 DM,Arial,sans-serif;color:#fff;white-space:nowrap;text-shadow:0 0 3px #04131a,0 0 6px #04131a,0 1px 2px #04131a}.railnoms .railu span{display:block}
+#fond>.railsb{position:absolute;right:24px;top:24px;z-index:600}
+@media(max-width:850px){#carte:has(.rails:not([hidden])) .zoom{opacity:0;pointer-events:none}#fond>.railsb{right:12px;top:12px;min-height:40px;font-size:14px}.rails{left:8px;right:8px;bottom:30px;top:auto;width:auto;max-height:min(62%,340px);padding:11px 13px;font-size:14px}.rails p{font-size:14px;margin-bottom:8px}.rails h3{font-size:16px}.rails .ep{flex-wrap:nowrap;overflow-x:auto;margin-inline:-13px;padding-inline:13px;scrollbar-width:none}.rails .ep button{flex:none}}
 
 
 .integre,.integre body{height:100%;overflow:hidden;background:#04151d}.integre body>:not(#lecteur){display:none!important}#lecteur video{display:block;width:100vw;height:100dvh;object-fit:contain}#lecteur a{position:fixed;top:12px;left:12px;background:#082632d9;color:#fffaf0;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:20px;border:1px solid #fff3}#lecteur b{color:var(--gold);font-weight:600}
@@ -244,7 +264,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
  <div id="accueil">
   <h1>Voyez les monuments de Guadeloupe comme ils étaient.</h1>
   <p class="lead">Trois films courts montrent la vie sur place. Sur la carte, choisissez un lieu : la photo aérienne des années 1950 vient recouvrir la vue d’aujourd’hui.</p>
-  <div class="affiches" role="group" aria-label="Les trois films">
+  <div class="affiches" role="group" aria-label="Les films">
    <button data-cinema="fort-delgres"><img src="/films/fort-1.jpg" alt=""><span><b>Fort Delgrès</b>Mai 1802</span></button>
    <button data-cinema="zevallos"><img src="/films/zevallos-1.jpg" alt=""><span><b>Zévallos</b>Vers 1875</span></button>
    <button data-cinema="beauport"><img src="/films/beauport-1.jpg" alt=""><span><b>Beauport</b>Années 1950</span></button>
