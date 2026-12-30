@@ -277,7 +277,7 @@ export function visit(container,key,onLost,project){
   const ombres=key==='f'&&innerWidth<760?4:10
   for(const i of split?[0,1]:[epoch]){
    const cast=versions[i]?.people
-   if(/[pmt]/.test(key))versions[i].scene.fog.density=.0011
+   if(/[pmtf]/.test(key))versions[i].scene.fog.density=.0011
    if(!cast)continue
    if(key==='z'){
     const {keyLight:light,shadow}=versions[i]
