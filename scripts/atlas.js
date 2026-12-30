@@ -182,7 +182,7 @@ function update(){
  if(f){$('#film span').textContent='Voir le film, '+f.date.toLowerCase();$('#propvoir img').src='films/'+f.scenes[2][0]+'.jpg';$('#propvoir b').textContent='Voir la vie ici, '+f.date.toLowerCase();$('#propvoir small').textContent='Film de 33 s et 3 scènes'}
  if(visiting){
    $('#tourlocation').textContent=current.area;$('#tourname').textContent=current.name
-   $('#rightLabel').textContent=current.k==='p'?'Après 1844':current.period
+   $('#rightLabel').textContent=current.period
    refresh()
  }else plot()
 }
