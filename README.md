@@ -8,13 +8,13 @@ En ligne : https://timeless-guadeloupe.lucassg-pro.workers.dev
 
 - `index.html` : la page du projet (carte satellite, films, comparateur)
 - `carte.html` : la carte 3D, servie à l'adresse `/carte`
-- `scripts/` : les fichiers de la carte V7 modifiés, plus les nouveaux : `domaines.js`, `domaines-lieux.js` et `domaines-murat.js` (Petit-Canal vers 1845, Murat en 1839, Roussel-Trianon vers 1865), `garnison.js` (la garnison de 1802), `foule.js` (personnages animés cuits dans Blender), `fumee.js` (fumées), `recits.js` (sources et hypothèses des films), `vie.js` (Beauport, années 1950), `zevallos.js` et `zevallos-sol.js` (Zévallos, vers 1875), `fort.js` (le fort réel et sa garnison), `hauteurs.js` (altitudes et tracé des remparts), et `commun.js` (lecteur de films et fond de carte, partagé par les deux pages)
+- `scripts/` : les fichiers de la carte V7 modifiés, plus les nouveaux : `domaines.js`, `domaines-lieux.js` et `domaines-murat.js` (Petit-Canal vers 1845, Murat en 1839, Roussel-Trianon vers 1865), `domaines-pap.js`, `domaines-pap-murs.js`, `domaines-bt.js` et `domaines-gm.js` (Pointe-à-Pitre et Basse-Terre vers 1910, Grosse-Montagne dans les années 1950), `garnison.js` (la garnison de 1802), `foule.js` (personnages animés cuits dans Blender), `fumee.js` (fumées), `recits.js` (sources et hypothèses des films), `vie.js` (Beauport, années 1950), `zevallos.js` et `zevallos-sol.js` (Zévallos, vers 1875), `fort.js` (le fort réel et sa garnison), `hauteurs.js` (altitudes et tracé des remparts), et `commun.js` (lecteur de films et fond de carte, partagé par les deux pages)
 - `medias.json` : la liste des films et des modèles 3D, avec leur empreinte
 - `app.html`, `sw.js`, `manifest.webmanifest` : le prototype d'application
 
 ## Les films
 
-Chaque lieu a un film de 33 s et trois scènes. Lien à partager ou à intégrer dans une iframe : `/?film=fort-delgres`, `/?film=zevallos`, `/?film=beauport`. Les lecteurs ne proposent pas de téléchargement.
+Chaque lieu a un film de 33 s et trois scènes. Lien à partager ou à intégrer dans une iframe : `/?film=fort-delgres`, `/?film=zevallos`, `/?film=beauport`, `/?film=pointe-a-pitre`, `/?film=basse-terre`, `/?film=grosse-montagne`. Les lecteurs ne proposent pas de téléchargement.
 
 Le Worker Cloudflare `timeless-guadeloupe` lit ces fichiers sur la branche `main`. Une modification est en ligne en 5 minutes environ. La branche `essai` sert aux aperçus.
 
@@ -61,6 +61,26 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 - Chemin de fer du 1er mars 1870, bascule, demande de 60 engagés indiens : Maisons Créoles
 - Vêtements et outils des engagés : arrêté du 16 novembre 1855, Revue coloniale, décembre 1856
 - Supposé : halles, voies, locomotive, wagons, charrette, champs, allée de palmiers, peinture de la maison, turbans et couleurs, place de chacun
+
+## Pointe-à-Pitre, vers 1910
+
+- Rues et parcelles : Parcellaire Express, comparé aux photographies aériennes IGN 1950-1965. Relief : LiDAR HD
+- Halle et fontaine de 1874, place de la Victoire, théâtre et kiosque, port : Inventaire général, notices IA97100207, 208, 204, 881 et 211
+- Maison Karukéra (vue d'aujourd'hui) : Gaussian splatting de Lucas Sousseing, 357 000 points gardés sur 1,08 million, calé en position, orientation et échelle sur le LiDAR HD (écart médian des toits et des murs : environ 0,2 m). Affiché par `splat.js`. L'arrière, hors du champ du relevé, est un volume simple. Date discutée : 1927 (Département) ou 1827 (Caraib Creole News, citant la présidente du Comité du tourisme)
+- Types de maisons : Sites et Monuments (maison natale de Saint-John Perse), Patrimoine pointois (maisons en fer et brique)
+- Supposé : dessin, hauteur et couleur de chaque façade, étals, marchandises, goélettes, dessin du kiosque, église simplifiée, vêtements, place de chacun
+
+## Basse-Terre, vers 1910
+
+- Rivage : photographie aérienne IGN des années 1950. Rues et parcelles : Parcellaire Express
+- Marché de 1892 et cours Nolivos : Inventaire général, notices IA97100968 et IA97100994. Maison type : IA97100939
+- Supposé : trait de côte de 1910, dimensions des pavillons, longueur de l'appontement, façades, bateaux, cathédrale simplifiée, vêtements, place de chacun
+
+## Grosse-Montagne, années 1950
+
+- Halles, cheminée, chemins et maisons : photographie aérienne IGN des années 1950
+- Histoire : Maisons Créoles, ville du Lamentin. Aujourd'hui : BD TOPO (bâtiments en ruine) et LiDAR HD (arbres)
+- Supposé : hauteurs (estimées d'après les ombres), machines, rails de la cour, locomotive, façades, vêtements, place de chacun
 
 ## Trains de la canne
 

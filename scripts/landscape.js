@@ -1,7 +1,7 @@
 import * as T from './three.mjs'
 const {cos,sin,PI,abs,sqrt,max,min}=Math, tau=2*PI
-export const radius={p:19,z:16,m:40,t:63,b:69,f:128}
-export const ground={p:-.04,z:.49,m:.79,t:-.06,b:-.06,f:-8.5}
+export const radius={p:19,z:16,m:40,t:63,b:69,f:128,a:62,c:62,g:66}
+export const ground={p:-.04,z:.49,m:.79,t:-.06,b:-.06,f:-8.5,a:0,c:0,g:0}
 function random(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
 export function geom(){
  const vertices=[],colors=[],indices=[]
@@ -99,6 +99,10 @@ export function outdoors(scene,key,past,refresh){
  const parent=new T.Group();scene.add(parent)
  const r=random(key.charCodeAt(0)*47),R=radius[key],Y=ground[key],fort=key==='f'
  const dispose=sky(parent,refresh,key)
+ if('acg'.includes(key)){          // villes et Grosse-Montagne : tout le décor vient du modèle réel
+  const sol=new T.Group();sol.name='Terrain_REV';parent.add(sol);scene.fog={isFogExp2:true,color:new T.Color(0xdfe6e0),density:.0011}
+  return {parent,dispose,finish(){}}
+ }
  const trees=geom(),grass=geom(),cane=geom(),scale=R>50?2.45:1
  const far=fort?640:key==='z'?435:R*2+165
  const terrain=new T.PlaneGeometry(far*2,far*2,148,148);terrain.rotateX(-PI/2)

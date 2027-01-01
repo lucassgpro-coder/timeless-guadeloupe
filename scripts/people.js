@@ -356,8 +356,8 @@ function dress(group,key){
 
 export function cast(scene,key,past,model){
  // Beauport : personnages, gestes et train issus de la reconstitution des années 1950.
- const relief=key==='f'?fort(scene,model,past):key==='z'?zevallos(scene,model,past):/[pmt]/.test(key)?domaine(scene,model,past,key):null
- if(relief&&(past||key==='t'))return {group:relief.figures,update:t=>relief.update(t,regard)}
+ const relief=key==='f'?fort(scene,model,past):key==='z'?zevallos(scene,model,past):/[pmtacg]/.test(key)?domaine(scene,model,past,key):null
+ if(relief&&(past||/[tacg]/.test(key)))return {group:relief.figures,update:t=>relief.update(t,regard)}
  if(past&&key==='b'){const v=vie(scene,model);v.update(0);return {group:v.groupe,update:v.update}}
  const group=joint(scene,0,0,0),people=[]
  group.name='Figures_interprétées'
