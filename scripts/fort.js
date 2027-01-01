@@ -11,7 +11,9 @@ export const regard=new T.Vector3
 export const POING=15.28,VISAGE=4.35
 const PI=Math.PI,cache={}
 export const charger=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Fort indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
-export const lire=d=>new Promise((ok,non)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(d.slice(0),'',ok,non))
+// Les modèles des villes sont comprimés en gzip (.glz)
+export const ouvrir=async d=>{const o=new Uint8Array(d,0,2);return o[0]===31&&o[1]===139?new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():d.slice(0)}
+export const lire=async d=>{const b=await ouvrir(d);return new Promise((ok,non)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(b,'',ok,non))}
 export function image(u,srgb=true){const t=new T.Texture(),i=new Image();if(srgb)t.colorSpace='srgb';t.wrapS=t.wrapT=1000;t.anisotropy=8;i.onload=()=>{t.image=i;t.needsUpdate=true};i.src=u;return t}
 // De près, l'image aérienne ne donne plus que la teinte générale : herbe, terre et pierre viennent de textures photographiées. Brume bleutée au loin.
 const BRUME=`#ifdef USE_FOG

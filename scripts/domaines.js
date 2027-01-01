@@ -1,11 +1,17 @@
-// Petit-Canal vers 1845, Murat en 1839, Roussel-Trianon vers 1865 : relief LiDAR HD de l'IGN, bâtiments, champs et population (Blender).
+// Petit-Canal vers 1845, Murat en 1839, Roussel-Trianon vers 1865, Pointe-à-Pitre et Basse-Terre vers 1910, Grosse-Montagne dans les années 1950 : relief LiDAR HD de l'IGN, bâtiments, champs et population (Blender).
 import * as T from './three.mjs'
 import {charger,lire,image,matieresSol,panneaux,brume,gazon} from './fort.js'
 import {foule} from './foule.js'
 import {fumees} from './fumee.js'
+import {splat} from './splat.js'
 import {LIEUX} from './domaines-lieux.js'
+import PAP from './domaines-pap.js'
+import BT from './domaines-bt.js'
+import GM from './domaines-gm.js'
+Object.assign(LIEUX,{a:PAP,c:BT,g:GM})
+for(const {gens:G} of [PAP,BT,GM])for(const v of G.V)v[1]=G.C[v[1]]          // trajets partagés
 const PI=Math.PI,PAS=1.6,N=301,H={},alea=s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
-const FICHIER={p:'pc',m:'mu',t:'rt'},NEUTRE={p:0,m:.9,t:0}
+const FICHIER={p:'pc',m:'mu',t:'rt',a:'pap',c:'bt',g:'gm'},NEUTRE={p:0,m:.9,t:0,a:0,c:0,g:0},ville=k=>'acg'.includes(k)
 // Altitudes lues dans la maille régulière du relief : x croissant, z décroissant dans Blender
 function relever(cle,o){
  const [cx,cz]=LIEUX[cle].c,X0=cx-240,Z0=cz-240,h=new Float32Array(N*N).fill(-1e3),p=o.geometry.attributes.position
@@ -18,13 +24,32 @@ export function solD(k,x,z,passe){
  const u=(x-c.X0)/PAS,w=(z-c.Z0)/PAS,i=Math.max(0,Math.min(N-2,Math.floor(u))),j=Math.max(0,Math.min(N-2,Math.floor(w))),a=u-i,b=w-j,h=c.H,q=j*N+i
  return (h[q]*(1-a)+h[q+1]*a)*(1-b)+(h[q+N]*(1-a)+h[q+N+1]*a)*b
 }
+// Planchers, pavages et pontons plus hauts que le relief : [x, z, cos, sin, longueur, largeur, altitude]
+export function dessus(k,x,z,passe){
+ const e=passe??courant[k]??1;let h=solD(k,x,z,e)
+ for(const [a,b,c,s,L,W,y] of LIEUX[k].x?.[+e]?.sols||[]){const u=(x-a)*c+(z-b)*s,v=(x-a)*s-(z-b)*c;if(u>0&&v>0&&u<L&&v<W)h=Math.max(h,y)}
+ return h
+}
 // Marche libre sur le domaine, sans traverser les murs ; les portes sont ouvertes.
 export function libreD(k,x,z){
- const L=LIEUX[k],[cx,cz]=L.c;if(Math.abs(x-cx)>150||Math.abs(z-cz)>150)return false
+ const L=LIEUX[k],[cx,cz]=L.c;if(ville(k))return libreV(L.x[+(courant[k]??1)],k,x,z)
+ if(Math.abs(x-cx)>150||Math.abs(z-cz)>150)return false
  for(const [a,b,r] of L.ronds)if(Math.hypot(x-a,z-b)<r)return false
  for(const [a,b,c,d] of L.murs){const l=(c-a)**2+(d-b)**2,t=l?Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l)):0;if(Math.hypot(x-a-t*(c-a),z-b-t*(d-b))<.62)return false}
  return Math.hypot(solD(k,x+.7,z)-solD(k,x-.7,z),solD(k,x,z+.7)-solD(k,x,z-.7))<1.3
 }
+// Villes et usine : maisons, grilles, arbres et plan d'eau
+function libreV(X,k,x,z){
+ if(Math.abs(x)>205||Math.abs(z)>215)return false
+ const h=dessus(k,x,z),s=solD(k,x,z);if(X.mer!==null&&h<X.mer+.25)return false
+ for(const [a,b,r] of X.ronds)if(Math.hypot(x-a,z-b)<r)return false
+ const pres=(a,b,c,d)=>{const l=(c-a)**2+(d-b)**2,t=l?Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l)):0;return Math.hypot(x-a-t*(c-a),z-b-t*(d-b))<.5}
+ for(const [a,b,c,d] of X.murs)if(pres(a,b,c,d))return false
+ for(const q of X.blocs){if(Math.abs(q[0]-x)>90||Math.abs(q[1]-z)>90)continue;let r=false;for(let i=0,j=q.length-2;i<q.length;j=i,i+=2){const a=q[i],b=q[i+1],c=q[j],d=q[j+1];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)r=!r;if(pres(a,b,c,d))return false}if(r)return false}
+ return h>s+.02||Math.hypot(solD(k,x+.7,z)-solD(k,x-.7,z),solD(k,x,z+.7)-solD(k,x,z-.7))<1.3
+}
+// Lumière douce dans les feuillages : normales tournées vers l'extérieur de la couronne
+function houppier(o){o.traverse(m=>{if(!m.isMesh||!/^Feuille/.test(m.material.name))return;const p=m.geometry.attributes.position,n=new Float32Array(p.count*3);m.geometry.computeBoundingSphere();const c=m.geometry.boundingSphere.center;for(let i=0;i<p.count;i++){const x=p.getX(i)-c.x,y=p.getY(i)-c.y+1.2,z=p.getZ(i)-c.z,l=Math.hypot(x,y,z)||1;n.set([x/l,y/l,z/l],i*3)}m.geometry.setAttribute('normal',new T.BufferAttribute(n,3));m.material.side=2;m.material.roughness=.95})}
 export function domaine(scene,modele,passe,cle){
  const L=LIEUX[cle],s=FICHIER[cle],e=+passe,leger=innerWidth<760,sol=(x,z)=>solD(cle,x,z,e)
  const monde=scene.getObjectByName('Terrain_REV')?.parent,racine=new T.Object3D,gens=new T.Object3D;racine.name='Domaine_reel';gens.name='Figures_'+s;(monde||scene).add(racine);racine.add(gens)
@@ -33,12 +58,13 @@ export function domaine(scene,modele,passe,cle){
  let troupe=null,brume_=null,bras=null,dernier=-9;const fini=o=>{o.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true;q.material.side=2;if(q.material.map)q.material.map.anisotropy=8}});return o}
  const place=(o,l,ombre=true,dans=racine)=>{if(l.length){o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,k],n)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(k??1);r.updateMatrix();i.setMatrixAt(n,r.matrix)});i.castShadow=ombre;i.receiveShadow=true;i.frustumCulled=false;dans.add(i)})}}
  ;(async()=>{
-  const g=(await lire(await charger('/modeles/'+s+'-'+(passe?'passe':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg');let nappe,cases=[]
+  const g=(await lire(await charger('/modeles/'+s+'-'+(passe?'passe':'actuel')+(ville(cle)?'.glz':'.glb')))).scene,herbe=image('/modeles/herbe.jpg');let nappe,cases=[],grands=[]
   g.updateMatrixWorld(true)
-  for(const o of [...g.children]){if(/^Relief_/.test(o.name)&&!/lointain/.test(o.name)){nappe=o;H[cle+e]=relever(cle,o)}if(/^Case_/.test(o.name)){cases.push(o);g.remove(o)}}
+  for(const o of [...g.children]){if(/^Relief_/.test(o.name)&&!/lointain/.test(o.name)){nappe=o;H[cle+e]=relever(cle,o)}if(/^Case_/.test(o.name)){cases.push(o);g.remove(o)}if(/^Arbre_ville/.test(o.name)){grands.push(o);g.remove(o)}}
   g.traverse(o=>{if(!o.isMesh)return;const so=/^Relief/.test(o.name);o.receiveShadow=true;o.castShadow=!so;if(o.material.map)o.material.map.anisotropy=8;if(!so)o.material.side=2;if(/^Eau_mare/.test(o.material.name)){o.material.roughness=.12;o.material.metalness=.25;o.castShadow=false}if(/^Tuiles/.test(o.material.name))o.material.color.set(0xd6cabd);if(/^(Calcaire|Pierre_taille|Badigeon|Dalles)/.test(o.material.name))o.material.color.set(0xe2eaf5);matieresSol(o.material,herbe,passe||cle==='p'?1.5:3)})
   racine.add(g);gazon(racine,nappe,H[cle+e],leger);panneaux(L.arbres[passe?0:1].filter((_,i)=>!leger||i%2),place)
-  if(!passe)return
+  grands.sort((a,b)=>a.name<b.name?-1:1).forEach((o,n)=>{houppier(o);place(o,L.x[e].grands.filter(q=>q[5]===n))})
+  if(!passe){if(cle==='a')await splat('/modeles/karukera.glz',racine,leger);return}
   for(const o of cases){fini(o);place(o,L.cases)}
   if(cle==='t'){          // coiffe et ailes au repos, d'après la carte V7 : la tour sert encore de repère, la vapeur l'a remplacée
    const m=(await lire(await charger('/assets/m1.glb'))).scene,q=new T.Object3D;for(const o of [...m.children].concat([...(m.getObjectByName('Rotor_Murat')?.children||[])]))if(/Charpente|Bardeaux|Arbre|Vergues/.test(o.name))q.attach(o)
@@ -54,13 +80,13 @@ export function domaine(scene,modele,passe,cle){
    const m=new T.MeshStandardMaterial({map:herbe,vertexColors:true,color:0x9db15c,roughness:1,side:2});brume(m,'nappe-brume');const o=new T.Mesh(b,m);o.receiveShadow=true;racine.add(o)}}
   if(L.z.bras){bras=new T.Object3D;const [x,z,y]=L.z.bras,m=new T.MeshStandardMaterial({color:0x5a4634,roughness:.9});bras.position.set(x,y,-z);for(let k=0;k<4;k++){const c=new T.Mesh(new T.BoxGeometry(.16,6.1,.16),m),a=k*PI/2;c.position.set(2.95*Math.cos(a),-.72,-2.95*Math.sin(a));c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(5.9*Math.cos(a),-1.45,-5.9*Math.sin(a)).normalize());c.castShadow=true;bras.add(c)}racine.add(bras)}
   // population : mêmes places et mêmes gestes que dans les films
-  const F=await foule('/modeles/travail-foule.bin',gens,{leger,pres:leger?14:30}),l=[],G=L.gens
+  const F=await foule('/modeles/'+(cle==='a'||cle==='c'?'villes':'travail')+'-foule.bin',gens,{leger,pres:leger?14:30}),l=[],G=L.gens
   G.P.forEach(([n,x,y,z,a,p,c,v],i)=>{if(leger&&i%3===2)return;l.push({n:G.N[n],x,y,z,a,p,c,v,e:.95+r()*.1})})
   for(const [n,P,s0,vit,cote,p,c] of G.V){const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][2]-P[i-1][2]));const D=S[S.length-1]
    l.push({n:G.N[n],x:0,y:0,z:0,a:0,p,c,v:1,e:.95+r()*.1,bouge(g,t){const d=((s0+t*vit)%D+D)%D;let i=1;while(i<S.length-1&&S[i]<d)i++;const k=(d-S[i-1])/(S[i]-S[i-1]||1),A=P[i-1],B=P[i],E=P[Math.min(P.length-1,i+1)],Z=P[Math.max(0,i-2)],ux=E[0]-Z[0],uz=E[2]-Z[2],m=Math.hypot(ux,uz)||1;g.x=A[0]+(B[0]-A[0])*k+uz/m*cote;g.z=A[2]+(B[2]-A[2])*k-ux/m*cote;g.y=A[1]+(B[1]-A[1])*k;g.a=Math.atan2(ux,uz)}})}
   F.ajouter(l);troupe=F
   if(L.z.fumee)brume_=fumees(racine,leger?70:150)
- })().catch(q=>console.warn('Domaine',q))
+ })().catch(q=>console.warn('Domaine',q)).finally(()=>{for(const t of [0,500,2000,5000])setTimeout(()=>dispatchEvent(new Event('decor-pret')),t)})
  return {figures:gens,update(t,cam){
   courant[cle]=e
   if(bras)bras.rotation.y=2*PI*t/24

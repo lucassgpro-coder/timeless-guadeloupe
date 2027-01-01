@@ -1,6 +1,6 @@
 import {sol,dedans} from './hauteurs.js'
 import {solz,versChamp} from './zevallos-sol.js'
-import {solD,libreD} from './domaines.js'
+import {solD,libreD,dessus} from './domaines.js'
 export const trail={
  p:[
  ['Dans la cour',[3.24,2.01,.55],[-2.8,2.42,2.57],'Le figuier a poussé après l’abandon. Changez d’époque ici pour retrouver la cour et les murs avant son implantation.'],
@@ -31,6 +31,27 @@ export const trail={
  ['L’entrée voûtée',[55.5,15.6,24.4],[66,11.6,27.2],'Sous la pelouse, au pied du poing, une voûte d’andesite s’enfonce dans le sol. Lucas Sousseing l’a photographiée en décembre 2025. Nous ne savons pas encore où elle mène.'],
  ['La poterne',[34.6,6.1,91.8],[27.5,6.1,86.4],'Une poterne ouvrait sur le Galion. Elle a permis la sortie des résistants, le 22 mai 1802. Sa place exacte sur ce mur est interprétée.']]
 }
+Object.assign(trail,{
+ a:[
+ ['La fontaine et la halle',[-113.6,1.8,1.6],[-141,2.4,-16],'La halle et la fontaine sont inaugurées le même jour, le 17 janvier 1874. La fontaine marque l’arrivée de l’eau courante dans la ville.'],
+ ['Sous la halle',[-139.5,1.9,-16.6],[-160,2.2,-23.5],'Six fermes cintrées, des colonnes de fonte à volutes : la structure a été commandée à la maison Joly, à Argenteuil. Les étals de bois sont supposés.'],
+ ['Les allées de sabliers',[79.5,1.3,15.5],[118,4,-76],'Les sabliers bordent la place sur deux rangs. On s’y promène à l’ombre, en fin de journée. Les bancs sont supposés.'],
+ ['Le kiosque',[144,2.6,-66],[156,3.6,-84],'Le théâtre de la place brûle en 1882. Un kiosque de bois prend sa place. Son dessin est une proposition.'],
+ ['Devant la maison Karukéra',[-7.5,1.2,38.5],[6,2.6,12],'Le relevé de Lucas Sousseing montre l’ancienne chambre de commerce telle qu’elle est aujourd’hui. Passez à « Aujourd’hui » pour la voir. Sa date est discutée : 1827 ou 1927.'],
+ ['La darse',[29.3,1.3,81],[57.4,1.4,109],'Les goélettes relient la ville aux autres îles et aux communes. Portefaix, barriques et sacs passent par ce quai.']],
+ c:[
+ ['Le marché',[161.6,1.8,179.9],[139.8,2.1,182.5],'Deux pavillons de métal de 1892, des galeries en appentis et une fontaine. Le cyclone de 1928 détruit l’ensemble.'],
+ ['Sous un pavillon',[147.2,1.8,186.6],[128,2,193],'Les marchandes s’installent au sol ou derrière des bancs de bois. La place de chacune est supposée.'],
+ ['Le cours Nolivos',[-60,.8,-150.8],[-93.5,2.2,-193.8],'Trois rangs de tamarins sur une promenade pavée, face à la mer. Le boulevard actuel n’existe pas encore.'],
+ ['L’appontement',[-122.8,.6,-141.3],[-153.2,.4,-114.3],'Dans l’axe de la rue Schœlcher, l’appontement de bois sert aux voyageurs et aux marchandises. Un poste de garde en surveille l’entrée.'],
+ ['La ville vue de la rade',[-180.6,.6,-95.9],[-70,4,-150],'Au bout de l’appontement, on retrouve la ville comme on la découvrait en arrivant par la mer.']],
+ g:[
+ ['La cour à cannes',[29.5,1.6,31],[-18,5,-2],'La canne arrive par cabrouet, par camion et par le rail. La photo aérienne des années 1950 montre la terre battue de cette cour.'],
+ ['Les moulins',[-28.6,1.9,-41.1],[-26.3,2.4,-19],'Un transporteur incliné monte les cannes vers trois moulins en ligne. La machinerie est supposée, d’après d’autres usines de l’époque.'],
+ ['L’atelier de cuite',[-16,1.9,-30],[-12,4.5,-44],'Le jus est épuré, évaporé puis cuit. Les malaxeurs et les turbines séparent le sucre de la mélasse. La place des appareils est supposée.'],
+ ['La distillerie',[-58,1.6,-33],[-77.5,2.7,-48],'De l’autre côté de la route, la mélasse et le jus de canne donnent le rhum. Les barriques attendent devant les portes.'],
+ ['Les maisons de la route',[-64,1.6,-92],[-78,2,-100],'De petites maisons bordent la route sur la photo aérienne. Leurs façades sont une proposition.']]
+})
 trail.b.push(['Les ateliers',[-25,1.67,6],[-21,3.8,-12],'Les machines et les voies nécessitaient un entretien régulier. Le plan de Beauport situe les ateliers près de la sucrerie.'])
 trail.f.push(['La poudrière',[48.5,15.2,-17],[62,15.4,-43],'La grande poudrière servait au stockage de la poudre. En 1976, elle a accueilli des scientifiques pendant la crise de la Soufrière.'])
 trail.t.push(['La cheminée',[-37,1.67,47],[-23.9,9.5,58.5],'Le piédestal est en pierre de taille, le conduit en brique et de section carrée. Le LiDAR HD de l’IGN lui donne environ 18 mètres.'])
@@ -61,7 +82,7 @@ export const areas={
 export const bati=[[[-35.3,57.4],[-21.7,54.3],[18.6,11.2],[9.7,2.9],[-28.0,43.2],[-38.0,45.5]],[[22.0,41.5],[31.3,47.4],[36.6,39.2],[27.3,33.2]],[[33.3,48.7],[46.0,56.9],[51.3,48.6],[38.6,40.5]],[[50.6,-36.5],[69.0,-34.8],[70.6,-51.3],[52.2,-53.1]]]
 const dansBati=(x,z)=>bati.some(q=>{let r=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const [a,b]=q[i],[c,d]=q[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)r=!r}return r})
 export function walkable(k,stop,x,z){
- if(k==='m'||k==='t'||k==='p')return libreD(k,x,z)
+ if(/[mtpacg]/.test(k))return libreD(k,x,z)
  if(k==='f'&&dansBati(x,z))return false
  // autour des sculptures : libre, sans entrer dans l'œuvre
  if(k==='f'&&(Math.hypot(x+54.07,z-26.36)<1.7||Math.hypot(x-77.48,z-29.15)<1.2))return false
@@ -85,6 +106,7 @@ export function eye(k,stop,x,z,period){
  if(k==='z'&&[1,2].includes(stop))return 1.65+(.016*x-.034*z+(stop===1?1.589:5.89))
  if(k==='z'&&stop>=5)return solz(x,z)+1.65
  if(k==='m'||k==='t')return dalle(k,x,z,period)+1.65
+ if('acg'.includes(k))return dessus(k,x,z,period)+1.65
  if(k==='p')return (Math.abs(x)<10.4&&z<9.1&&z>-9?.36:solD(k,x,z,period))+1.65
  if(k==='f')return sol(x,z)+1.65
  return trail[k][stop][1][1]
