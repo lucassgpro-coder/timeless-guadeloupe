@@ -18,8 +18,8 @@ Object.assign(points,{
  f:[['Ensemble',[-190,118,250],[-2,0,42],39],['Caserne',[-36,5.2,88],[-14,4.2,40],50],['Batteries',[-59.5,4.0,153.2],[-72,1.4,144.8],54],['Poterne',[44,7.2,101],[27.5,6.0,86.4],50]]
 })
 Object.assign(points,{
- a:[['Ensemble',[46,165,262],[4,0,2],46],['Le marché',[-111.5,7.4,5],[-146,2.4,-17],58],['La place de la Victoire',[99,7.5,52],[139,1.6,-34],54],['La darse',[36,13,58],[66,-1,122],52],['Maison Karukéra',[-7,2.6,42],[4.5,2.9,14],46]],
- c:[['Ensemble',[-236,140,166],[14,-6,0],50],['Le marché',[166.5,5.6,183.5],[138,2.2,181],62],['Le cours Nolivos',[-34,15,-112],[-96,1,-190],50],['L’appontement',[-104,7,-158],[-158,-1,-112],50]],
+ a:[['Ensemble',[46,165,262],[4,0,2],46],['Le marché',[-111.5,7.4,5],[-146,2.4,-17],58],['La place de la Victoire',[48,12,110],[92,1.5,42],54],['La darse',[36,13,58],[66,-1,122],52],['Maison Karukéra',[-7,2.6,42],[4.5,2.9,14],46]],
+ c:[['Ensemble',[-236,140,166],[14,-6,0],50],['Le marché',[166.5,5.6,183.5],[138,2.2,181],62,[92,30,238]],['Le cours Nolivos',[-34,15,-112],[-96,1,-190],50],['L’appontement',[-104,7,-158],[-158,-1,-112],50]],
  g:[['Ensemble',[92,60,104],[-14,3,-6],43],['La cour à cannes',[48,11,46],[-12,4,0],48],['Les moulins',[-29.4,3.4,-43],[-26.4,2.2,-22],64],['La distillerie',[-44,10,-24],[-79,3,-47],46]]
 })
 // Centre des ombres portées : celui dont on regarde le quartier
@@ -204,7 +204,7 @@ export function visit(container,key,onLost,project){
  ctl.addEventListener('change',mark)
  function reset(num=0){
   stopFlight();walking=chapter=-1;held.clear();drag=null;ctl.enabled=true;versions[1]?.story?.show(-1,0,cam);view=num
-  const [,pos,aim,fov]=points[key][num]
+  const [,past,aim,fov,today]=points[key][num],pos=!epoch&&!split&&today||past
   const full=num===0&&!/[ac]/.test(key)||(key==='p'&&num===2)
   ctl.maxPolarAngle=full?Math.PI*.499:Math.PI*.82
   const auto=ctl.autoRotate
