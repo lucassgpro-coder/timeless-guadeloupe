@@ -48,6 +48,21 @@ function libreV(X,k,x,z){
  for(const q of X.blocs){if(Math.abs(q[0]-x)>90||Math.abs(q[1]-z)>90)continue;let r=false;for(let i=0,j=q.length-2;i<q.length;j=i,i+=2){const a=q[i],b=q[i+1],c=q[j],d=q[j+1];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)r=!r;if(pres(a,b,c,d))return false}if(r)return false}
  return h>s+.02||Math.hypot(solD(k,x+.7,z)-solD(k,x-.7,z),solD(k,x,z+.7)-solD(k,x,z-.7))<1.3
 }
+// Sols redessinés d'après l'image aérienne : on garde leurs couleurs, avec un grain fin de près
+function grainFin(m,herbe){          // sol des places vu de près : joints ravivés, grain de matière neutre (luminance seule, aucune teinte ajoutée)
+ const terre=image('/modeles/terre.jpg')
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{terre:{value:terre},brin:{value:herbe}})
+  s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
+  s.fragmentShader='varying vec3 vMonde;uniform sampler2D terre,brin;\nfloat lumi(vec3 c){return dot(c,vec3(.3,.55,.15));}\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   {float d=distance(cameraPosition,vMonde),p=1.-smoothstep(14.,70.,d),q=1.-smoothstep(4.,16.,d);vec2 w=vMonde.xz,r=mat2(.8,.6,-.6,.8)*w;
+   float v=smoothstep(1.04,1.2,diffuseColor.g/max(diffuseColor.r,.004));
+   float l=lumi(texture2D(map,vMapUv).rgb),f=lumi(texture2D(map,vMapUv,2.2).rgb);float joint=clamp(l/max(f,.01),.6,1.5);
+   float a=lumi(texture2D(terre,w*.47).rgb)/max(lumi(textureLod(terre,w*.47,6.).rgb),.01),b=lumi(texture2D(terre,r*1.9).rgb)/max(lumi(textureLod(terre,r*1.9,6.).rgb),.01);
+   float h=lumi(texture2D(brin,w*.45).rgb)/max(lumi(textureLod(brin,w*.45,6.).rgb),.01),g=lumi(texture2D(brin,r*1.3).rgb)/max(lumi(textureLod(brin,r*1.3,6.).rgb),.01);
+   float pierre=mix(1.,clamp(a,.6,1.5),p*.26)*mix(1.,clamp(b,.55,1.6),q*.30),vert=mix(1.,clamp(h,.5,1.7),p*.62)*mix(1.,clamp(g,.5,1.7),q*.45);
+   diffuseColor.rgb*=mix(1.,joint,p*.55)*mix(pierre,vert,v);}`)}
+ m.customProgramCacheKey=()=>'pave2'
+}
 // Lumière douce dans les feuillages : normales tournées vers l'extérieur de la couronne
 function houppier(o){o.traverse(m=>{if(!m.isMesh||!/^Feuille/.test(m.material.name))return;const p=m.geometry.attributes.position,n=new Float32Array(p.count*3);m.geometry.computeBoundingSphere();const c=m.geometry.boundingSphere.center;for(let i=0;i<p.count;i++){const x=p.getX(i)-c.x,y=p.getY(i)-c.y+1.2,z=p.getZ(i)-c.z,l=Math.hypot(x,y,z)||1;n.set([x/l,y/l,z/l],i*3)}m.geometry.setAttribute('normal',new T.BufferAttribute(n,3));m.material.side=2;m.material.roughness=.95})}
 export function domaine(scene,modele,passe,cle){
@@ -58,11 +73,12 @@ export function domaine(scene,modele,passe,cle){
  let troupe=null,brume_=null,bras=null,dernier=-9;const fini=o=>{o.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true;q.material.side=2;if(q.material.map)q.material.map.anisotropy=8}});return o}
  const place=(o,l,ombre=true,dans=racine)=>{if(l.length){o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,k],n)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(k??1);r.updateMatrix();i.setMatrixAt(n,r.matrix)});i.castShadow=ombre;i.receiveShadow=true;i.frustumCulled=false;dans.add(i)})}}
  ;(async()=>{
-  const g=(await lire(await charger('/modeles/'+s+'-'+(passe?'passe':'actuel')+(ville(cle)?'.glz':'.glb')))).scene,herbe=image('/modeles/herbe.jpg');let nappe,cases=[],grands=[]
+  const g=(await lire(await charger('/modeles/'+s+'-'+(passe?'passe':'actuel')+(ville(cle)?'.glz':'.glb')))).scene,herbe=image('/modeles/herbe.jpg');let nappe,cases=[],grands=[],pavages=[]
   g.updateMatrixWorld(true)
-  for(const o of [...g.children]){if(/^Relief_/.test(o.name)&&!/lointain/.test(o.name)){nappe=o;H[cle+e]=relever(cle,o)}if(/^Case_/.test(o.name)){cases.push(o);g.remove(o)}if(/^Arbre_ville/.test(o.name)){grands.push(o);g.remove(o)}}
-  g.traverse(o=>{if(!o.isMesh)return;const so=/^Relief/.test(o.name);o.receiveShadow=true;o.castShadow=!so;if(o.material.map)o.material.map.anisotropy=8;if(!so)o.material.side=2;if(/^Eau_mare/.test(o.material.name)){o.material.roughness=.12;o.material.metalness=.25;o.castShadow=false}if(/^Tuiles/.test(o.material.name))o.material.color.set(0xd6cabd);if(/^(Calcaire|Pierre_taille|Badigeon|Dalles)/.test(o.material.name))o.material.color.set(0xe2eaf5);matieresSol(o.material,herbe,passe||cle==='p'?1.5:3)})
-  racine.add(g);gazon(racine,nappe,H[cle+e],leger);panneaux(L.arbres[passe?0:1].filter((_,i)=>!leger||i%2),place)
+  for(const o of [...g.children]){if(/^Relief_/.test(o.name)&&!/lointain/.test(o.name)){nappe=o;H[cle+e]=relever(cle,o)}if(/^Place_/.test(o.name))pavages.push(o);if(/^Case_/.test(o.name)){cases.push(o);g.remove(o)}if(/^Arbre_ville/.test(o.name)){grands.push(o);g.remove(o)}}
+  for(const o of pavages)relever(cle,o).H.forEach((y,i)=>{if(y>-900)H[cle+e].H[i]=y})          // places découpées dans la même maille
+  g.traverse(o=>{if(!o.isMesh)return;const so=/^(Relief|Place)_/.test(o.name);if(/^Pave_/.test(o.material.name))grainFin(o.material,herbe);if(leger&&/^Photo_/.test(o.material.name)&&o.material.map?.image?.width>2048){const q=o.material.map.image,c=document.createElement('canvas');c.width=2048;c.height=Math.round(q.height*2048/q.width);c.getContext('2d').drawImage(q,0,0,c.width,c.height);o.material.map.image=c;q.close?.();o.material.map.needsUpdate=true}o.receiveShadow=true;o.castShadow=!so;if(o.material.map)o.material.map.anisotropy=8;if(!so)o.material.side=2;if(/^Eau_mare/.test(o.material.name)){o.material.roughness=.12;o.material.metalness=.25;o.castShadow=false}if(/^Tuiles/.test(o.material.name))o.material.color.set(0xd6cabd);if(/^(Calcaire|Pierre_taille|Badigeon|Dalles)/.test(o.material.name))o.material.color.set(0xe2eaf5);matieresSol(o.material,herbe,passe||cle==='p'?1.5:3)})
+  racine.add(g);gazon(racine,pavages.find(o=>/victoire/.test(o.name))||nappe,H[cle+e],leger);panneaux(L.arbres[passe?0:1].filter((_,i)=>!leger||i%2),place)
   grands.sort((a,b)=>a.name<b.name?-1:1).forEach((o,n)=>{houppier(o);place(o,L.x[e].grands.filter(q=>q[5]===n))})
   if(!passe){if(cle==='a')await splat('/modeles/karukera.glz',racine,leger);return}
   for(const o of cases){fini(o);place(o,L.cases)}

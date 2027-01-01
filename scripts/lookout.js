@@ -12,7 +12,7 @@ export function abords(racine){
  // le dessus de la palissade est droit, le pied suit la pelouse
  const cote=[];for(const p of [S,O])for(let s=1;s<p.L;s+=1)cote.push(sol(...p.p(s,RECUL+.5)));const h=S.haut=cote.sort((a,b)=>a-b)[Math.floor(cote.length*.7)]+HAUT
  for(const p of [S,O]){
-  const debut=RECUL*.9
+  const debut=RECUL/Math.tan(Math.acos(S.d[0]*O.d[0]+S.d[1]*O.d[1])/2)
   for(let s=debut;s<p.L-.6;s+=1.2){const e=Math.min(p.L-.6,s+1.2),[ax,az]=p.p(s,RECUL),[bx,bz]=p.p(e,RECUL),[cx,cz]=p.p(s,RECUL-.07),[dx,dz]=p.p(e,RECUL-.07),a=sol(...p.p(s,RECUL+.3))-.5,b=sol(...p.p(e,RECUL+.3))-.5
    quad([ax,a,az],[bx,b,bz],[bx,h,bz],[ax,h,az]);quad([cx,a,cz],[dx,b,dz],[dx,h,dz],[cx,h,cz]);quad([ax,h,az],[bx,h,bz],[dx,h,dz],[cx,h,cz])}}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(v),3));g.computeVertexNormals();const m=new T.Mesh(g,sombre);m.name='Palissade';m.castShadow=m.receiveShadow=true;racine.add(m)
