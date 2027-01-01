@@ -77,9 +77,9 @@ $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 $('#about').onclick=()=>dialog(`<div class="overline">REV · Reach Endless Vision</div><h2>Timeless Guadeloupe</h2>
 <p>Que voyait-on depuis la cour de la prison avant que le figuier ne gagne les murs ? À quoi ressemblait le moulin quand ses ailes tournaient encore ?</p>
-<p>Cet atlas réunit six lieux du patrimoine guadeloupéen. La prison, le moulin Murat et la maison de Zévallos ont été numérisés par Lucas Sousseing pour REV. Les visites associent la photogrammétrie aux restitutions architecturales.</p>
+<p>Cet atlas réunit neuf lieux du patrimoine guadeloupéen. La prison, le moulin Murat et la maison de Zévallos ont été numérisés par Lucas Sousseing pour REV. Les visites associent la photogrammétrie aux restitutions architecturales.</p>
 <h3>Deux lectures d’un même lieu</h3>
-<p>Pour les trois lieux numérisés par REV, « Aujourd’hui » correspond à la capture complétée et nettoyée. Les maquettes de Beauport et de Roussel-Trianon reposent sur des sources documentaires. Au fort Delgrès, le relief et les remparts viennent du LiDAR HD de l’IGN, et deux œuvres contemporaines numérisées par REV les complètent. Retrouvez le panorama de terrain au repère 7. Les paysages, la lumière, les champs et le panorama de synthèse évoquent une ambiance. Ils ne décrivent pas des limites foncières ni des vues photographiées sur place. La vue historique propose une restitution hypothétique. Chaque notice en détaille les sources et les incertitudes.</p>
+<p>Pour les trois lieux numérisés par REV, « Aujourd’hui » correspond à la capture complétée et nettoyée. Les maquettes de Beauport, de Roussel-Trianon, de Pointe-à-Pitre, de Basse-Terre et de Grosse-Montagne reposent sur des sources documentaires et sur les données de l’IGN. Au fort Delgrès, le relief et les remparts viennent du LiDAR HD de l’IGN, et deux œuvres contemporaines numérisées par REV les complètent. Retrouvez le panorama de terrain au repère 7. Les paysages, la lumière, les champs et le panorama de synthèse évoquent une ambiance. Ils ne décrivent pas des limites foncières ni des vues photographiées sur place. La vue historique propose une restitution hypothétique. Chaque notice en détaille les sources et les incertitudes.</p>
 <h3>Scènes de vie</h3><p>Choisissez une époque passée puis ouvrez « Points de vue ». La première entrée donne accès à une scène de travail, de garde ou de transport. Les personnages sont anonymes. Leurs vêtements, leurs gestes et leurs déplacements sont des interprétations. Le bouton Personnages les masque ou les rétablit. La préférence de réduction des animations de votre appareil les laisse immobiles.</p><h3>Écouter et se repérer</h3><p>Dans la vue 3D, choisissez un repère pour lire sa légende ou lancez l’audioguide pour suivre le récit. La voix de synthèse dépend du navigateur et de l’appareil. Le texte intégral et ses sources restent consultables sur chaque repère. À Beauport et au fort Delgrès, les plans interactifs reprennent la géométrie des maquettes. Les liens sous les plans donnent accès aux documents de référence.</p><h3>La carte</h3>
 <p>Le relief est tiré de l’ombrage du modèle numérique de terrain LiDAR HD de l’IGN. Les couleurs et les lignes en mer sont graphiques. Les positions des repères sont indicatives. Les socles des maquettes sont conventionnels. Les modèles 3D restent dans leurs repères locaux.</p>
 <ul>${[
@@ -92,10 +92,10 @@ $('#about').onclick=()=>dialog(`<div class="overline">REV · Reach Endless Visio
  ['Coordonnées · Moulin Murat','https://97.lavieduvillage.fr/Moulin.php?NumMoulin=I970002'],
  ['Crédits des logiciels et des polices','credits.txt']].map(source).join('')}</ul><p>Documentation consultée du 18 au 23 décembre 2026.</p>`)
 let index=0,era=0,visiting=false,current=sites[0],engine,seq=0,angle=0,spin=false,both=false,flat=false,options={}
-const MF=(s,n)=>typeof CINEMA!=='undefined'&&CINEMA[s]?'films/'+s+'-'+n+'.jpg':'films/'+s+'-vue-1.jpg',VUES={m:['films/murat-vue-0.jpg','films/murat-vue-1.jpg',null,MF('murat',1)],t:['films/trianon-vue-0.jpg','films/trianon-vue-1.jpg','films/trianon-vue-0.jpg',MF('trianon',1)],p:[null,'films/petit-canal-vue-1.jpg',null,MF('petit-canal',1)],f:['films/fort-vue-0.jpg','films/fort-vue-1.jpg','films/fort-vue-2.jpg','films/fort-2.jpg'],z:['films/zevallos-vue-0.jpg','films/zevallos-vue-1.jpg',null,'films/zevallos-2.jpg'],b:[null,'films/beauport-2.jpg',null,'films/beauport-1.jpg']}
+const MF=(s,n)=>typeof CINEMA!=='undefined'&&CINEMA[s]?'films/'+s+'-'+n+'.jpg':'films/'+s+'-vue-1.jpg',VUES={m:['films/murat-vue-0.jpg','films/murat-vue-1.jpg',null,MF('murat',1)],t:['films/trianon-vue-0.jpg','films/trianon-vue-1.jpg','films/trianon-vue-0.jpg',MF('trianon',1)],p:[null,'films/petit-canal-vue-1.jpg',null,MF('petit-canal',1)],f:['films/fort-vue-0.jpg','films/fort-vue-1.jpg','films/fort-vue-2.jpg','films/fort-2.jpg'],z:['films/zevallos-vue-0.jpg','films/zevallos-vue-1.jpg',null,'films/zevallos-2.jpg'],b:[null,'films/beauport-2.jpg',null,'films/beauport-1.jpg'],a:['films/pointe-a-pitre-vue-0.jpg','films/pointe-a-pitre-vue-1.jpg','films/pointe-a-pitre-vue-0.jpg',MF('pointe-a-pitre',1)],c:['films/basse-terre-vue-0.jpg','films/basse-terre-vue-1.jpg','films/basse-terre-vue-0.jpg',MF('basse-terre',1)],g:['films/grosse-montagne-vue-0.jpg','films/grosse-montagne-vue-1.jpg','films/grosse-montagne-vue-0.jpg',MF('grosse-montagne',1)]}
 const url=(period,detail=false)=>VUES[current.k]?.[+period+(detail?2:0)]??`assets/${current.k}${period}${detail?'-detail':''}.webp`
 $('#places').onclick=()=>{
- dialog(`<div class="overline">Archipel de la Guadeloupe</div><h2>Les six lieux</h2>`+sites.map((s,i)=>`<button class="entry" data-n="${i}"><img src="${VUES[s.k]?.[2]??`assets/${s.k}0-detail.webp`}" alt=""><span><strong>${s.name}</strong><small>${s.area}</small></span>${icon('right')}</button>`).join(''))
+ dialog(`<div class="overline">Archipel de la Guadeloupe</div><h2>Les neuf lieux</h2>`+sites.map((s,i)=>`<button class="entry" data-n="${i}"><img src="${VUES[s.k]?.[2]??`assets/${s.k}0-detail.webp`}" alt=""><span><strong>${s.name}</strong><small>${s.area}</small></span>${icon('right')}</button>`).join(''))
  all('.entry').forEach(el=>el.onclick=()=>{modal.close();center();navigate(+el.dataset.n,0,false)})
 }
 all('.read').forEach(el=>el.onclick=()=>dialog(`<div class="overline">${current.area}</div><h2>${current.name}</h2><p>${current.story}</p><h3>${additions.includes(current)?current.k==='f'?'Sculptures numérisées · Relief du fort par LiDAR':'Maquette documentaire · sans scan':'Le relevé de REV'}</h3><p>${current.now}</p><h3>La restitution · ${current.period}</h3><p>${current.past}</p><h3>Sources</h3><ul>${current.refs.map(source).join('')}</ul><p>Documentation consultée du 18 au 23 décembre 2026.</p>`))
@@ -156,7 +156,7 @@ all('.eras').forEach(eras=>{
  ;[...eras.children].forEach((b,i)=>b.onclick=()=>{if(i!==era||both)navigate(index,i,visiting,true)})
 })
 const angles={p:['Vue d’ensemble','Dans la cour','Plan des cellules','Depuis la rue'],z:['Vue d’ensemble','Double galerie','Ferronneries','Toiture et lucarnes','Auvent du perron','La grande cheminée'],m:['Vue d’ensemble','Baie principale','Sommet de la tour','Vue arrière']}
-Object.assign(angles,{b:['Vue d’ensemble','Le chemin de fer','La sucrerie','La direction'],t:['Vue d’ensemble','Le moulin','Les écuries','Les halles'],f:['Vue d’ensemble','La caserne','Les batteries','La poterne']})
+Object.assign(angles,{a:['Vue d’ensemble','Le marché','La place de la Victoire','La darse','Maison Karukéra'],c:['Vue d’ensemble','Le marché','Le cours Nolivos','L’appontement'],g:['Vue d’ensemble','La cour à cannes','Les moulins','La distillerie'],b:['Vue d’ensemble','Le chemin de fer','La sucrerie','La direction'],t:['Vue d’ensemble','Le moulin','Les écuries','Les halles'],f:['Vue d’ensemble','La caserne','Les batteries','La poterne']})
 const views=$('#views'),special=$('#special'),divider=$('#divider'),handle=$('#handle')
 const byKey={p:'Vers 1845',m:'En 1839',z:'Vers 1875'}
 function update(){
@@ -167,7 +167,7 @@ function update(){
    eras.querySelector('span').textContent=current.period
    ;[...eras.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===era&&!both))
  })
- $('#ordinal').textContent='0'+(index+1)+' / 06'
+ $('#ordinal').textContent='0'+(index+1)+' / 09'
  $('#locality').innerHTML=icon('pin')+current.area
  $('#name').textContent=current.name;$('#description').textContent=current.short[era]
  const photo=$('#photo')
@@ -182,7 +182,7 @@ function update(){
  if(f){$('#film span').textContent='Voir le film, '+f.date.toLowerCase();$('#propvoir img').src='films/'+f.scenes[2][0]+'.jpg';$('#propvoir b').textContent='Voir la vie ici, '+f.date.toLowerCase();$('#propvoir small').textContent='Film de 33 s et 3 scènes'}
  if(visiting){
    $('#tourlocation').textContent=current.area;$('#tourname').textContent=current.name
-   $('#rightLabel').textContent=current.k==='p'?'Après 1844':current.period
+   $('#rightLabel').textContent=current.period
    refresh()
  }else plot()
 }
@@ -211,7 +211,7 @@ function refresh(){
  special.innerHTML=icon(!era?'eye':k==='m'?(active?'pause':'play'):k==='p'?'roof':'camera')+'<span>'+text+'</span>'
  special.setAttribute('aria-pressed',!!active)
  $('#type').textContent=both?'Relevé et restitution hypothétique':options.isolate?'Photogrammétrie REV · Relevé seul':era?'Restitution hypothétique · '+byKey[k]:k==='p'?'Relevé nettoyé avant restauration · REV':k==='z'?'Maison et cheminée · Relevés REV':'Relevé nettoyé · Photogrammétrie REV'
- if(additions.includes(current))$('#type').textContent=both?'Comparaison · Maquettes documentaires':era?'Restitution hypothétique · '+current.period:'Maquette documentaire · Sans relevé 3D'
+ if(additions.includes(current))$('#type').textContent=both?'Comparaison · Maquettes documentaires':era?'Restitution hypothétique · '+current.period:k==='a'?'Maquette documentaire · Maison Karukéra : relevé 3D':'Maquette documentaire · Sans relevé 3D'
  if(k==='z'&&(era||both))$('#type').textContent=both?'Maison et cheminée · Deux mises en scène':'Vers 1875 · Relevés actuels et restitution'
  const monuments=k==='f'&&!era&&!both
  if(k==='z'&&(!era||both)&&!flat&&!options.isolate)$('#type').textContent+=' · Sol © IGN'
@@ -297,7 +297,7 @@ function navigate(i,t,v,replace=false,fromURL=false,split=false){
 function route(){
  if(modal.open)modal.close()
  const [slug,t,v,mode]=location.hash.slice(1).split('/')
- pending=t==='passe'&&v==='3d'&&mode==='vie'?-2:slug==='zevallos'&&v==='3d'?(mode==='cheminee'?5:mode==='auvent'?4:mode==='fers'?2:-1):slug==='fort-delgres'&&t==='actuel'&&v==='3d'?(mode==='memorial'?5:mode==='poing'?6:-1):-1
+ pending=t==='passe'&&v==='3d'&&mode==='vie'?-2:slug==='pointe-a-pitre'&&t==='actuel'&&mode==='karukera'?5:slug==='zevallos'&&v==='3d'?(mode==='cheminee'?5:mode==='auvent'?4:mode==='fers'?2:-1):slug==='fort-delgres'&&t==='actuel'&&v==='3d'?(mode==='memorial'?5:mode==='poing'?6:-1):-1
  navigate(Math.max(0,sites.findIndex(s=>s.slug===slug)),+(t==='passe'),v==='3d',true,true,mode==='comparer')
 }
 function setCut(n){

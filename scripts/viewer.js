@@ -17,6 +17,13 @@ Object.assign(points,{
  t:[['Ensemble',[92,58,112],[-4,2,6],39],['Moulin',[34,8,20],[13,6,-2],43],['Sucrerie',[30,9,12],[-2,4,50],46],['Écurie',[-62,4.5,-104],[-44,2.5,-82],44]],
  f:[['Ensemble',[-190,118,250],[-2,0,42],39],['Caserne',[-36,5.2,88],[-14,4.2,40],50],['Batteries',[-59.5,4.0,153.2],[-72,1.4,144.8],54],['Poterne',[44,7.2,101],[27.5,6.0,86.4],50]]
 })
+Object.assign(points,{
+ a:[['Ensemble',[46,165,262],[4,0,2],46],['Le marché',[-111.5,7.4,5],[-146,2.4,-17],58],['La place de la Victoire',[99,7.5,52],[139,1.6,-34],54],['La darse',[36,13,58],[66,-1,122],52],['Maison Karukéra',[-7,2.6,42],[4.5,2.9,14],46]],
+ c:[['Ensemble',[-236,140,166],[14,-6,0],50],['Le marché',[166.5,5.6,183.5],[138,2.2,181],62],['Le cours Nolivos',[-34,15,-112],[-96,1,-190],50],['L’appontement',[-104,7,-158],[-158,-1,-112],50]],
+ g:[['Ensemble',[92,60,104],[-14,3,-6],43],['La cour à cannes',[48,11,46],[-12,4,0],48],['Les moulins',[-29.4,3.4,-43],[-26.4,2.2,-22],64],['La distillerie',[-44,10,-24],[-79,3,-47],46]]
+})
+// Centre des ombres portées : celui dont on regarde le quartier
+const FOYERS={a:[[-150,2,-16],[120,2,-28],[62,0,92],[20,0,-30]],c:[[142,2,185],[-88,2,-178],[-150,0,-112],[20,0,-20]],g:[[-10,4,-4],[-72,3,-44]]}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 async function clean(glb,name,signal){
  const scan=glb.scene.getObjectByName('Scan_REV')
@@ -178,6 +185,8 @@ export function visit(container,key,onLost,project){
  }
  const listen=(el,k,fn)=>el.addEventListener(k,fn,{signal:abort.signal})
  listen(window,'keydown',keypress);listen(window,'keyup',keypress);listen(window,'blur',()=>held.clear())
+ // le décor se charge après la scène : on redessine même sans personnages animés
+ listen(window,'decor-pret',()=>{versions.forEach(v=>{if(v)v.shadow.needsUpdate=true});mark()})
  listen(dom,'pointerdown',e=>{if(walking>=0){dom.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}})
  listen(dom,'pointermove',e=>{if(walking<0||!drag)return
   yaw-=(e.clientX-drag[0])*.005;pitch=lim(pitch-(e.clientY-drag[1])*.005,-1.24,1.35);drag=[e.clientX,e.clientY];look()})
@@ -196,7 +205,7 @@ export function visit(container,key,onLost,project){
  function reset(num=0){
   stopFlight();walking=chapter=-1;held.clear();drag=null;ctl.enabled=true;versions[1]?.story?.show(-1,0,cam);view=num
   const [,pos,aim,fov]=points[key][num]
-  const full=num===0||(key==='p'&&num===2)
+  const full=num===0&&!/[ac]/.test(key)||(key==='p'&&num===2)
   ctl.maxPolarAngle=full?Math.PI*.499:Math.PI*.82
   const auto=ctl.autoRotate
   ctl.autoRotate=false;ctl.reset()
@@ -277,8 +286,13 @@ export function visit(container,key,onLost,project){
   const ombres=key==='f'&&innerWidth<760?4:10
   for(const i of split?[0,1]:[epoch]){
    const cast=versions[i]?.people
-   if(/[pmtf]/.test(key))versions[i].scene.fog.density=.0011
+   if(/[pmtacg]/.test(key))versions[i].scene.fog.density=.0011
+   if(key==="f")versions[i].scene.fog.density=innerWidth<760?.00048:.0011
    if(!cast)continue
+   if(FOYERS[key]){
+    const {keyLight:light,shadow}=versions[i],d=([x,,z])=>Math.hypot(cam.position.x-x,cam.position.z-z)*.6+Math.hypot(ctl.target.x-x,ctl.target.z-z),ici=FOYERS[key].reduce((b,f)=>d(f)<d(b)?f:b)
+    if(light.userData.lieu!==ici){light.userData.lieu=ici;const R=radius[key];light.target.position.set(...ici);light.position.set(ici[0]+1.48*R,ici[1]+1.91*R,ici[2]+1.07*R);light.target.updateMatrixWorld();shadow.needsUpdate=true}
+   }
    if(key==='z'){
     const {keyLight:light,shadow}=versions[i]
     versions[i].scene.fog.density=.0011
@@ -325,6 +339,7 @@ export function visit(container,key,onLost,project){
  async function get(i,progress){
   if(versions[i])return
   if(!inFlight[i])inFlight[i]=(async()=>{
+    if(FOYERS[key]){progress(60);versions[i]=build({scene:new T.Group(),animations:[]},key,i,mark);return}
     const hd=(key==='z'||key==='p'&&!i&&container.clientWidth>=800)&&!navigator.connection?.saveData
     const model=key+(key==='z'?0:i)+(hd?'-photo':'')
     const resp=await fetch('assets/'+model+'.glb',{signal:abort.signal})
