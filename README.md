@@ -72,6 +72,12 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 - Monuments protégés placés à leurs coordonnées : ancien hôtel de ville, maison natale de Saint-John Perse, maison Souques-Pagès, musée L'Herminier, Musarth, caserne. Ancien presbytère : parcelle AL 332, d'après la notice Mérimée PA00105882. Sa galerie est datée de 1889 (Patrimoine pointois) ou de 1940 (Mérimée) : elle n'est montrée qu'aujourd'hui
 - Supposé : dessin et couleur de chaque façade, étals, marchandises, goélettes, dessin du kiosque, clocher et dimensions de l'église, vêtements, place de chacun
 
+## Pointe-à-Pitre, aujourd'hui
+
+- Volumes et toits : LiDAR HD et BD TOPO de l'IGN. Écart médian des toits au relevé : 0,10 m. Sols : orthophotographie de l'IGN, redessinée au sol pour la place de la Victoire et la place du marché
+- Façades : 429 façades reprojetées à partir de photographies à 360° du 4 février 2026, publiées sur Panoramax (instance IGN, producteur « gds », Licence Ouverte Etalab 2.0). Chaque prise de vue est recalée sur la ligne des toits du LiDAR. Passants et numéros de téléphone effacés
+- Supposé : les murs des rues non photographiées (travées réelles répétées), rambarde du kiosque, lampadaires, voitures, étals. Monument aux morts simplifié. Fonction et date des bassins en losange non trouvées
+
 ## Basse-Terre, vers 1910
 
 - Rivage : photographie aérienne IGN des années 1950. Rues et parcelles : Parcellaire Express
