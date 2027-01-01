@@ -1,5 +1,6 @@
 import {murs,enceinte} from './hauteurs.js'
 import {bati} from './routes.js'
+import {LIEUX} from './domaines-lieux.js'
 // Architectural guide drawings, measured in the local X/Z frame of the GLBs.
 const rect=(x,z,w,h,fill='#dbc6a0',line='#425953',s=.48)=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" fill="${fill}" stroke="${line}" stroke-width="${s}"/>`
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -38,7 +39,16 @@ function mill(old){
  ${repeat(8,i=>tree(25+3.4*i,-1,1.15))}${repeat(6,i=>tree(-30+i*7,24,1.5))}
  </g>`
 }
+// Villes et Grosse-Montagne : emprises du modèle, nord en haut
+function emprises(k,old){
+ const X=LIEUX[k].x[+!!old],t=old&&k==='g'?LIEUX[k].x[1].sols.map(([a,b,c,s,L,W])=>[[a,b],[a+c*L,b+s*L],[a+c*L+s*W,b+s*L-c*W],[a+s*W,b-c*W]]):X.blocs.map(q=>q.reduce((l,v,i)=>(i%2?l[l.length-1].push(v):l.push([v]),l),[]))
+ const mer={a:'-180,80 8,78 120,131 126,176 180,200 180,240 -180,240',c:'-215,-290 -150,-200 -132,-140 -118,-118 -95,-100 -62,-62 -30,-15 0,50 18,110 40,150 105,190 195,290 -240,290'}[k]
+ return `<rect x="-180" y="-220" width="360" height="440" fill="#eadfbf"/>${mer?`<polygon points="${mer}" fill="#9dbdb5"/>`:''}
+ ${t.map(q=>`<polygon points="${trace(q)}" fill="#c58b63" stroke="#634939" stroke-width=".7"/>`).join('')}
+ ${old?X.sols.map(([a,b,c,s,L,W])=>k==='g'?'':`<polygon points="${trace([[a,b],[a+c*L,b+s*L],[a+c*L+s*W,b+s*L-c*W],[a+s*W,b-c*W]])}" fill="#8d5a46"/>`).join('')+X.grands.map(q=>`<circle cx="${q[0]}" cy="${q[2]}" r="3.6" fill="#889c6b"/>`).join(''):''}`
+}
 export function plan(key,old){
+ if('acg'.includes(key))return {w:360,h:440,doc:`<svg viewBox="-180 -220 360 440" aria-hidden="true">${emprises(key,old)}</svg>`}
  const f=key==='f',w=f?330:120,h=f?376:96
  const doc=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan de la maquette de ${f?'Fort Delgrès':'Beauport'}" viewBox="${-w/2} ${-h/2} ${w} ${h}">
  <defs><pattern id="cane" width="1.7" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><rect width="1.7" height="2" fill="#c8cf9b"/><path d="M0 0V2" stroke="#82955f" stroke-width=".76"/></pattern></defs>
