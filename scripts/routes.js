@@ -38,8 +38,8 @@ Object.assign(trail,{
  ['Une rue de maisons créoles',[88,1.6,-52],[30,4,-24],'Maçonnerie en bas, bois en haut, balcons de fer et lucarnes. Les maisons de bois sont placées d’après la BD TOPO de l’IGN. Le décor de chacune est supposé.'],
  ['L’ancien presbytère',[73,1.6,-131],[99,4.4,-116],'Un grand bâtiment tout en bois, à portique, dans son enclos. Il est construit en 1845, après le séisme de 1843. Son péristyle et son fronton sont rares dans la ville.'],
  ['Le kiosque',[144,2.6,-66],[156,3.6,-84],'Le théâtre de la place brûle en 1882. Un kiosque de bois prend sa place. Son dessin est une proposition.'],
- ['Les allées de sabliers',[79.5,1.3,15.5],[118,4,-76],'Les sabliers bordent la place sur deux rangs. On s’y promène à l’ombre, en fin de journée. Les bancs sont supposés.'],
- ['La place de la Victoire',[56,1.5,88],[98,4,22],'La grande esplanade ronde d’aujourd’hui s’étend ici, face à la darse. Vers 1910, c’est un large quai de terre, ouvert sur la pelouse et les allées de sabliers.'],
+ ['Les allées de sabliers',[79.5,1.3,15.5],[118,4,-76],'Les sabliers bordent la place sur deux rangs. Victor Hugues les fait planter à partir de 1794. Les bancs et la place de chaque arbre sont supposés.'],
+ ['La place de la Victoire',[56,1.5,88],[98,4,22],'L’esplanade ronde, ou agora, date de 1995. Vers 1910, la place s’ouvre directement sur la darse. Le sol de terre et la pelouse sont supposés.'],
  ['La darse',[29.3,1.3,81],[57.4,1.4,109],'Les goélettes relient la ville aux autres îles et aux communes. Portefaix, barriques et sacs passent par ce quai.'],
  ['Devant la maison Karukéra',[-7.5,1.2,38.5],[6,2.6,12],'Le relevé de Lucas Sousseing montre l’ancienne chambre de commerce telle qu’elle est aujourd’hui. Passez à « Aujourd’hui » pour la voir. Sa date est discutée : 1827 ou 1927.']],
  c:[
