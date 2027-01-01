@@ -67,13 +67,15 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 - Rues et parcelles : Parcellaire Express, comparé aux photographies aériennes IGN 1950-1965. Relief : LiDAR HD
 - Halle et fontaine de 1874, place de la Victoire, théâtre et kiosque, port : Inventaire général, notices IA97100207, 208, 204, 881 et 211
 - Maison Karukéra (vue d'aujourd'hui) : Gaussian splatting de Lucas Sousseing, 357 000 points gardés sur 1,08 million, calé en position, orientation et échelle sur le LiDAR HD (écart médian des toits et des murs : environ 0,2 m). Affiché par `splat.js`. L'arrière, hors du champ du relevé, est un volume simple. Date discutée : 1927 (Département) ou 1827 (Caraib Creole News, citant la présidente du Comité du tourisme)
-- Types de maisons : Sites et Monuments (maison natale de Saint-John Perse), Patrimoine pointois (maisons en fer et brique)
-- Supposé : dessin, hauteur et couleur de chaque façade, étals, marchandises, goélettes, dessin du kiosque, église simplifiée, vêtements, place de chacun
+- Types de maisons : photographies et cartes postales des années 1900 (Wikimedia Commons, catégorie « Postcards of Pointe-à-Pitre »), Sites et Monuments (maison natale de Saint-John Perse), Patrimoine pointois (maisons en fer et brique)
+- Maisons de bois : BD TOPO, champ « matériaux des murs » (178 bâtiments en bois dans le secteur), avec leur nombre d'étages
+- Monuments protégés placés à leurs coordonnées : ancien hôtel de ville, maison natale de Saint-John Perse, maison Souques-Pagès, musée L'Herminier, Musarth, caserne. Ancien presbytère : parcelle AL 332, d'après la notice Mérimée PA00105882. Sa galerie est datée de 1889 (Patrimoine pointois) ou de 1940 (Mérimée) : elle n'est montrée qu'aujourd'hui
+- Supposé : dessin et couleur de chaque façade, étals, marchandises, goélettes, dessin du kiosque, clocher et dimensions de l'église, vêtements, place de chacun
 
 ## Basse-Terre, vers 1910
 
 - Rivage : photographie aérienne IGN des années 1950. Rues et parcelles : Parcellaire Express
-- Marché de 1892 et cours Nolivos : Inventaire général, notices IA97100968 et IA97100994. Maison type : IA97100939
+- Marché de 1892 et cours Nolivos : Inventaire général, notices IA97100968 et IA97100994. Maison type : IA97100939. Façades : cartes postales et photographies de la maison Chapp (Wikimedia Commons), BD TOPO pour les maisons de bois. Maisons Chapp, Coquille et Liensol à leurs coordonnées. Les cartes postales montrent un sol de terre au cours Nolivos, l'Inventaire décrit une place pavée
 - Supposé : trait de côte de 1910, dimensions des pavillons, longueur de l'appontement, façades, bateaux, cathédrale simplifiée, vêtements, place de chacun
 
 ## Grosse-Montagne, années 1950
