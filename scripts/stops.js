@@ -186,7 +186,7 @@ stop('Le kiosque',[156,4,-84],[138,7.5,-62],3,[2,4],
 'Un kiosque existe encore sur la place. Il a été reconstruit en béton après le cyclone de 1928.',
 'Le kiosque de bois occupe la place du théâtre incendié en 1882. Son dessin est une hypothèse.',
 'Ici se dressait un théâtre, détruit par le feu en mille huit cent quatre-vingt-deux. À sa place, la ville installe un kiosque de bois pour les concerts. Le cyclone de mille neuf cent vingt-huit l’emporte à son tour. Le kiosque suivant sera bâti en béton.'),
-stop('La darse',[62,1.2,113],[24,8,72],4,[3],
+stop('La darse',[62,1.2,113],[24,8,72],5,[3],
 'La darse borde toujours la place. Les goélettes ont disparu.',
 'Six goélettes sont à quai ou au mouillage. Leur nombre et leurs cargaisons sont supposés.',
 'La place s’ouvre sur la darse. Les goélettes transportent marchandises et passagers entre les îles et les communes. Sur le quai, les portefaix passent, un sac sur l’épaule, pieds nus. Une barrique roule vers un entrepôt. Le port fait vivre toute la ville.')
