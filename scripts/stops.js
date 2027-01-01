@@ -139,6 +139,9 @@ stop('La poterne',[29.7,7.4,87.5],[50,11,107],3,[0,3],
 'Regardez cette ouverture discrète dans le rempart, du côté du Galion. Le 22 mai, selon la date retenue par la Direction des affaires culturelles, les résistants quittent le fort. Le dernier épisode se déroule ailleurs, au Matouba. Le 28 mai, Delgrès et ses compagnons font exploser le retranchement de l’habitation d’Anglemont.')
 ]}
 export const planLinks={
+ a:['IGN et DGFiP · Parcellaire Express','Rues et parcelles de Pointe-à-Pitre','https://geoservices.ign.fr/parcellaire-express-pci'],
+ c:['IGN et DGFiP · Parcellaire Express','Rues et parcelles de Basse-Terre','https://geoservices.ign.fr/parcellaire-express-pci'],
+ g:['IGN · Photographies aériennes 1950-1965','Plan d’après la photo aérienne','https://remonterletemps.ign.fr/'],
  b:['Archives départementales de la Guadeloupe · 15 J · 2022','Plan des installations de Beauport','https://www.archivesguadeloupe.fr/2022/12/01/le-plan-de-lusine-sucriere-et-distillerie-de-beauport/'],
  f:['DAC Guadeloupe · Bilan 2011–2013 · p. 27','Plan du fort et sondages archéologiques','https://www.culture.gouv.fr/mc/content/download/157808/file/BSR%202011%20-%202013.pdf?inLanguage=fre-FR&version=3#page=28']
 }
@@ -165,6 +168,70 @@ stops.b.push(stop('La manœuvre du train',[10.0,1.7,11.0],[17.6,2.3,6.4],0,[3,2,
 'La locomotive reprend les Brookville à trois essieux conservées sur le site. Le fanion et la course du train sont illustratifs.',
 'Regardez la locomotive jaune. Deux machines de ce type sont conservées à Beauport, avec leur moteur Caterpillar. Elles circulaient sur une voie d’un mètre vingt. Derrière elle, les paquets s’empilent entre les montants des wagons. Avant les chargeuses mécaniques du début des années soixante, il fallait les monter à la main.'))
 // Fort Delgrès : relief LiDAR HD IGN.
+Object.assign(stops,{
+a:[
+stop('La halle',[-152.4,6.4,-20.7],[-104,11,10],1,[1,0],
+'Le marché Saint-Antoine occupe toujours la place. Sa toiture est aujourd’hui en tôle ondulée.',
+'La halle mesure environ 36 mètres sur 17. Le premier toit était en tuile. Les étals de bois sont supposés.',
+'Dix-huit juillet mille huit cent soixante et onze. Un incendie ravage Pointe-à-Pitre et détruit son marché couvert. Le maire, Alcide Léger, veut le reconstruire en métal, à la mode de l’époque. Les pièces sont fabriquées par la maison Joly, à Argenteuil, puis assemblées ici. Regardez les fermes cintrées et les colonnes de fonte.'),
+stop('La fontaine',[-124.5,2.2,-11],[-112,3.6,2],0,[1,0],
+'La fontaine se trouve devant la halle, du côté de la rue.',
+'Autour du bassin, on remplit les seaux et on étale les paniers.',
+'Devant la halle, la fontaine est inaugurée le même jour que le marché, le dix-sept janvier mille huit cent soixante-quatorze. Elle marque l’arrivée de l’eau courante dans la ville. Avant les robinets dans les maisons, on vient y remplir les seaux et on en profite pour échanger des nouvelles.'),
+stop('La place de la Victoire',[116,3,-50],[70,11,22],2,[2],
+'La place est toujours un jardin public. Plusieurs arbres ont été remplacés au fil des cyclones.',
+'Deux doubles allées de sabliers encadrent une pelouse. Le buste du général Frébault est installé en 1892.',
+'La place descend en pente douce vers la mer. Des sabliers forment de longues allées d’ombre. Les premiers ont été plantés sous Victor Hugues, à partir de mille sept cent quatre-vingt-quatorze. En mille neuf cent dix, on vient y marcher, s’asseoir, écouter la musique. Les maisons qui bordent la place associent la pierre au rez-de-chaussée et le bois dans les étages.'),
+stop('Le kiosque',[156,4,-84],[138,7.5,-62],3,[2,4],
+'Un kiosque existe encore sur la place. Il a été reconstruit en béton après le cyclone de 1928.',
+'Le kiosque de bois occupe la place du théâtre incendié en 1882. Son dessin est une hypothèse.',
+'Ici se dressait un théâtre, détruit par le feu en mille huit cent quatre-vingt-deux. À sa place, la ville installe un kiosque de bois pour les concerts. Le cyclone de mille neuf cent vingt-huit l’emporte à son tour. Le kiosque suivant sera bâti en béton.'),
+stop('La darse',[62,1.2,113],[24,8,72],4,[3],
+'La darse borde toujours la place. Les goélettes ont disparu.',
+'Six goélettes sont à quai ou au mouillage. Leur nombre et leurs cargaisons sont supposés.',
+'La place s’ouvre sur la darse. Les goélettes transportent marchandises et passagers entre les îles et les communes. Sur le quai, les portefaix passent, un sac sur l’épaule, pieds nus. Une barrique roule vers un entrepôt. Le port fait vivre toute la ville.')
+,
+stop('La maison Karukéra',[5,4,19],[-9,4.6,45],4,[10,11,12,13],
+'Gaussian splatting de Lucas Sousseing, placé et mis à l’échelle d’après le LiDAR HD de l’IGN. L’ancienne chambre de commerce accueille aujourd’hui la Maison Karukéra.',
+'Le bâtiment actuel n’est pas montré en 1910, car sa date est discutée : 1927 selon le Département, 1827 selon d’autres sources. Une maison type occupe la parcelle.',
+'Au coin du square de la Banque, une façade blanche à deux étages de galeries. C’est l’ancienne chambre de commerce de Pointe-à-Pitre. Lucas Sousseing l’a numérisée. Sa date de construction fait débat : le Département écrit mille neuf cent vingt-sept, d’autres sources mille huit cent vingt-sept. Le vingt-six mai mille neuf cent soixante-sept, les négociations salariales entre ouvriers du bâtiment et patrons y échouent. Sur la place voisine, les forces de l’ordre tirent sur la foule. Le bilan reste discuté : huit morts selon la commission présidée par Benjamin Stora, bien davantage selon d’autres témoignages.')
+],
+c:[
+stop('Les pavillons du marché',[140,5,184],[180,10,166],0,[0],
+'Le marché actuel et son beffroi ont été construits après le cyclone de 1928 par l’architecte Ali Tur.',
+'Les deux pavillons de 1892 sont décrits par l’Inventaire général. Leurs dimensions sont estimées.',
+'Nous sommes au marché de Basse-Terre, vers mille neuf cent dix. Deux pavillons de métal, montés en mille huit cent quatre-vingt-douze, protègent les marchandes du soleil et des averses. Le douze septembre mille neuf cent vingt-huit, un cyclone détruit le marché. Celui que l’on connaît aujourd’hui date des années qui suivent.'),
+stop('La fontaine du marché',[154.6,2.4,177.7],[164,4,184],0,[0],
+'La fontaine ancienne a disparu de la cour du marché.',
+'La fontaine de fonte est du type Val d’Osne. Elle se trouve au milieu du côté de la grand-rue, selon l’Inventaire général.',
+'Au milieu de la cour, une fontaine de fonte. L’Inventaire la rapproche des modèles fondus au Val d’Osne, en Champagne, que l’on commandait sur catalogue pour les villes de France et des colonies.'),
+stop('Le cours Nolivos',[-92,3,-182],[-46,10,-132],2,[1],
+'La promenade a changé d’aspect. La mer était plus proche qu’aujourd’hui.',
+'Le sol pavé et les trois rangs de tamarins sont attestés. La place de chaque arbre est supposée.',
+'Le cours Nolivos est la promenade de la ville. Trois rangs de tamarins abritent les passants de la chaleur. À gauche, la mer est toute proche. Plus tard, des remblais et un boulevard l’ont éloignée. C’est là que l’on voit arriver les bateaux.'),
+stop('L’appontement',[-152,.4,-116],[-112,6,-152],3,[1],
+'L’appontement a disparu. Le front de mer a été remblayé.',
+'L’appontement est dans l’axe de la rue Schœlcher, avec un poste de garde. Sa longueur est estimée.',
+'Basse-Terre n’a pas de port abrité. Les navires restent au mouillage et les barques font le va-et-vient jusqu’à cet appontement de bois. Voyageurs, sacs et barriques passent sous le regard du poste de garde.')
+],
+g:[
+stop('La cour à cannes',[-4,2.4,21],[30,9,44],0,[0,1],
+'La végétation a envahi les halles. Le LiDAR de l’IGN y mesure des arbres de quinze à vingt mètres.',
+'Cabrouets, tas de canne et rails occupent la cour. Le tracé des voies est supposé.',
+'Au Lamentin, l’usine Grosse-Montagne reçoit les cannes du nord de la Basse-Terre. Les bœufs tirent encore les cabrouets pendant que les trains de Moko traversent la Grande Rivière à Goyaves. Ce trafic ferroviaire a duré jusqu’en mille neuf cent soixante-dix.'),
+stop('Les moulins',[-26,3,-20],[-29,3.6,-44],1,[0],
+'Les grandes machines ne sont pas représentées dans la vue actuelle.',
+'Le transporteur, les trois moulins et leurs volants sont placés par hypothèse dans la grande halle.',
+'Entrez sous la halle. Les cannes montent sur un plan incliné, puis les cylindres les écrasent, trois fois de suite. Le jus coule vers la sucrerie. Ce qui reste de la canne, la bagasse, part aux chaudières et chauffe toute l’usine. En mille neuf cent trente-neuf, cent quarante-six ouvriers travaillent à la fabrique.'),
+stop('La cheminée',[-47.5,16,-13.5],[-84,16,24],0,[0,2],
+'Nous n’avons pas pu vérifier ce qu’il reste de la cheminée aujourd’hui.',
+'Son emplacement et son ombre se lisent sur la photo aérienne des années 1950. Sa hauteur, 30 mètres, est estimée.',
+'La cheminée domine la route. Sur la photographie aérienne des années cinquante, son ombre s’allonge sur les toits. C’est cette ombre qui a servi à estimer sa hauteur.'),
+stop('La distillerie',[-78,4,-48],[-50,7,-26],3,[0],
+'De l’autre côté de la route, plusieurs bâtiments industriels subsistent.',
+'Une seule des deux distilleries est détaillée. Les colonnes de cuivre et les cuves sont supposées.',
+'En face de l’usine, de l’autre côté de la route, se trouvent les distilleries. Ici, la mélasse et le jus fermentent, puis passent dans les colonnes de cuivre. Les barriques roulent jusqu’aux cabrouets. Le rhum de Grosse-Montagne partait ensuite vers les bourgs et vers le port.')
+]})
 // Scenes are conjectural. Their bibliographic links document the site and task.
 export const life={
  z:stop('La pesée des cannes',[8.4,-.9,-117.2],[17.2,-.25,-106.9],6,[1,2],'',
@@ -186,6 +253,17 @@ export const life={
  'Mai 1802 · Les servants chargent une pièce au refouloir. Un officier observe la rade. Les places et les tenues sont interprétées.',
  'Vous êtes sur le bastion qui regarde la rade. Le chargeur pousse la charge au fond du canon avec un long refouloir. Un servant soulève l’affût au levier. Derrière la pièce, le chef vise. En mai dix-huit cent deux, Louis Delgrès et ses compagnons défendent ici la liberté acquise en dix-sept cent quatre-vingt-quatorze, face aux troupes de Richepance. Les remparts suivent le relevé de l’IGN. Ces figures sont anonymes.')
 }
+Object.assign(life,{
+ a:stop('Les marchandes',[-119.6,1,-1.8],[-113,2.2,2.2],0,[0,1],'',
+ 'Vers 1910 · Des marchandes vendent à même le sol, près de la fontaine. Les fruits, les vêtements et la place de chacune sont interprétés.',
+ 'Approchez des paniers. Mangues, giraumons, christophines, ignames : beaucoup de marchandes viennent à pied de la campagne, leur charge sur la tête. Elles portent la jupe longue et le madras noué. Les cartes postales du début du siècle montrent ces foules autour de la halle. Ces figures sont anonymes et leurs gestes sont une proposition.'),
+ c:stop('La promenade',[-64,1,-155],[-58,2,-149],2,[1],'',
+ 'Vers 1910 · On se promène, on achète quelques fruits, on discute à l’ombre des tamarins. Les gestes sont interprétés.',
+ 'Sous les tamarins, la ville se croise. Un employé en costume clair, une dame et son ombrelle, une marchande assise derrière ses paniers. Soixante ans après l’abolition de l’esclavage, les écarts de fortune restent grands, et les vêtements le disent. Ces figures sont anonymes.'),
+ g:stop('Le déchargement',[-4,1.6,22],[9,2.6,33],0,[0,1],'',
+ 'Années 1950 · Les ouvriers déchargent la canne à la main. Leur place et leurs gestes sont supposés.',
+ 'La récolte bat son plein. Les paquets de canne passent des cabrouets au sol, puis du sol au transporteur. Un employé note les arrivages des planteurs des environs.')
+})
 for(const v of Object.values(life))v.life=true
 export const visitStops=(k,era,both)=>{
  const base=k==='f'&&(era||both)?stops.f.slice(0,5):stops[k]
