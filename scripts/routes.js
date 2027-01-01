@@ -35,14 +35,18 @@ Object.assign(trail,{
  a:[
  ['La fontaine et la halle',[-113.6,1.8,1.6],[-141,2.4,-16],'La halle et la fontaine sont inaugurées le même jour, le 17 janvier 1874. La fontaine marque l’arrivée de l’eau courante dans la ville.'],
  ['Sous la halle',[-139.5,1.9,-16.6],[-160,2.2,-23.5],'Six fermes cintrées, des colonnes de fonte à volutes : la structure a été commandée à la maison Joly, à Argenteuil. Les étals de bois sont supposés.'],
- ['Les allées de sabliers',[79.5,1.3,15.5],[118,4,-76],'Les sabliers bordent la place sur deux rangs. On s’y promène à l’ombre, en fin de journée. Les bancs sont supposés.'],
+ ['Une rue de maisons créoles',[88,1.6,-52],[30,4,-24],'Maçonnerie en bas, bois en haut, balcons de fer et lucarnes. Les maisons de bois sont placées d’après la BD TOPO de l’IGN. Le décor de chacune est supposé.'],
+ ['L’ancien presbytère',[73,1.6,-131],[99,4.4,-116],'Un grand bâtiment tout en bois, à portique, dans son enclos. Il est construit en 1845, après le séisme de 1843. Son péristyle et son fronton sont rares dans la ville.'],
  ['Le kiosque',[144,2.6,-66],[156,3.6,-84],'Le théâtre de la place brûle en 1882. Un kiosque de bois prend sa place. Son dessin est une proposition.'],
- ['Devant la maison Karukéra',[-7.5,1.2,38.5],[6,2.6,12],'Le relevé de Lucas Sousseing montre l’ancienne chambre de commerce telle qu’elle est aujourd’hui. Passez à « Aujourd’hui » pour la voir. Sa date est discutée : 1827 ou 1927.'],
- ['La darse',[29.3,1.3,81],[57.4,1.4,109],'Les goélettes relient la ville aux autres îles et aux communes. Portefaix, barriques et sacs passent par ce quai.']],
+ ['Les allées de sabliers',[79.5,1.3,15.5],[118,4,-76],'Les sabliers bordent la place sur deux rangs. On s’y promène à l’ombre, en fin de journée. Les bancs sont supposés.'],
+ ['La place de la Victoire',[56,1.5,88],[98,4,22],'La grande esplanade ronde d’aujourd’hui s’étend ici, face à la darse. Vers 1910, c’est un large quai de terre, ouvert sur la pelouse et les allées de sabliers.'],
+ ['La darse',[29.3,1.3,81],[57.4,1.4,109],'Les goélettes relient la ville aux autres îles et aux communes. Portefaix, barriques et sacs passent par ce quai.'],
+ ['Devant la maison Karukéra',[-7.5,1.2,38.5],[6,2.6,12],'Le relevé de Lucas Sousseing montre l’ancienne chambre de commerce telle qu’elle est aujourd’hui. Passez à « Aujourd’hui » pour la voir. Sa date est discutée : 1827 ou 1927.']],
  c:[
  ['Le marché',[161.6,1.8,179.9],[139.8,2.1,182.5],'Deux pavillons de métal de 1892, des galeries en appentis et une fontaine. Le cyclone de 1928 détruit l’ensemble.'],
  ['Sous un pavillon',[147.2,1.8,186.6],[128,2,193],'Les marchandes s’installent au sol ou derrière des bancs de bois. La place de chacune est supposée.'],
- ['Le cours Nolivos',[-60,.8,-150.8],[-93.5,2.2,-193.8],'Trois rangs de tamarins sur une promenade pavée, face à la mer. Le boulevard actuel n’existe pas encore.'],
+ ['Le cours Nolivos',[-60,.8,-150.8],[-93.5,2.2,-193.8],'Trois rangs de tamarins sur une promenade de terre battue, face à la mer. Le boulevard actuel n’existe pas encore.'],
+ ['La maison Chapp',[-86,1.6,-172],[-54,5,-184],'Une façade en pierre volcanique, trois niveaux, des garde-corps de fer. La maison est protégée au titre des monuments historiques.'],
  ['L’appontement',[-122.8,.6,-141.3],[-153.2,.4,-114.3],'Dans l’axe de la rue Schœlcher, l’appontement de bois sert aux voyageurs et aux marchandises. Un poste de garde en surveille l’entrée.'],
  ['La ville vue de la rade',[-180.6,.6,-95.9],[-70,4,-150],'Au bout de l’appontement, on retrouve la ville comme on la découvrait en arrivant par la mer.']],
  g:[
