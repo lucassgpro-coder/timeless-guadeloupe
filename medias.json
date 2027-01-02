@@ -1,5 +1,5 @@
 {
- "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/aeba6f81-a340-4a3a-92b2-a38db405eb3c.zip",
+ "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/f3a5e56c-3b02-466c-8485-18e2d3ad41f6.zip",
  "scripts": {
   "garnison.js": "scripts/garnison.js",
   "foule.js": "scripts/foule.js",
@@ -499,166 +499,166 @@
   },
   "films/pointe-a-pitre-1.jpg": {
    "de": 227926758,
-   "taille": 155928,
-   "sha1": "59061b6b82bbbad134dd25dd124b44adb7711b3e"
+   "taille": 185916,
+   "sha1": "d07b38f51b61b616920978f4c12422054a690aa2"
   },
   "films/pointe-a-pitre-1.mp4": {
-   "de": 228082742,
-   "taille": 545610,
-   "sha1": "c36f90dff98482925028f76e52fb59ed43833772"
+   "de": 228112730,
+   "taille": 1174718,
+   "sha1": "9e15b1a70ccf9f8248ff9fa83f273b849d86ea71"
   },
   "films/pointe-a-pitre-1950.webp": {
-   "de": 228628412,
+   "de": 229287508,
    "taille": 628464,
    "sha1": "1031309f9aafce3eb69355ca8435d16c97ee2d31"
   },
   "films/pointe-a-pitre-2.jpg": {
-   "de": 229256932,
+   "de": 229916028,
    "taille": 163237,
    "sha1": "6cfc2f808d0a30a16079628de28c1e7e66dc7293"
   },
   "films/pointe-a-pitre-2.mp4": {
-   "de": 229420225,
+   "de": 230079321,
    "taille": 835210,
    "sha1": "a4220721839b90235719894af86fb631b893990c"
   },
   "films/pointe-a-pitre-3.jpg": {
-   "de": 230255491,
+   "de": 230914587,
    "taille": 134952,
    "sha1": "a74163938f43e880b27f74c4f54d903b55b65c41"
   },
   "films/pointe-a-pitre-3.mp4": {
-   "de": 230390499,
+   "de": 231049595,
    "taille": 532628,
    "sha1": "894d226d66ab8928d31c38f4caeaa2bc82e66ef2"
   },
   "films/pointe-a-pitre-film.jpg": {
-   "de": 230923186,
-   "taille": 89525,
-   "sha1": "199574becdd84a0d1a42332e3178fdd2a35a7310"
+   "de": 231582282,
+   "taille": 89486,
+   "sha1": "524f260e4f8fdc2b5eb060a51b0320732aefcbe9"
   },
   "films/pointe-a-pitre-film.mp4": {
-   "de": 231012770,
-   "taille": 3581714,
-   "sha1": "919b8b66ccf82b3d2a1a82d76db1efb6b080a914"
+   "de": 231671827,
+   "taille": 4260274,
+   "sha1": "df13de15aac44e1b982f54d6fb6965f7d1e14238"
   },
   "films/pointe-a-pitre-vue-0.jpg": {
-   "de": 234594544,
+   "de": 235932161,
    "taille": 193842,
    "sha1": "7da5586d5f0682de4c571447f7980e932a6824ff"
   },
   "films/pointe-a-pitre-vue-1.jpg": {
-   "de": 234788446,
+   "de": 236126063,
    "taille": 203254,
    "sha1": "6436496b50c62b81a8dd433df3ca04552e3c6c2c"
   },
   "films/trianon-1.jpg": {
-   "de": 234991749,
+   "de": 236329366,
    "taille": 151702,
    "sha1": "d8532f1bd1569c9a2ed9bf188d349e3a6357882e"
   },
   "films/trianon-1.mp4": {
-   "de": 235143500,
+   "de": 236481117,
    "taille": 600135,
    "sha1": "9e36b4eaa29edc12e7c126e62944cc907a320a1c"
   },
   "films/trianon-1950.webp": {
-   "de": 235743688,
+   "de": 237081305,
    "taille": 667928,
    "sha1": "b4d8c7d65a54fff597c53496af31fa9b0554d4ae"
   },
   "films/trianon-2.jpg": {
-   "de": 236411665,
+   "de": 237749282,
    "taille": 162123,
    "sha1": "806e0ab007b5395acbe51189fbfb8845ca90c949"
   },
   "films/trianon-2.mp4": {
-   "de": 236573837,
+   "de": 237911454,
    "taille": 517680,
    "sha1": "3d9c64b5d8314c27f67ece4cfe38509e5635ad24"
   },
   "films/trianon-3.jpg": {
-   "de": 237091566,
+   "de": 238429183,
    "taille": 142678,
    "sha1": "a6c552602ccf04cc657b90d25126a9f25250b8e1"
   },
   "films/trianon-3.mp4": {
-   "de": 237234293,
+   "de": 238571910,
    "taille": 775724,
    "sha1": "b5b92f698818c305e73d715cb7ef3ac17989770b"
   },
   "films/trianon-film.jpg": {
-   "de": 238010069,
+   "de": 239347686,
    "taille": 94542,
    "sha1": "226290037b2e16227a82ce1219df3ad1dd4ce8f2"
   },
   "films/trianon-film.mp4": {
-   "de": 238104663,
+   "de": 239442280,
    "taille": 3588013,
    "sha1": "0eee97821b98add9d54f62446377114707a4622d"
   },
   "films/trianon-vue-0.jpg": {
-   "de": 241692729,
+   "de": 243030346,
    "taille": 235208,
    "sha1": "d76922eafc8c29c306327343d1deea02a1ccdd5a"
   },
   "films/trianon-vue-1.jpg": {
-   "de": 241927990,
+   "de": 243265607,
    "taille": 263187,
    "sha1": "be8cfaaab0654beec428ede61ea96f3260f1a46b"
   },
   "films/zevallos-1.jpg": {
-   "de": 242191227,
+   "de": 243528844,
    "taille": 228576,
    "sha1": "a2376ab83ce701f498e9f621fc7d5aea377d8394"
   },
   "films/zevallos-1.mp4": {
-   "de": 242419853,
+   "de": 243757470,
    "taille": 2111912,
    "sha1": "19d3dc236285891d15a8c84b5f45314f3c842e01"
   },
   "films/zevallos-1950.webp": {
-   "de": 244531819,
+   "de": 245869436,
    "taille": 959462,
    "sha1": "94e68269d04a5953cda5f7ee783241e52515e9f8"
   },
   "films/zevallos-2.jpg": {
-   "de": 245491331,
+   "de": 246828948,
    "taille": 149333,
    "sha1": "9e6d690430d2b0374902cb17ade89550da0b79e2"
   },
   "films/zevallos-2.mp4": {
-   "de": 245640714,
+   "de": 246978331,
    "taille": 805406,
    "sha1": "5bfcc4892221b3cdf3ad2db00b3a1d49139e14d3"
   },
   "films/zevallos-3.jpg": {
-   "de": 246446170,
+   "de": 247783787,
    "taille": 231189,
    "sha1": "731bc0de5d1609de7e0791f9c8e93bf3a087d7c0"
   },
   "films/zevallos-3.mp4": {
-   "de": 246677409,
+   "de": 248015026,
    "taille": 1467045,
    "sha1": "aff6bae1f07761a50da5efb185761d5d4178f88c"
   },
   "films/zevallos-film.jpg": {
-   "de": 248144507,
+   "de": 249482124,
    "taille": 182383,
    "sha1": "c9550856797c915300b9ee871f5dc11403c914a9"
   },
   "films/zevallos-film.mp4": {
-   "de": 248326943,
+   "de": 249664560,
    "taille": 7087928,
    "sha1": "cf6b58cfb369abfba18dd43d1b622e2dca755f57"
   },
   "films/zevallos-vue-0.jpg": {
-   "de": 255414925,
+   "de": 256752542,
    "taille": 302795,
    "sha1": "412b48d642d0ae70e5ed6596b996cdc073768c36"
   },
   "films/zevallos-vue-1.jpg": {
-   "de": 255717774,
+   "de": 257055391,
    "taille": 301669,
    "sha1": "939a4978ba2573d5bfbcd57def819db8799bdaef"
   }
