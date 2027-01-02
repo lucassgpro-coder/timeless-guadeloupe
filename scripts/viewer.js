@@ -141,7 +141,7 @@ export function visit(container,key,onLost,project){
  const ctl=new OrbitControls(cam,dom)
  ctl.enableDamping=true;ctl.dampingFactor=.085;ctl.autoRotateSpeed=.9
  ctl.minDistance=.5;ctl.maxDistance=key==='z'?355:radius[key]*6.4;ctl.zoomToCursor=true;ctl.screenSpacePanning=true
- let epoch=0,split=false,cut=.5,closing=false,raf,last=0,dirty=true,view=0,width=0,height=0,turn=false,open=false,solo=false
+ let epoch=0,split=false,cut=.5,closing=false,raf,last=0,dirty=true,vu=true,view=0,width=0,height=0,turn=false,open=false,solo=false
  let ombreM=0,showPeople=document.querySelector('#figures').getAttribute('aria-pressed')==='true',tick=0,sceneTime=0
  let stackData
  let versions=[null,null],inFlight=[null,null],abort=new AbortController()
@@ -229,6 +229,8 @@ export function visit(container,key,onLost,project){
  }
  let flight=null,feature=null
  const ro=new ResizeObserver(fit);ro.observe(container);fit();reset()
+ // rien n'est calculé quand la vue sort de l'écran
+ const io=new IntersectionObserver(l=>{vu=l[l.length-1].isIntersecting;if(vu)mark()});io.observe(container)
  // Interpolate the camera and its target together. Pointer input always takes priority.
  function stopFlight(){flight=null;feature=null}
  ctl.addEventListener('start',stopFlight)
@@ -267,7 +269,7 @@ export function visit(container,key,onLost,project){
   if(closing)return
   raf=requestAnimationFrame(draw)
   const dt=Math.min(.075,(now-last)/1000);last=now
-  if(document.hidden||document.querySelector('dialog[open]'))return
+  if(document.hidden||!vu||document.querySelector('dialog[open]'))return
   if(flight)animateFrame(now)
   else if(walking>=0)move(dt)
   else if(chapter>=0){
@@ -413,7 +415,7 @@ export function visit(container,key,onLost,project){
    options(opts){turn=opts.sails;open=opts.roof;solo=opts.isolate;modes()},
    zoom(f){stopFlight();cam.position.sub(ctl.target).multiplyScalar(f).add(ctl.target);ctl.update();mark()},
    rotate(yes){if(yes)stopFlight();ctl.autoRotate=yes;mark()}, reset,
-   dispose(){if(closing)return;closing=true;abort.abort();ro.disconnect()
+   dispose(){if(closing)return;closing=true;abort.abort();ro.disconnect();io.disconnect()
     cancelAnimationFrame(raf);ctl.dispose();overlay?.remove();versions.forEach(v=>{v?.world.dispose();v?.mixer?.stopAllAction();clear(v?.scene)});dom.removeEventListener('webglcontextlost',onLost);render.dispose();render.forceContextLoss();dom.remove()}
  }
 }

@@ -357,8 +357,11 @@ function dress(group,key){
 export function cast(scene,key,past,model){
  // Beauport : personnages, gestes et train issus de la reconstitution des années 1950.
  const relief=key==='f'?fort(scene,model,past):key==='z'?zevallos(scene,model,past):/[pmtacg]/.test(key)?domaine(scene,model,past,key):null
- if(relief&&(past||/[tacg]/.test(key)))return {group:relief.figures,update:t=>relief.update(t,regard)}
+ if(relief)return {group:relief.figures,update:t=>relief.update(t,regard)}
  if(past&&key==='b'){const v=vie(scene,model);v.update(0);return {group:v.groupe,update:v.update}}
+ if(key==='b'){          // visiteurs d'aujourd'hui, chargés seulement dans cette vue
+  const g=new T.Object3D;g.name='Visiteurs';scene.add(g);let v=null;import('./actuel.js').then(m=>m.actuel('b',g,g,{leger:innerWidth<760})).then(q=>{v=q;dispatchEvent(new Event('decor-pret'))}).catch(e=>console.warn('Actuel',e));return {group:g,update:t=>v?.image(t,regard)}
+ }
  const group=joint(scene,0,0,0),people=[]
  group.name='Figures_interprétées'
  const train=past&&model?.getObjectByName('Train_Beauport')

@@ -97,7 +97,7 @@ export function fort(scene,modele,passe){
   if(o.name==='Terrain_REV'||/Abords_interpret/.test(o.name)||o.position.y===-20)o.visible=false
   else if(o.position.y===-19.5){o.position.set(-2800,-36.55,900);o.scale.set(9,6,1)}
  }
- const lecteurs=[],marcheurs=[],leger=innerWidth<760;let pret=false,troupe=null
+ const lecteurs=[],marcheurs=[],leger=innerWidth<760;let pret=false,troupe=null,vif=null
  ;(async()=>{
   const g=(await lire(await charger('/modeles/fort-'+(passe?'1802':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg')
   let canon,nappe;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&(o.name==='Relief_fort'||o.parent.name==='Relief_fort')&&/^Sol_/.test(o.material.name)){relief(o);nappe=o}})
@@ -152,6 +152,8 @@ export function fort(scene,modele,passe){
   }
   if(passe){const m=new T.Object3D,reculer=(i,d)=>{const [x,y,z,a]=pieces[i];m.position.set(x-Math.sin(a)*d,y,z-Math.cos(a)*d);m.rotation.set(0,a,0);m.scale.setScalar(1.6);m.updateMatrix();for(const c of corps){c.setMatrixAt(i,m.matrix);c.instanceMatrix.needsUpdate=true}}
    const f=new T.Object3D;f.name='Foule_1802';f.userData.foule=true;gens.add(f);troupe=await garnison(f,gens,pieces,reculer,leger)}
+  // visiteurs d'aujourd'hui et vent : chargés seulement dans cette vue
+  if(!passe){const f=new T.Object3D;f.name='Visiteurs';f.userData.foule=true;gens.add(f);vif=await import('./actuel.js').then(m=>m.actuel('f',racine,f,{leger})).catch(e=>console.warn('Actuel',e))}
   pret=true
  })().catch(e=>console.warn('Fort',e))
  // rondes dans la cour : aller, demi-tour, retour
@@ -160,7 +162,7 @@ export function fort(scene,modele,passe){
  return {figures:gens,update(t){
   if(!pret)return
   for(const o of gens.children)if(!o.isMesh)o.visible=o.userData.foule||!!o.userData.sortie===etat.sortie
-  troupe?.image(t,regard)
+  troupe?.image(t,regard);vif?.image(t,regard)
   for(const [m,d,b] of lecteurs)if(b.visible)m.setTime((t+d)%6)
   for(const [q,k,d] of marcheurs){const [[a,b],[c,e],v,s,seul]=R[k];if(!!seul!==etat.sortie)continue;const L=Math.hypot(c-a,e-b);let u=(t*v+s)%(seul?L:2*L);const r=u>L;if(r)u=2*L-u;const x=a+(c-a)*u/L,z=b+(e-b)*u/L;q.position.set(x,sol(x,z)+.03,z);q.rotation.y=Math.atan2(c-a,e-b)+(r?PI:0)}
  }}
