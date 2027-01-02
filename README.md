@@ -75,8 +75,9 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 ## Pointe-à-Pitre, aujourd'hui
 
 - Volumes et toits : LiDAR HD et BD TOPO de l'IGN. Écart médian des toits au relevé : 0,10 m. Sols : orthophotographie de l'IGN, redessinée au sol pour la place de la Victoire et la place du marché
-- Façades : 429 façades reprojetées à partir de photographies à 360° du 4 février 2026, publiées sur Panoramax (instance IGN, producteur « gds », Licence Ouverte Etalab 2.0). Chaque prise de vue est recalée sur la ligne des toits du LiDAR. Passants et numéros de téléphone effacés
-- Supposé : les murs des rues non photographiées (travées réelles répétées), rambarde du kiosque, lampadaires, voitures, étals. Monument aux morts simplifié. Fonction et date des bassins en losange non trouvées
+- Façades : 446 façades reprojetées à partir de photographies à 360° du 4 février 2026, publiées sur Panoramax (instance IGN, producteur « gds », Licence Ouverte Etalab 2.0). Chaque prise de vue est recalée sur la ligne des toits du LiDAR. Passants et numéros de téléphone effacés
+- Marché : photographies de Lucas Sousseing, 19 mars 2024 (Nikon Z6). Fontaine, tour à dôme, arbres, bornes, dalles et façades du sud de la place. Maison de bois du 46 rue Jean-Jaurès : travées reprises sur d'autres maisons de bois, le bâtiment lui-même est hors du modèle
+- Supposé : le dos de la fontaine et de la tour, l'ordre des bornes peintes, les étages de la boutique Dody (redessinés d'après photo), les murs des rues non photographiées (travées réelles répétées), rambarde du kiosque, lampadaires, voitures, étals. Monument aux morts simplifié. Fonction et date des bassins en losange non trouvées
 
 ## Basse-Terre, vers 1910
 
