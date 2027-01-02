@@ -49,19 +49,23 @@ function libreV(X,k,x,z){
  return h>s+.02||Math.hypot(solD(k,x+.7,z)-solD(k,x-.7,z),solD(k,x,z+.7)-solD(k,x,z-.7))<1.3
 }
 // Sols redessinés d'après l'image aérienne : on garde leurs couleurs, avec un grain fin de près
-function grainFin(m,herbe){          // sol des places vu de près : joints ravivés, grain de matière neutre (luminance seule, aucune teinte ajoutée)
- const terre=image('/modeles/terre.jpg')
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,{terre:{value:terre},brin:{value:herbe}})
+function grainFin(m,herbe,dalle){          // sol des places vu de près : joints ravivés, grain de matière neutre (luminance seule, aucune teinte ajoutée)
+ // dalle : carreau de 8 m de la place du marché (sites/photo_sol.py), posé exactement comme dans sites/sol_hd.py (dallage) : il affine les vraies dalles de près, sans ajouter de motif
+ const terre=image('/modeles/terre.jpg'),PRES=dalle?`vec2 g_=vec2(vMapUv.x*120.-97.9,38.1-98.*vMapUv.y);float u_=g_.x*.97630-g_.y*.21644,v_=g_.x*.21644+g_.y*.97630;vec2 s1=vec2(u_,v_-2.27)/8.,s2=vec2(v_,-2.27-u_)/8.;
+   vec3 f1=texture2D(dalle,s1).rgb/max(textureLod(dalle,s1,1.9).rgb,.02),f2=texture2D(dalle,s2).rgb/max(textureLod(dalle,s2,1.9).rgb,.02);float al=step(-2.15,v_)*step(v_,2.27)*step(-78.,u_),pv=smoothstep(.20,.30,lumi(diffuseColor.rgb))*(1.-smoothstep(1.02,1.15,diffuseColor.g/max(diffuseColor.r,.004)));
+   diffuseColor.rgb*=mix(vec3(1.),clamp(mix(f2,f1,al),.5,1.8),pv*(1.-smoothstep(9.,24.,d)));pierre=mix(pierre,1.,pv*.85);joint=mix(joint,1.,pv*.8);`:''
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{terre:{value:terre},brin:{value:herbe},dalle:{value:dalle||terre}})
   s.vertexShader='varying vec3 vMonde;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.)).xyz;')
-  s.fragmentShader='varying vec3 vMonde;uniform sampler2D terre,brin;\nfloat lumi(vec3 c){return dot(c,vec3(.3,.55,.15));}\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  s.fragmentShader='varying vec3 vMonde;uniform sampler2D terre,brin,dalle;\nfloat lumi(vec3 c){return dot(c,vec3(.3,.55,.15));}\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    {float d=distance(cameraPosition,vMonde),p=1.-smoothstep(14.,70.,d),q=1.-smoothstep(4.,16.,d);vec2 w=vMonde.xz,r=mat2(.8,.6,-.6,.8)*w;
    float v=smoothstep(1.04,1.2,diffuseColor.g/max(diffuseColor.r,.004));
    float l=lumi(texture2D(map,vMapUv).rgb),f=lumi(texture2D(map,vMapUv,2.2).rgb);float joint=clamp(l/max(f,.01),.6,1.5);
    float a=lumi(texture2D(terre,w*.47).rgb)/max(lumi(textureLod(terre,w*.47,6.).rgb),.01),b=lumi(texture2D(terre,r*1.9).rgb)/max(lumi(textureLod(terre,r*1.9,6.).rgb),.01);
    float h=lumi(texture2D(brin,w*.45).rgb)/max(lumi(textureLod(brin,w*.45,6.).rgb),.01),g=lumi(texture2D(brin,r*1.3).rgb)/max(lumi(textureLod(brin,r*1.3,6.).rgb),.01);
    float pierre=mix(1.,clamp(a,.6,1.5),p*.26)*mix(1.,clamp(b,.55,1.6),q*.30),vert=mix(1.,clamp(h,.5,1.7),p*.62)*mix(1.,clamp(g,.5,1.7),q*.45);
+   ${PRES}
    diffuseColor.rgb*=mix(1.,joint,p*.55)*mix(pierre,vert,v);}`)}
- m.customProgramCacheKey=()=>'pave2'
+ m.customProgramCacheKey=()=>dalle?'pave-dalles':'pave2'
 }
 // Lumière douce dans les feuillages : normales tournées vers l'extérieur de la couronne
 function houppier(o){o.traverse(m=>{if(!m.isMesh||!/^Feuille/.test(m.material.name))return;const p=m.geometry.attributes.position,n=new Float32Array(p.count*3);m.geometry.computeBoundingSphere();const c=m.geometry.boundingSphere.center;for(let i=0;i<p.count;i++){const x=p.getX(i)-c.x,y=p.getY(i)-c.y+1.2,z=p.getZ(i)-c.z,l=Math.hypot(x,y,z)||1;n.set([x/l,y/l,z/l],i*3)}m.geometry.setAttribute('normal',new T.BufferAttribute(n,3));m.material.side=2;m.material.roughness=.95})}
@@ -77,7 +81,7 @@ export function domaine(scene,modele,passe,cle){
   g.updateMatrixWorld(true)
   for(const o of [...g.children]){if(/^Relief_/.test(o.name)&&!/lointain/.test(o.name)){nappe=o;H[cle+e]=relever(cle,o)}if(/^Place_/.test(o.name))pavages.push(o);if(/^Case_/.test(o.name)){cases.push(o);g.remove(o)}if(/^Arbre_ville/.test(o.name)){grands.push(o);g.remove(o)}}
   for(const o of pavages)relever(cle,o).H.forEach((y,i)=>{if(y>-900)H[cle+e].H[i]=y})          // places découpées dans la même maille
-  g.traverse(o=>{if(!o.isMesh)return;const so=/^(Relief|Place)_/.test(o.name);if(/^Pave_/.test(o.material.name))grainFin(o.material,herbe);if(leger&&/^Photo_/.test(o.material.name)&&o.material.map?.image?.width>2048){const q=o.material.map.image,c=document.createElement('canvas');c.width=2048;c.height=Math.round(q.height*2048/q.width);c.getContext('2d').drawImage(q,0,0,c.width,c.height);o.material.map.image=c;q.close?.();o.material.map.needsUpdate=true}o.receiveShadow=true;o.castShadow=!so;if(o.material.map)o.material.map.anisotropy=8;if(!so)o.material.side=2;if(/^Eau_mare/.test(o.material.name)){o.material.roughness=.12;o.material.metalness=.25;o.castShadow=false}if(/^Tuiles/.test(o.material.name))o.material.color.set(0xd6cabd);if(/^(Calcaire|Pierre_taille|Badigeon|Dalles)/.test(o.material.name))o.material.color.set(0xe2eaf5);matieresSol(o.material,herbe,passe||cle==='p'?1.5:3)})
+  g.traverse(o=>{if(!o.isMesh)return;const so=/^(Relief|Place)_/.test(o.name);if(/^Pave_/.test(o.material.name))grainFin(o.material,herbe,/marche/.test(o.material.name)&&image('/modeles/dalles_marche.webp'));if(leger&&/^Photo_/.test(o.material.name)&&o.material.map?.image?.width>2048){const q=o.material.map.image,c=document.createElement('canvas');c.width=2048;c.height=Math.round(q.height*2048/q.width);c.getContext('2d').drawImage(q,0,0,c.width,c.height);o.material.map.image=c;q.close?.();o.material.map.needsUpdate=true}o.receiveShadow=true;o.castShadow=!so;if(o.material.map)o.material.map.anisotropy=8;if(!so)o.material.side=2;if(/^Eau_mare/.test(o.material.name)){o.material.roughness=.12;o.material.metalness=.25;o.castShadow=false}if(/^Tuiles/.test(o.material.name))o.material.color.set(0xd6cabd);if(/^(Calcaire|Pierre_taille|Badigeon|Dalles)/.test(o.material.name))o.material.color.set(0xe2eaf5);matieresSol(o.material,herbe,passe||cle==='p'?1.5:3)})
   racine.add(g);gazon(racine,pavages.find(o=>/victoire/.test(o.name))||nappe,H[cle+e],leger);panneaux(L.arbres[passe?0:1].filter((_,i)=>!leger||i%2),place)
   grands.sort((a,b)=>a.name<b.name?-1:1).forEach((o,n)=>{houppier(o);place(o,L.x[e].grands.filter(q=>q[5]===n))})
   if(!passe){if(cle==='a')await splat('/modeles/karukera.glz',racine,leger);return}
