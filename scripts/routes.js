@@ -34,14 +34,15 @@ export const trail={
 Object.assign(trail,{
  a:[
  ['La fontaine et la halle',[-113.6,1.8,1.6],[-141,2.4,-16],'La halle et la fontaine sont inaugurées le même jour, le 17 janvier 1874. La fontaine marque l’arrivée de l’eau courante dans la ville.'],
- ['Sous la halle',[-139.5,1.9,-16.6],[-160,2.2,-23.5],'Six fermes cintrées, des colonnes de fonte à volutes : la structure a été commandée à la maison Joly, à Argenteuil. Les étals de bois sont supposés.'],
- ['Une rue de maisons créoles',[88,1.6,-52],[30,4,-24],'Maçonnerie en bas, bois en haut, balcons de fer et lucarnes. Les maisons de bois sont placées d’après la BD TOPO de l’IGN. Le décor de chacune est supposé.'],
+ ['Sous la halle',[-139.5,1.9,-16.6],[-160,2.2,-23.5],'Six fermes cintrées, des colonnes de fonte à volutes : la structure vient de la maison Joly, à Argenteuil. En 1906, une carte postale montre déjà le toit de tôle. Les étals de bois sont supposés.'],
+ ['Une rue de maisons créoles',[85,1.6,-54],[30,4,-24],'Maçonnerie en bas, bois en haut, balcons de fer et lucarnes. Les maisons de bois sont placées d’après la BD TOPO de l’IGN. Le décor de chacune est supposé.'],
  ['L’ancien presbytère',[73,1.6,-131],[99,4.4,-116],'Un grand bâtiment tout en bois, à portique, dans son enclos. Il est construit en 1845, après le séisme de 1843. Son péristyle et son fronton sont rares dans la ville.'],
  ['Le kiosque',[144,2.6,-66],[156,3.6,-84],'Le théâtre de la place brûle en 1882. Un kiosque de bois prend sa place. Son dessin est une proposition.'],
  ['Les allées de sabliers',[79.5,1.3,15.5],[118,4,-76],'Les sabliers bordent la place sur deux rangs. Victor Hugues les fait planter à partir de 1794. Les bancs et la place de chaque arbre sont supposés.'],
  ['La place de la Victoire',[56,1.5,88],[98,4,22],'L’esplanade ronde, ou agora, date de 1995. Vers 1910, la place s’ouvre directement sur la darse. Le sol de terre et la pelouse sont supposés.'],
  ['La darse',[29.3,1.3,81],[57.4,1.4,109],'Les goélettes relient la ville aux autres îles et aux communes. Portefaix, barriques et sacs passent par ce quai.'],
- ['Devant la maison Karukéra',[-7.5,1.2,38.5],[6,2.6,12],'Le relevé de Lucas Sousseing montre l’ancienne chambre de commerce telle qu’elle est aujourd’hui. Passez à « Aujourd’hui » pour la voir. Sa date est discutée : 1827 ou 1927.']],
+ ['Devant la maison Karukéra',[-7.5,1.2,38.5],[6,2.6,12],'Le relevé de Lucas Sousseing montre l’ancienne chambre de commerce telle qu’elle est aujourd’hui. Passez à « Aujourd’hui » pour la voir. Sa date est discutée : 1827 ou 1927.'],
+ ['L’église Saint-Pierre-et-Saint-Paul',[59,4,-143],[64,9,-166],'L’église rouvre en 1853, dix ans après le séisme. Sa charpente de métal vient de la maison Joly, comme la halle du marché. La façade suit une carte postale ancienne. Le dessin du clocher est supposé.']],
  c:[
  ['Le marché',[161.6,1.8,179.9],[139.8,2.1,182.5],'Deux pavillons de métal de 1892, des galeries en appentis et une fontaine. Le cyclone de 1928 détruit l’ensemble.'],
  ['Sous un pavillon',[147.2,1.8,186.6],[128,2,193],'Les marchandes s’installent au sol ou derrière des bancs de bois. La place de chacune est supposée.'],
