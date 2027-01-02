@@ -1,6 +1,6 @@
 // Zévallos : relief LiDAR HD de l'IGN, usine et travail vers 1875, voisinage d'aujourd'hui (Blender). Maison et cheminée : relevés REV.
 import * as T from './three.mjs'
-import {charger,lire,image,matieresSol,panneaux,brume,gazon} from './fort.js'
+import {charger,lire,image,matieresSol,panneaux,brume,gazon,regard} from './fort.js'
 import {fagot} from './vie.js'
 import {solz,releverSol,champ,versChamp,parcelles,arbresz,champSol} from './zevallos-sol.js'
 // Le LiDAR HD de l'IGN mesure la cheminée à 21,9 m au-dessus du sol. Le relevé avait été mis à l'échelle sur 17 m.
@@ -12,7 +12,7 @@ export function zevallos(scene,modele,passe){
  if(monde)for(const o of monde.children)if(o!==racine&&o.renderOrder!==-3000)o.visible=false
  for(const o of modele.children){if(/^A\W/.test(o.name)||/coupe$/.test(o.name)&&/Sol/.test(o.name))o.visible=false}
  if(passe)modele.traverse(o=>{if(!o.isMesh)return;for(const [q,c,r] of NEUF)if(q.test(o.name)||q.test(o.material.name)){o.material=o.material.clone();o.material.map=null;o.material.color?.set(c);o.material.roughness=r;o.material.metalness=0}})
- const lecteurs=[],marcheurs=[],leger=innerWidth<760,train=new T.Object3D();racine.add(train);let pret=false
+ const lecteurs=[],marcheurs=[],leger=innerWidth<760,train=new T.Object3D();racine.add(train);let pret=false,vif=null
  ;(async()=>{
   const g=(await lire(await charger('/modeles/zevallos-'+(passe?'1875':'actuel')+'.glb'))).scene,herbe=image('/modeles/herbe.jpg'),gab={}
   let nappe;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&o.name==='Relief_zev'){releverSol(o);nappe=o}})
@@ -21,7 +21,7 @@ export function zevallos(scene,modele,passe){
   racine.add(g);if(nappe)gazon(racine,nappe,champSol(),leger)
   const place=(o,l,ombre=true,dans=racine)=>{if(l.length)o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,e],k)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(e??1);r.updateMatrix();i.setMatrixAt(k,r.matrix)});i.castShadow=ombre;i.receiveShadow=true;i.frustumCulled=false;dans.add(i)})}
   panneaux(arbresz[passe?'passe':'actuel'].filter((_,i)=>!leger||i%2),place)
-  if(!passe){pret=true;return}
+  if(!passe){vif=await import('./actuel.js').then(m=>m.actuel('z',racine,gens,{leger})).catch(e=>console.warn('Actuel',e));pret=true;return}          // vent seulement : accès du public non confirmé
   const r=alea(4207),data=await charger('/modeles/zevallos-vie.glb')
   // palmiers royaux : une allée est rapportée, sa place est supposée
   const pal=[];for(let k=0;k<10;k++)for(const x of [-5.2,5.2]){const z=-24-k*8.2;pal.push([x,solz(x,z)-.1,z,r()*6.3,1+r()*.25])}
@@ -77,6 +77,7 @@ export function zevallos(scene,modele,passe){
  })().catch(e=>console.warn('Zévallos',e))
  const R={p:[[18.8,-125.6],[8.2,-141.2],1.05],s:[[-10.8,15.2],[11,12.6],1]}
  return {figures:gens,update(t){
+  vif?.image(t,regard)
   if(!pret||!lecteurs.length)return
   for(const [m,d] of lecteurs)m.setTime((t+d)%6)
   const u=(t*.35+7.4)%12.9,x=20.6-u;train.position.set(x,solz(x,-117)+.215,-117)

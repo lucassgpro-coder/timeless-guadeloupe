@@ -1,6 +1,7 @@
 {
  "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_33drmmp7Mowg9q6yMNk0wxflx1I/f3a5e56c-3b02-466c-8485-18e2d3ad41f6.zip",
  "scripts": {
+  "actuel.js": "scripts/actuel.js",
   "garnison.js": "scripts/garnison.js",
   "foule.js": "scripts/foule.js",
   "fumee.js": "scripts/fumee.js",
