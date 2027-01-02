@@ -65,18 +65,21 @@ Les maquettes et le code de la carte V7 (84 fichiers) sont stockés avec le Work
 ## Pointe-à-Pitre, vers 1910
 
 - Rues et parcelles : Parcellaire Express, comparé aux photographies aériennes IGN 1950-1965. Relief : LiDAR HD
+- Marché : carte postale « No 44 », oblitérée en 1906, et carte de G. de Chambertrand, non datée, communiquées par Lucas Sousseing. Toit de tôle, lanterneau, vasque à huit côtés, grands arbres, foule. L'Inventaire signale un premier toit en tuile, déjà remplacé en 1906
+- Église : notice IA97100213, façade d'après la carte « Sortie de messe » (éd. Phos), hauteurs du LiDAR HD. Les cartes postales servent de référence de forme, elles ne sont pas reproduites
 - Halle et fontaine de 1874, place de la Victoire, théâtre et kiosque, port : Inventaire général, notices IA97100207, 208, 204, 881 et 211
 - Maison Karukéra (vue d'aujourd'hui) : Gaussian splatting de Lucas Sousseing, 357 000 points gardés sur 1,08 million, calé en position, orientation et échelle sur le LiDAR HD (écart médian des toits et des murs : environ 0,2 m). Affiché par `splat.js`. L'arrière, hors du champ du relevé, est un volume simple. Date discutée : 1927 (Département) ou 1827 (Caraib Creole News, citant la présidente du Comité du tourisme)
 - Types de maisons : photographies et cartes postales des années 1900 (Wikimedia Commons, catégorie « Postcards of Pointe-à-Pitre »), Sites et Monuments (maison natale de Saint-John Perse), Patrimoine pointois (maisons en fer et brique)
 - Maisons de bois : BD TOPO, champ « matériaux des murs » (178 bâtiments en bois dans le secteur), avec leur nombre d'étages
 - Monuments protégés placés à leurs coordonnées : ancien hôtel de ville, maison natale de Saint-John Perse, maison Souques-Pagès, musée L'Herminier, Musarth, caserne. Ancien presbytère : parcelle AL 332, d'après la notice Mérimée PA00105882. Sa galerie est datée de 1889 (Patrimoine pointois) ou de 1940 (Mérimée) : elle n'est montrée qu'aujourd'hui
-- Supposé : dessin et couleur de chaque façade, étals, marchandises, goélettes, dessin du kiosque, clocher et dimensions de l'église, vêtements, place de chacun
+- Supposé : dessin et couleur de chaque façade, étals, marchandises, goélettes, dessin du kiosque, clocher, place de la gendarmerie et du buste de Gourbeyre, espèce des arbres du marché, bassin au sol et enfants de la fontaine, vêtements, place de chacun
 
 ## Pointe-à-Pitre, aujourd'hui
 
 - Volumes et toits : LiDAR HD et BD TOPO de l'IGN. Écart médian des toits au relevé : 0,10 m. Sols : orthophotographie de l'IGN, redessinée au sol pour la place de la Victoire et la place du marché
 - Façades : 446 façades reprojetées à partir de photographies à 360° du 4 février 2026, publiées sur Panoramax (instance IGN, producteur « gds », Licence Ouverte Etalab 2.0). Chaque prise de vue est recalée sur la ligne des toits du LiDAR. Passants et numéros de téléphone effacés
 - Marché : photographies de Lucas Sousseing, 19 mars 2024 (Nikon Z6). Fontaine, tour à dôme, arbres, bornes, dalles et façades du sud de la place. Maison de bois du 46 rue Jean-Jaurès : travées reprises sur d'autres maisons de bois, le bâtiment lui-même est hors du modèle
+- Abords de la maison Karukéra : photo de drone de Lucas Sousseing, 24 février 2026. Kiosque : forme d'après une carte postale de P. Candalen, postérieure à 1930. Immeuble à l'angle sud-est du marché et maisons voisines : deux photos récentes communiquées par Lucas Sousseing
 - Supposé : le dos de la fontaine et de la tour, l'ordre des bornes peintes, les étages de la boutique Dody (redessinés d'après photo), les murs des rues non photographiées (travées réelles répétées), rambarde du kiosque, lampadaires, voitures, étals. Monument aux morts simplifié. Fonction et date des bassins en losange non trouvées
 
 ## Basse-Terre, vers 1910
