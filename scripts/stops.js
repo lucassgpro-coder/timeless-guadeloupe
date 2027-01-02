@@ -170,7 +170,7 @@ stops.b.push(stop('La manœuvre du train',[10.0,1.7,11.0],[17.6,2.3,6.4],0,[3,2,
 // Fort Delgrès : relief LiDAR HD IGN.
 Object.assign(stops,{
 a:[
-stop('La halle',[-152.4,6.4,-20.7],[-104,11,10],1,[1,0],
+stop('La halle',[-152.4,6.4,-20.7],[-116.5,9.5,3],1,[1,0],
 'Le marché Saint-Antoine occupe toujours la place. Sa toiture est aujourd’hui en tôle ondulée.',
 'La halle mesure environ 36 mètres sur 17. Le premier toit était en tuile. Les étals de bois sont supposés.',
 'Dix-huit juillet mille huit cent soixante et onze. Un incendie ravage Pointe-à-Pitre et détruit son marché couvert. Le maire, Alcide Léger, veut le reconstruire en métal, à la mode de l’époque. Les pièces sont fabriquées par la maison Joly, à Argenteuil, puis assemblées ici. Regardez les fermes cintrées et les colonnes de fonte.'),
