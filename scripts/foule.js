@@ -2,16 +2,20 @@
 import * as T from './three.mjs'
 const cache={}
 const lire=u=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw Error('Foule indisponible');return r.arrayBuffer()}).catch(e=>{delete cache[u];throw e})
-function gabarit(h,buf,base,temps){
- const q=new Uint16Array(buf,base+h.p,h.f*h.v*3),tri=new Uint16Array(buf,base+h.i,h.t*3),cou=new Uint8Array(buf,base+h.c,h.v*3),d=new Float32Array(h.v*h.f*2*4),pos=new Float32Array(h.v*3),col=new Float32Array(h.v*3),n=new Float32Array(h.v*3)
+// « commun » : les variantes de vêtement partagent le même geste (positions, triangles, matière) et n'ajoutent que leurs couleurs
+function gabarit(h,buf,base,temps,commun){
+ const cou=new Uint8Array(buf,base+h.c,h.v*3),col=new Float32Array(h.v*3);for(let i=0;i<h.v*3;i++)col[i]=(cou[i]/255)**2.2
+ const k=commun[h.p]??=forme(h,buf,base,temps),g=new T.BufferGeometry;g.setAttribute('position',k.pos);g.setAttribute('normal',k.nor);g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(k.tri);return {g,m:k.m}
+}
+function forme(h,buf,base,temps){
+ const q=new Uint16Array(buf,base+h.p,h.f*h.v*3),tri=new Uint16Array(buf,base+h.i,h.t*3),d=new Float32Array(h.v*h.f*2*4),pos=new Float32Array(h.v*3),n=new Float32Array(h.v*3)
  for(let f=0;f<h.f;f++){
   const o=f*h.v;n.fill(0)
   for(let i=0;i<h.v;i++)for(let k=0;k<3;k++)d[(o+i)*4+k]=h.lo[k]+q[(o+i)*3+k]/65535*h.e
   for(let i=0;i<tri.length;i+=3){const [a,b,c]=[tri[i],tri[i+1],tri[i+2]],A=(o+a)*4,B=(o+b)*4,C=(o+c)*4,ux=d[B]-d[A],uy=d[B+1]-d[A+1],uz=d[B+2]-d[A+2],vx=d[C]-d[A],vy=d[C+1]-d[A+1],vz=d[C+2]-d[A+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const j of [a,b,c]){n[j*3]+=x;n[j*3+1]+=y;n[j*3+2]+=z}}
   for(let i=0;i<h.v;i++){const l=Math.hypot(n[i*3],n[i*3+1],n[i*3+2])||1,p=((h.f+f)*h.v+i)*4;d[p]=n[i*3]/l;d[p+1]=n[i*3+1]/l;d[p+2]=n[i*3+2]/l}
  }
- for(let i=0;i<h.v;i++)for(let k=0;k<3;k++){pos[i*3+k]=d[i*4+k];col[i*3+k]=(cou[i*3+k]/255)**2.2}
- const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(h.v*3).map((_,i)=>i%3===1?1:0),3));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(new T.BufferAttribute(tri.slice(),1))
+ for(let i=0;i<h.v;i++)for(let k=0;k<3;k++)pos[i*3+k]=d[i*4+k]
  const t=new T.Texture;Object.assign(t,{isDataTexture:true,image:{data:d,width:h.v,height:h.f*2},format:1023,type:1015,minFilter:1003,magFilter:1003,generateMipmaps:false,flipY:false,unpackAlignment:1,needsUpdate:true})
  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.86});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{gestes:{value:t},temps,duree:{value:h.T}})
   // la couleur d'instance porte : teinte, phase, allure
@@ -22,17 +26,17 @@ function gabarit(h,buf,base,temps){
       gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.60,.70,.77),.72*(1.-exp(-vFogDepth*.0011)));
      #endif`)}
  m.customProgramCacheKey=()=>'foule'+h.f
- return {g,m,T:h.T}
+ return {m,pos:new T.BufferAttribute(pos,3),nor:new T.BufferAttribute(new Float32Array(h.v*3).map((_,i)=>i%3===1?1:0),3),tri:new T.BufferAttribute(tri.slice(),1)}
 }
 // liste : {n:geste, x, y, z, a:cap, p:phase, e:échelle, v:allure} ; bouge(t) peut déplacer x, y, z, a
 export async function foule(url,parent,{leger=false,pres=42}={}){
- const buf=await lire(url),L=new DataView(buf).getUint32(0,true),tete=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,L))),temps={value:0},G={}
- for(const h of tete)if(!(leger&&!h.nom.endsWith('~')&&tete.length>40&&false))G[h.nom]=gabarit(h,buf,4+L,temps)
+ const buf=await lire(url),L=new DataView(buf).getUint32(0,true),tete=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,L))),temps={value:0},G={},commun={}
+ for(const h of tete)G[h.nom]={h}          // préparé seulement au premier emploi : un lieu ne charge que ses propres gestes
  const lots=new Map,gens=[],M=new T.Object3D,teinte=new T.Color
  // ombre portée simple, couchée du côté opposé au soleil
  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(0,0,0,.62)');r.addColorStop(.55,'rgba(0,0,0,.34)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,64,64)
  const og=new T.PlaneGeometry(1,1);og.rotateX(-Math.PI/2);const om=new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,color:0});let ombres
- const lot=(nom,n)=>{let l=lots.get(nom);if(!l||l.max<n){l?.o.removeFromParent();const k=G[nom],max=Math.ceil(n*1.2)+4,o=new T.InstancedMesh(k.g,k.m,max);o.setColorAt(0,teinte);o.frustumCulled=false;o.receiveShadow=true;parent.add(o);l={o,max,n:0};lots.set(nom,l)}return l}
+ const lot=(nom,n)=>{let l=lots.get(nom);if(!l||l.max<n){l?.o.removeFromParent();const q=G[nom],k=q.g?q:Object.assign(q,gabarit(q.h,buf,4+L,temps,commun)),max=Math.ceil(n*1.2)+4,o=new T.InstancedMesh(k.g,k.m,max);o.setColorAt(0,teinte);o.frustumCulled=false;o.receiveShadow=true;parent.add(o);l={o,max,n:0};lots.set(nom,l)}return l}
  let dernier=-1e9,cam=new T.Vector3(1e9,0,0),mobiles=false
  return {temps,gens,gestes:Object.keys(G),
   ajouter(l){gens.push(...l);mobiles=gens.some(g=>g.bouge);dernier=-1e9;return l},
