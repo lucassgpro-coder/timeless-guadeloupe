@@ -74,7 +74,7 @@ export function domaine(scene,modele,passe,cle){
  const monde=scene.getObjectByName('Terrain_REV')?.parent,racine=new T.Object3D,gens=new T.Object3D;racine.name='Domaine_reel';gens.name='Figures_'+s;(monde||scene).add(racine);racine.add(gens)
  if(monde)for(const o of monde.children)if(o!==racine&&o.renderOrder!==-3000)o.visible=false
  for(const o of modele.children)if(cle==='t'||/coupe/.test(o.name)&&/Sol|Assise/.test(o.name)||/(^|_)(Terre|Assise)/.test(o.name))o.visible=false
- let troupe=null,brume_=null,bras=null,dernier=-9;const fini=o=>{o.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true;q.material.side=2;if(q.material.map)q.material.map.anisotropy=8}});return o}
+ let troupe=null,vif=null,brume_=null,bras=null,dernier=-9;const fini=o=>{o.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true;q.material.side=2;if(q.material.map)q.material.map.anisotropy=8}});return o}
  const place=(o,l,ombre=true,dans=racine)=>{if(l.length){o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh)return;const i=new T.InstancedMesh(m.geometry,m.material,l.length),r=new T.Object3D;l.forEach(([x,y,z,a,k],n)=>{r.position.set(x,y,z);r.rotation.set(0,a,0);r.scale.setScalar(k??1);r.updateMatrix();i.setMatrixAt(n,r.matrix)});i.castShadow=ombre;i.receiveShadow=true;i.frustumCulled=false;dans.add(i)})}}
  ;(async()=>{
   const g=(await lire(await charger('/modeles/'+s+'-'+(passe?'passe':'actuel')+(ville(cle)?'.glz':'.glb')))).scene,herbe=image('/modeles/herbe.jpg');let nappe,cases=[],grands=[],pavages=[]
@@ -84,7 +84,9 @@ export function domaine(scene,modele,passe,cle){
   g.traverse(o=>{if(!o.isMesh)return;const so=/^(Relief|Place)_/.test(o.name);if(/^Pave_/.test(o.material.name))grainFin(o.material,herbe,/marche/.test(o.material.name)&&image('/modeles/dalles_marche.webp'));if(leger&&/^Photo_/.test(o.material.name)&&o.material.map?.image?.width>2048){const q=o.material.map.image,c=document.createElement('canvas');c.width=2048;c.height=Math.round(q.height*2048/q.width);c.getContext('2d').drawImage(q,0,0,c.width,c.height);o.material.map.image=c;q.close?.();o.material.map.needsUpdate=true}o.receiveShadow=true;o.castShadow=!so;if(o.material.map)o.material.map.anisotropy=8;if(!so)o.material.side=2;if(/^Eau_mare/.test(o.material.name)){o.material.roughness=.12;o.material.metalness=.25;o.castShadow=false}if(/^Tuiles/.test(o.material.name))o.material.color.set(0xd6cabd);if(/^(Calcaire|Pierre_taille|Badigeon|Dalles)/.test(o.material.name))o.material.color.set(0xe2eaf5);matieresSol(o.material,herbe,passe||cle==='p'?1.5:3)})
   racine.add(g);gazon(racine,pavages.find(o=>/victoire/.test(o.name))||nappe,H[cle+e],leger);panneaux(L.arbres[passe?0:1].filter((_,i)=>!leger||i%2),place)
   grands.sort((a,b)=>a.name<b.name?-1:1).forEach((o,n)=>{houppier(o);place(o,L.x[e].grands.filter(q=>q[5]===n))})
-  if(!passe){if(cle==='a')await splat('/modeles/karukera.glz',racine,leger);return}
+  if(!passe){          // gens d'aujourd'hui, voitures, eau et vent : module et modèles chargés ici seulement
+   const a=import('./actuel.js').then(m=>m.actuel(cle,racine,gens,{leger,gabarits:grands.filter(o=>{let v=false;o.traverse(q=>{if(/^Carrosserie/.test(q.material?.name))v=true});return v})})).then(q=>{vif=q}).catch(q=>console.warn('Actuel',q))
+   if(cle==='a')await splat('/modeles/karukera.glz',racine,leger);await a;return}
   for(const o of cases){fini(o);place(o,L.cases)}
   if(cle==='t'){          // coiffe et ailes au repos, d'après la carte V7 : la tour sert encore de repère, la vapeur l'a remplacée
    const m=(await lire(await charger('/assets/m1.glb'))).scene,q=new T.Object3D;for(const o of [...m.children].concat([...(m.getObjectByName('Rotor_Murat')?.children||[])]))if(/Charpente|Bardeaux|Arbre|Vergues/.test(o.name))q.attach(o)
@@ -111,6 +113,7 @@ export function domaine(scene,modele,passe,cle){
   courant[cle]=e
   if(bras)bras.rotation.y=2*PI*t/24
   if(troupe&&cam)troupe.image(t,cam)
+  if(vif&&cam)vif.image(t,cam)
   if(brume_&&cam){if(t<dernier)dernier=t-9;if(t-dernier>.30){dernier=t;const [x,z,y]=L.z.fumee;brume_.volute(t,x+(Math.random()-.5)*.4,y,-z,3.3,.32)}brume_.image(t,cam)}
  }}
 }
