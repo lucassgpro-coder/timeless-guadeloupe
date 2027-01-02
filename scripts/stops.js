@@ -170,7 +170,7 @@ stops.b.push(stop('La manœuvre du train',[10.0,1.7,11.0],[17.6,2.3,6.4],0,[3,2,
 // Fort Delgrès : relief LiDAR HD IGN.
 Object.assign(stops,{
 a:[
-stop('La halle',[-152.4,6.4,-20.7],[-116.5,9.5,3],1,[1,19],
+stop('La halle',[-152.4,6.4,-20.7],[-112.5,5.9,-6.3],1,[1,19],
 'Le marché Saint-Antoine occupe toujours la place. Sa toiture est aujourd’hui en tôle ondulée.',
 'La halle mesure environ 36 mètres sur 17. Son premier toit était en tuile. Une carte postale oblitérée en 1906 montre déjà la tôle claire, le lanterneau et les grands arbres. Les étals de bois sont supposés.',
 'Dix-huit juillet mille huit cent soixante et onze. Un incendie ravage Pointe-à-Pitre et détruit son marché couvert. Le maire, Alcide Léger, veut le reconstruire en métal, à la mode de l’époque. Les pièces sont fabriquées par la maison Joly, à Argenteuil, puis assemblées ici. Regardez les fermes cintrées et les colonnes de fonte.'),
@@ -191,7 +191,7 @@ stop('La darse',[62,1.2,113],[24,8,72],7,[3],
 'Six goélettes sont à quai ou au mouillage. Leur nombre et leurs cargaisons sont supposés.',
 'La place s’ouvre sur la darse. Les goélettes transportent marchandises et passagers entre les îles et les communes. Sur le quai, les portefaix passent, un sac sur l’épaule, pieds nus. Une barrique roule vers un entrepôt. Le port fait vivre toute la ville.')
 ,
-stop('La maison Karukéra',[5,4,19],[-9,4.6,45],8,[13,14,15,16],
+stop('La maison Karukéra',[7,4.4,22],[16.7,10.5,43],8,[13,14,15,16],
 'Gaussian splatting de Lucas Sousseing, placé et mis à l’échelle d’après le LiDAR HD de l’IGN. L’ancienne chambre de commerce accueille aujourd’hui la Maison Karukéra.',
 'Le bâtiment actuel n’est pas montré en 1910, car sa date est discutée : 1927 selon le Département, 1827 selon d’autres sources. Une maison type occupe la parcelle.',
 'Au coin du square de la Banque, une façade blanche à deux étages de galeries. C’est l’ancienne chambre de commerce de Pointe-à-Pitre. Lucas Sousseing l’a numérisée. Sa date de construction fait débat : le Département écrit mille neuf cent vingt-sept, d’autres sources mille huit cent vingt-sept. Le vingt-six mai mille neuf cent soixante-sept, les négociations salariales entre ouvriers du bâtiment et patrons y échouent. Sur la place voisine, les forces de l’ordre tirent sur la foule. Le bilan reste discuté : huit morts selon la commission présidée par Benjamin Stora, bien davantage selon d’autres témoignages.'),
@@ -203,7 +203,7 @@ stop('L’ancien presbytère',[97,4.8,-117],[70,5,-132],3,[17,10],
 'L’ancien presbytère, ou Pavillon de la ville, est classé monument historique depuis 1992, avec son enclos, son muret et ses grilles. Il a été restauré en 2006.',
 'Construit en bois en 1845, avec un péristyle, une loggia et un fronton. La galerie sur trois côtés date de 1889 ou de 1940 selon les sources : elle n’est pas montrée ici. Détails et couleurs approchés.',
 'Une grande maison toute en bois, avec un portique et un fronton comme un petit temple. C’est l’ancien presbytère de Pointe-à-Pitre, reconstruit après le tremblement de terre de mille huit cent quarante-trois. C’est l’un des rares bâtiments entièrement en bois qui restent de cette reconstruction. Ici, le bois n’est pas un matériau de pauvre. Il est plus souple que la pierre quand la terre tremble, et les charpentiers de la ville savent l’assembler. Aujourd’hui classé, il a été restauré en deux mille six.'),
-stop('L’église Saint-Pierre-et-Saint-Paul',[64,10,-164],[52,9,-132],9,[24],
+stop('L’église Saint-Pierre-et-Saint-Paul',[64,10,-164],[73,8.5,-128],9,[24],
 'L’église est classée monument historique depuis 1978. Ses volumes sont relevés sur le LiDAR HD de l’IGN. Le dessin de la façade suit une carte postale ancienne, pas un relevé.',
 'La façade suit une carte postale ancienne, « Sortie de messe », éditée par Phos. Le buste de l’amiral Gourbeyre et la gendarmerie y figurent, leur place exacte est approchée. Le clocher, le nombre et la place des personnes sont supposés.',
 'C’est la sortie de la messe. Costumes sombres, robes claires et ombrelles se croisent sur la place. Après le tremblement de terre de mille huit cent quarante-trois, l’église est reconstruite et rouvre en mille huit cent cinquante-trois. Son toit menace ensuite de s’effondrer. L’architecte Charles Trouillé lui donne une charpente de métal, commandée à la maison Joly, comme la halle du marché. Le chantier s’achève en mille huit cent soixante-seize, avec le clocher. À gauche, sur son piédestal, le buste représente l’amiral Gourbeyre, gouverneur au moment du séisme.')

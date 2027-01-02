@@ -250,7 +250,7 @@ export function visit(container,key,onLost,project){
    if(domain&&width<=620)cam.setViewOffset(width,height,0,height*.146,width,height)
    if(width>=960&&domain)cam.setViewOffset(width,height,-Math.min(width*.133,160),height*.015,width,height)
    const target=new T.Vector3(...aim),end=new T.Vector3(...pos)
-   const factor=domain?(width<960?1.245:Math.max(1,1.82/cam.aspect)):cam.aspect<.86?Math.min(1.7,.88/cam.aspect):chimney&&aim[1]<10?1.125:1
+   const factor=domain?(width<960?1.245:Math.max(1,1.82/cam.aspect)):cam.aspect<.86?Math.min('ac'.includes(key)?1.1:1.7,.88/cam.aspect):chimney&&aim[1]<10?1.125:1
    end.sub(target).multiplyScalar(factor).add(target)
    const arc=key==='z'?Math.max(0,Math.abs(cam.position.z-end.z)-55)*.32:0
    flight={arc,p:cam.position.clone(),t:ctl.target.clone(),f:cam.fov,target,end,start:performance.now()}
@@ -259,7 +259,7 @@ export function visit(container,key,onLost,project){
  function animateFrame(now){
    const f=flight, u=reduced?1:lim((now-f.start)/890,0,1),t=u*u*(3-2*u)
    cam.position.lerpVectors(f.p,f.end,t);cam.position.y+=4*f.arc*t*(1-t);ctl.target.lerpVectors(f.t,f.target,t)
-   cam.fov=f.f+(cam.aspect<.86?59-f.f:44-f.f)*t
+   cam.fov=f.f+(cam.aspect<.86?('ac'.includes(key)?74:59)-f.f:44-f.f)*t
    cam.updateProjectionMatrix();ctl.update();mark()
    if(u===1)flight=null
  }
